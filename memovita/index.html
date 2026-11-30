@@ -180,7 +180,10 @@ h1,h2,h3,p{margin:0}
 /* onboarding */
 .onb{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;flex-direction:column;padding:calc(28px + env(safe-area-inset-top,0px)) 24px calc(28px + env(safe-area-inset-bottom,0px));overflow:auto}
 .onb .in{max-width:440px;margin:0 auto;width:100%;flex:1;display:flex;flex-direction:column}
-.onb .art{flex:1;display:flex;align-items:center;justify-content:center;font-size:96px;min-height:180px}
+.onb .art{flex:1;display:flex;align-items:center;justify-content:center;font-size:96px;min-height:150px}
+.langbar{position:sticky;top:-28px;z-index:2;background:var(--bg);display:flex;align-items:center;gap:8px;margin:-28px 0 8px;padding:28px 0 8px}
+.langbar .globe{display:flex;color:var(--muted);flex-shrink:0}
+.langbar .dp{flex:1;min-width:0;height:44px;font-size:14px}
 .onb h1{font-size:30px;font-weight:800;line-height:1.15;margin-bottom:12px;letter-spacing:-.4px}
 .onb p{font-size:16px;line-height:1.55;color:var(--muted);margin-bottom:10px}
 .steps{display:flex;gap:6px;margin:18px 0}
@@ -1162,9 +1165,10 @@ function showOnboarding(){
 }
 function renderOnb(){
   const d=document.querySelector('.onb');if(!d)return;const O=ONB(),s=O[onbStep];d.setAttribute('aria-label',t('welcome'));
-  d.innerHTML='<div class="in"><div class="art" aria-hidden="true">'+(s.art==='ring'?ringHTML():s.art)+'</div><div class="steps" aria-hidden="true">'+O.map((x,i)=>'<i class="'+(i<=onbStep?'on':'')+'"></i>').join('')+'</div><h1>'+esc(s.t)+'</h1>'+s.p.map(x=>'<p>'+esc(x)+'</p>').join('')+
-    '<button class="primary" style="margin-top:18px" data-act="onbnext">'+(onbStep<O.length-1?t('next'):t('start'))+'</button>'+(onbStep<O.length-1?'<button class="ghost" data-act="onbskip">'+t('skip')+'</button>':'')+'<div class="todoq" style="margin-top:14px">'+LANGS.map(l=>'<button type="button" class="dp" data-act="setlang" data-l="'+l+'" lang="'+l+'" aria-pressed="'+(l===lang)+'">'+LNAME[l]+'</button>').join('')+'</div></div>';
-  const b=d.querySelector('.primary');if(b)b.focus();
+  const langbar='<div class="langbar" role="group" aria-label="Language / Язык / Lingua"><span class="globe" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" '+P+'><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>'+LANGS.map(l=>'<button type="button" class="dp" data-act="setlang" data-l="'+l+'" lang="'+l+'" aria-pressed="'+(l===lang)+'">'+LNAME[l]+'</button>').join('')+'</div>';
+  d.innerHTML='<div class="in">'+langbar+'<div class="art" aria-hidden="true">'+(s.art==='ring'?ringHTML():s.art)+'</div><div class="steps" aria-hidden="true">'+O.map((x,i)=>'<i class="'+(i<=onbStep?'on':'')+'"></i>').join('')+'</div><h1>'+esc(s.t)+'</h1>'+s.p.map(x=>'<p>'+esc(x)+'</p>').join('')+
+    '<button class="primary" style="margin-top:18px" data-act="onbnext">'+(onbStep<O.length-1?t('next'):t('start'))+'</button>'+(onbStep<O.length-1?'<button class="ghost" data-act="onbskip">'+t('skip')+'</button>':'')+'</div>';
+  const b=d.querySelector('.primary');if(b)b.focus({preventScroll:true});
 }
 function ringHTML(){
   const now=new Date();const t=TEMI[now.getMonth()];const list=S.areas.filter(a=>!a.hidden).slice(0,10);const n=list.length||1;const R=100;
