@@ -250,18 +250,404 @@ h1,h2,h3,p{margin:0}
 'use strict';
 
 /* ---------- costanti ---------- */
-const MESI=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
-const MESIb=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
-const GIORNI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
-const WD=['LUN','MAR','MER','GIO','VEN','SAB','DOM'];
+/* ---------- lingue / languages ---------- */
+const LANGS=['it','ru','en'];
+const DATA={
+  it:{loc:'it-IT',
+    MESI:['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'],
+    MESIg:['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'],
+    MESIb:['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],
+    GIORNI:['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],
+    WD:['LUN','MAR','MER','GIO','VEN','SAB','DOM'],WDL:['Lun','Mar','Mer','Gio','Ven','Sab','Dom']},
+  ru:{loc:'ru-RU',
+    MESI:['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],
+    MESIg:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],
+    MESIb:['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],
+    GIORNI:['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'],
+    WD:['ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС'],WDL:['Пн','Вт','Ср','Чт','Пт','Сб','Вс']},
+  en:{loc:'en-GB',
+    MESI:['January','February','March','April','May','June','July','August','September','October','November','December'],
+    MESIg:['January','February','March','April','May','June','July','August','September','October','November','December'],
+    MESIb:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    GIORNI:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+    WD:['MON','TUE','WED','THU','FRI','SAT','SUN'],WDL:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']}
+};
+let lang='it',MESI,MESIg,MESIb,GIORNI,WD,WDL;
+function setLangVar(l){if(LANGS.indexOf(l)<0)l='it';lang=l;const d=DATA[l];MESI=d.MESI;MESIg=d.MESIg;MESIb=d.MESIb;GIORNI=d.GIORNI;WD=d.WD;WDL=d.WDL;try{document.documentElement.lang=l;}catch(e){}}
+function detectLang(){let n='';try{n=String((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();}catch(e){}
+  if(n.indexOf('it')===0)return 'it';if(n.indexOf('ru')===0)return 'ru';return 'en';}
+/* russo: 1 день / 2 дня / 5 дней */
+function plr(n,f1,f2,f5){n=Math.abs(n);const a=n%10,b=n%100;if(a===1&&b!==11)return f1;if(a>=2&&a<=4&&(b<10||b>=20))return f2;return f5;}
+function t(k){const e=L[k];if(!e)return k;let v=e[LANGS.indexOf(lang)];if(v===undefined)v=e[0];
+  if(typeof v==='function')return v.apply(null,Array.prototype.slice.call(arguments,1));return v;}
+const t0=t;
+const L={
+navLabel:[`Navigazione principale`,`Главная навигация`,`Main navigation`],
+desc:[`Memovita: la tua vita, senza dimenticare niente. Scadenze, documenti e liste in un posto solo.`,`Memovita: твоя жизнь, и ничего не забыто. Сроки, документы и списки в одном месте.`,`Memovita: your life, without forgetting anything. Deadlines, documents and lists in one place.`],
+slogan:[`la tua vita, senza dimenticare niente`,`твоя жизнь, и ничего не забыто`,`your life, without forgetting anything`],
+rep_none:[`Nessuna`,`Нет`,`None`],
+rep_week:[`Ogni settimana`,`Каждую неделю`,`Every week`],
+rep_month:[`Ogni mese`,`Каждый месяц`,`Every month`],
+rep_2m:[`Ogni 2 mesi`,`Каждые 2 месяца`,`Every 2 months`],
+rep_3m:[`Ogni 3 mesi`,`Каждые 3 месяца`,`Every 3 months`],
+rep_6m:[`Ogni 6 mesi`,`Каждые 6 месяцев`,`Every 6 months`],
+rep_year:[`Ogni anno`,`Каждый год`,`Every year`],
+rep_2y:[`Ogni 2 anni`,`Каждые 2 года`,`Every 2 years`],
+pre_365:[`1 anno`,`1 год`,`1 year`],
+pre_182:[`6 mesi`,`6 месяцев`,`6 months`],
+pre_90:[`3 mesi`,`3 месяца`,`3 months`],
+pre_30:[`30 giorni`,`30 дней`,`30 days`],
+pre_7:[`7 giorni`,`7 дней`,`7 days`],
+pre_1:[`1 giorno`,`1 день`,`1 day`],
+nDays:[n=>n+` giorni`,n=>n+` `+plr(n,`день`,`дня`,`дней`),n=>n+(n===1?` day`:` days`)],
+repEvery:[l=>`Ogni `+l,l=>`По дням: `+l,l=>`Every `+l],
+relLateY:[`scaduta ieri`,`просрочено со вчера`,`overdue since yesterday`],
+relLate:[n=>`scaduta da `+n+` gg`,n=>`просрочено на `+n+` дн.`,n=>`overdue by `+n+` d`],
+relToday:[`oggi`,`сегодня`,`today`],
+relTomorrow:[`domani`,`завтра`,`tomorrow`],
+yesterday:[`ieri`,`вчера`,`yesterday`],
+relInDays:[n=>`tra `+n+` gg`,n=>`через `+n+` дн.`,n=>`in `+n+` d`],
+relInWeeks:[n=>`tra `+n+` settimane`,n=>`через `+n+` нед.`,n=>`in `+n+` weeks`],
+relInMonths:[n=>`tra `+n+` mesi`,n=>`через `+n+` мес.`,n=>`in `+n+` months`],
+stageText:[x=>`Avviso `+x+` prima`,x=>`Напоминание за `+x,x=>`Reminder `+x+` before`],
+d_frutta:[`Frutta e verdura`,`Фрукты и овощи`,`Fruit and veg`],
+d_pane:[`Pane e forno`,`Хлеб и выпечка`,`Bread and bakery`],
+d_latte:[`Latte, uova e formaggi`,`Молоко, яйца и сыр`,`Milk, eggs and cheese`],
+d_carne:[`Carne, pesce e salumi`,`Мясо, рыба и колбасы`,`Meat, fish and deli`],
+d_dispensa:[`Dispensa`,`Бакалея`,`Pantry`],
+d_surgelati:[`Surgelati`,`Заморозка`,`Frozen`],
+d_bevande:[`Bevande`,`Напитки`,`Drinks`],
+d_pulizia:[`Pulizia casa`,`Уборка дома`,`Household cleaning`],
+d_igiene:[`Igiene e cura persona`,`Гигиена и уход`,`Personal care`],
+d_farmaci:[`Farmaci e salute`,`Лекарства и здоровье`,`Medicine and health`],
+d_altro:[`Altro`,`Другое`,`Other`],
+storageFull:[`Spazio pieno sul telefono: elimina qualche allegato`,`Память телефона заполнена: удалите несколько вложений`,`Phone storage is full: delete some attachments`],
+atTime:[x=>` alle `+x,x=>` в `+x,x=>` at `+x],
+allDone:[`Tutto fatto`,`Всё сделано`,`All done`],
+empty:[`Vuota`,`Пусто`,`Empty`],
+nextP:[x=>`Prossima: `+x,x=>`Далее: `+x,x=>`Next: `+x],
+nDue:[n=>n+` in scadenza`,n=>n+` `+plr(n,`срок горит`,`срока горят`,`сроков горят`),n=>n+` due`],
+allOrder:[`Tutto in ordine`,`Всё в порядке`,`All in order`],
+toFill:[`Da compilare`,`Нужно заполнить`,`To fill in`],
+fileReady:[`File pronto`,`Файл готов`,`File ready`],
+saveFail:[`Salvataggio non riuscito. Riprova`,`Не удалось сохранить. Попробуйте ещё раз`,`Saving failed. Try again`],
+waitRetry:[`Attendi un attimo e riprova`,`Подождите немного и попробуйте снова`,`Wait a moment and try again`],
+saveNA:[`Salvataggio non disponibile qui`,`Здесь сохранение недоступно`,`Saving isn't available here`],
+notesSaved:[`Note salvate`,`Заметки сохранены`,`Notes saved`],
+navHome:[`Home`,`Главная`,`Home`],
+navCal:[`Calendario`,`Календарь`,`Calendar`],
+navAdd:[`Aggiungi`,`Добавить`,`Add`],
+navShop:[`Spesa`,`Покупки`,`Shopping`],
+navProfile:[`Profilo`,`Профиль`,`Profile`],
+todo:[`Da fare`,`Дела`,`To do`],
+homeEmpty1:[`Nessun avviso per ora: le scadenze compaiono qui solo quando scatta il preavviso che hai scelto. Le trovi tutte nel Calendario.`,`Пока нет напоминаний: сроки появляются здесь только тогда, когда наступает выбранное вами напоминание. Все сроки есть в Календаре.`,`No alerts for now: deadlines show up here only when the reminder you chose kicks in. You can find them all in the Calendar.`],
+homeEmpty2:[`Nessuna scadenza in arrivo. Tocca il + in basso per aggiungere la prima.`,`Ближайших сроков нет. Нажмите + внизу, чтобы добавить первый.`,`No upcoming deadlines. Tap the + below to add the first one.`],
+search:[`Cerca`,`Поиск`,`Search`],
+alertsN:[n=>`Avvisi: `+n,n=>`Напоминания: `+n,n=>`Alerts: `+n],
+openCal:[`Apri calendario`,`Открыть календарь`,`Open calendar`],
+upcoming:[`In arrivo`,`Скоро`,`Upcoming`],
+seeAlerts:[`Vedi avvisi`,`Все напоминания`,`See alerts`],
+myAreas:[`Le mie aree`,`Мои разделы`,`My areas`],
+newArea:[`Nuovo riquadro`,`Новый раздел`,`New area`],
+hiddenAreas:[n=>n+(n===1?` riquadro nascosto`:` riquadri nascosti`)+`: gestisci`,n=>n+` `+plr(n,`раздел скрыт`,`раздела скрыто`,`разделов скрыто`)+`: управлять`,n=>n+` hidden `+(n===1?`area`:`areas`)+`: manage`],
+back:[`Indietro`,`Назад`,`Back`],
+editArea:[`Modifica riquadro`,`Изменить раздел`,`Edit area`],
+docShort:[n=>` · `+n+` doc`,n=>` · `+n+` док.`,n=>` · `+n+` doc`],
+areaEmpty:[`Questo riquadro è vuoto. Aggiungi la prima sottovoce, per esempio "Assicurazione" o "Bollette".`,`Этот раздел пуст. Добавьте первый подраздел, например «Страховка» или «Счета».`,`This area is empty. Add the first item, for example "Insurance" or "Bills".`],
+newSub:[`Nuova sottovoce`,`Новый подраздел`,`New item`],
+amountLbl:[`Importo: `,`Сумма: `,`Amount: `],
+rename:[`Rinomina`,`Переименовать`,`Rename`],
+nextDeadline:[`Prossima scadenza`,`Ближайший срок`,`Next deadline`],
+remsOnlyDue:[`Avvisi: solo il giorno della scadenza`,`Напоминания: только в день срока`,`Reminders: only on the due date`],
+remsLine:[l=>`Avvisi: `+l.join(`, `)+` prima`,l=>`Напоминания: `+l.map(x=>`за `+x).join(`, `),l=>`Reminders: `+l.join(`, `)+` before`],
+seenAlert:[`Ho visto l'avviso`,`Напоминание получено`,`I've seen the alert`],
+markPaid:[`Segna come pagato`,`Отметить оплаченным`,`Mark as paid`],
+markDone:[`Segna come fatto`,`Отметить выполненным`,`Mark as done`],
+addToCal:[`Aggiungi al calendario`,`Добавить в календарь`,`Add to calendar`],
+edit:[`Modifica`,`Изменить`,`Edit`],
+subEmpty:[`Nessuna scadenza aperta. Aggiungine una e Memovita te la ricorda in tempo.`,`Открытых сроков нет. Добавьте срок, и Memovita напомнит о нём вовремя.`,`No open deadlines. Add one and Memovita will remind you in time.`],
+newDeadline:[`Nuova scadenza`,`Новый срок`,`New deadline`],
+docsPhotos:[`Documenti e foto`,`Документы и фото`,`Documents and photos`],
+addPdf:[`Aggiungi PDF`,`Добавить PDF`,`Add PDF`],
+photoShot:[`Foto o screenshot`,`Фото или скриншот`,`Photo or screenshot`],
+addPhotoShotAria:[`Aggiungi foto o screenshot`,`Добавить фото или скриншот`,`Add photo or screenshot`],
+openX:[x=>`Apri `+x,x=>`Открыть `+x,x=>`Open `+x],
+notes:[`Note`,`Заметки`,`Notes`],
+notesPh:[`Numero contatore, codice cliente, contatti utili...`,`Номер счётчика, номер клиента, полезные контакты...`,`Meter number, customer code, useful contacts...`],
+history:[`Storico`,`История`,`History`],
+histDue:[`Scadenza `,`Срок `,`Due `],
+histDone:[` · fatto il `,` · выполнено `,` · done on `],
+reopen:[`Riapri`,`Открыть снова`,`Reopen`],
+doneSfx:[` · fatto`,` · готово`,` · done`],
+noDeadlinesDay:[`Nessuna scadenza in questo giorno.`,`В этот день сроков нет.`,`No deadlines on this day.`],
+prevMonth:[`Mese precedente`,`Предыдущий месяц`,`Previous month`],
+nextMonth:[`Mese successivo`,`Следующий месяц`,`Next month`],
+searchPh:[`Es. garanzia lavatrice, bollo, palestra`,`Напр.: гарантия на стиральную машину, налог, спортзал`,`E.g. washing machine warranty, car tax, gym`],
+searchHint:[`Cerca tra riquadri, sottovoci, scadenze, note, nomi dei documenti e liste della spesa.`,`Ищите по разделам, подразделам, срокам, заметкам, названиям документов и спискам покупок.`,`Search areas, items, deadlines, notes, document names and shopping lists.`],
+noResults:[x=>`Nessun risultato per "`+x+`".`,x=>`Ничего не найдено по запросу «`+x+`».`,x=>`No results for "`+x+`".`],
+newList:[`Nuova lista`,`Новый список`,`New list`],
+itemsToBuy:[n=>n+(n===1?` cosa da comprare`:` cose da comprare`),n=>`Купить: `+n,n=>n+(n===1?` item to buy`:` items to buy`)],
+listEmpty:[`Lista vuota`,`Список пуст`,`Empty list`],
+editList:[`Modifica lista`,`Изменить список`,`Edit list`],
+addToList:[`Aggiungi alla lista`,`Добавить в список`,`Add to list`],
+addItemPh:[`Cosa ti serve? Es. 2 latte`,`Что нужно купить? Напр.: 2 молока`,`What do you need? E.g. 2 milk`],
+add:[`Aggiungi`,`Добавить`,`Add`],
+usuals:[`I soliti`,`Привычное`,`Usuals`],
+tapToAdd:[`tocca per aggiungere`,`нажмите, чтобы добавить`,`tap to add`],
+allUsualsIn:[`Hai già in lista tutti i soliti.`,`Всё привычное уже в списке.`,`You already have all your usuals on the list.`],
+starHint:[`Tocca la stellina accanto a un articolo per metterlo tra i soliti.`,`Нажмите на звёздочку рядом с товаром, чтобы добавить его в привычное.`,`Tap the star next to an item to add it to your usuals.`],
+toBuy:[`Da comprare`,`Нужно купить`,`To buy`],
+nothingToBuy:[`Niente da comprare. Scrivi qui sopra o tocca uno dei soliti.`,`Покупать нечего. Напишите выше или нажмите на что-то из привычного.`,`Nothing to buy. Type above or tap one of your usuals.`],
+inCart:[n=>`Nel carrello (`+n+`)`,n=>`В корзине (`+n+`)`,n=>`In the cart (`+n+`)`],
+removeBought:[`Togli i comprati`,`Убрать купленное`,`Remove bought items`],
+putBack:[`Rimetti in lista `,`Вернуть в список: `,`Put back on the list: `],
+got:[`Preso: `,`Куплено: `,`Got: `],
+rmUsual:[`Togli dai soliti`,`Убрать из привычного`,`Remove from usuals`],
+addUsual:[`Metti tra i soliti`,`Добавить в привычное`,`Add to usuals`],
+editX:[x=>`Modifica `+x,x=>`Изменить `+x,x=>`Edit `+x],
+name:[`Nome`,`Название`,`Name`],
+listPh:[`Es. Mercato, Ferramenta, Animali`,`Напр.: Рынок, Хозтовары, Животные`,`E.g. Market, Hardware, Pets`],
+colour:[`Colore`,`Цвет`,`Colour`],
+saveChanges:[`Salva modifiche`,`Сохранить изменения`,`Save changes`],
+createList:[`Crea lista`,`Создать список`,`Create list`],
+deleteList:[`Elimina lista`,`Удалить список`,`Delete list`],
+editItemT:[`Modifica articolo`,`Изменить товар`,`Edit item`],
+item:[`Articolo`,`Товар`,`Item`],
+qty:[`Quantità`,`Количество`,`Quantity`],
+qtyPh:[`Es. 2, 1 kg`,`Напр.: 2, 1 кг`,`E.g. 2, 1 kg`],
+aisle:[`Reparto`,`Отдел`,`Aisle`],
+inUsuals:[`Tra i soliti`,`В привычном`,`In usuals`],
+inUsualsSub:[`Lo ritrovi pronto da aggiungere`,`Всегда под рукой, чтобы добавить`,`Ready to add whenever you need it`],
+save:[`Salva`,`Сохранить`,`Save`],
+deleteItem:[`Elimina articolo`,`Удалить товар`,`Delete item`],
+alreadyOn:[x=>x+` è già in lista`,x=>x+` уже в списке`,x=>x+` is already on the list`],
+todoTileHot:[n=>n===1?`1 da ricordare ora`:n+` da ricordare ora`,n=>`Напомнить сейчас: `+n,n=>n+` to remember now`],
+todoTileOpen:[n=>n===1?`1 cosa da fare`:n+` cose da fare`,n=>`Дел: `+n,n=>n+(n===1?` thing to do`:` things to do`)],
+todoTileEmpty:[`Scrivi un'idea al volo`,`Запишите идею на лету`,`Jot down an idea`],
+todoAria:[n=>n+` da ricordare`,n=>`Напомнить: `+n,n=>n+` to remember`],
+redo:[`Da rifare: `,`Вернуть: `,`Redo: `],
+doneAria:[`Fatto: `,`Готово: `,`Done: `],
+remEditAria:[`Promemoria e modifica: `,`Напоминание и изменение: `,`Reminder and edit: `],
+noAlert:[`Nessun avviso`,`Без напоминания`,`No alert`],
+today:[`Oggi`,`Сегодня`,`Today`],
+tomorrow:[`Domani`,`Завтра`,`Tomorrow`],
+todoSub:[`Idee e cose da non dimenticare`,`Идеи и дела, которые нельзя забыть`,`Ideas and things not to forget`],
+newTodo:[`Nuova cosa da fare`,`Новое дело`,`New to-do`],
+todoPh:[`Scrivi un'idea o una cosa da fare`,`Запишите идею или дело`,`Write an idea or something to do`],
+remindMe:[`Ricordamelo`,`Напомнить`,`Remind me`],
+todoHint:[`Tocca il campanello di una riga per scegliere giorno e ora del promemoria.`,`Нажмите на колокольчик в строке, чтобы выбрать день и время напоминания.`,`Tap the bell on a row to choose the day and time of the reminder.`],
+todoEmpty:[`Niente da fare. Scrivi qui sopra la prima idea.`,`Дел нет. Напишите выше первую идею.`,`Nothing to do. Write your first idea above.`],
+doneN:[n=>`Fatto (`+n+`)`,n=>`Готово (`+n+`)`,n=>`Done (`+n+`)`],
+removeDone:[`Togli i fatti`,`Убрать выполненное`,`Remove done`],
+reminder:[`Promemoria`,`Напоминание`,`Reminder`],
+what:[`Cosa`,`Что`,`What`],
+none:[`Nessuno`,`Нет`,`None`],
+day:[`Giorno`,`День`,`Day`],
+time:[`Ora`,`Время`,`Time`],
+addPhoneCal:[`Aggiungi al calendario del telefono`,`Добавить в календарь телефона`,`Add to phone calendar`],
+del:[`Elimina`,`Удалить`,`Delete`],
+todoAdded:[`Aggiunto`,`Добавлено`,`Added`],
+todoAddedRem:[x=>`Aggiunto, te lo ricordo `+x,x=>`Добавлено, напомню `+x,x=>`Added, I'll remind you `+x],
+alerts:[`Avvisi`,`Напоминания`,`Alerts`],
+noAlerts:[`Nessun avviso: niente in scadenza nei prossimi giorni.`,`Напоминаний нет: в ближайшие дни ничего не горит.`,`No alerts: nothing due in the coming days.`],
+overdue:[`Scadute`,`Просрочено`,`Overdue`],
+dueSoon:[`In scadenza`,`Скоро срок`,`Due soon`],
+seen:[`Ho visto`,`Вижу`,`Seen`],
+profile:[`Profilo`,`Профиль`,`Profile`],
+language:[`Lingua`,`Язык`,`Language`],
+defAlerts:[`Avvisi predefiniti`,`Напоминания по умолчанию`,`Default alerts`],
+defAlertsSub:[`Valgono per ogni nuova scadenza. Puoi cambiarli anche scadenza per scadenza.`,`Действуют для каждого нового срока. Их можно менять и для каждого срока отдельно.`,`They apply to every new deadline. You can also change them deadline by deadline.`],
+saveDefAlerts:[`Salva avvisi predefiniti`,`Сохранить напоминания по умолчанию`,`Save default alerts`],
+areasHome:[`Riquadri in Home`,`Разделы на главной`,`Areas on Home`],
+areasHomeSub:[`Nascondi quelli che non usi. Puoi riattivarli quando vuoi.`,`Скройте то, чем не пользуетесь. Вернуть можно в любой момент.`,`Hide the ones you don't use. You can turn them back on any time.`],
+hiddenHome:[`Nascosto dalla Home`,`Скрыто с главной`,`Hidden from Home`],
+shownHome:[`Visibile in Home`,`Видно на главной`,`Shown on Home`],
+showXHome:[x=>`Mostra `+x+` in Home`,x=>`Показывать «`+x+`» на главной`,x=>`Show `+x+` on Home`],
+yourData:[`I tuoi dati`,`Ваши данные`,`Your data`],
+exportB:[`Esporta backup`,`Экспорт резервной копии`,`Export backup`],
+exportSub:[`Un file con tutti i dati e gli allegati`,`Один файл со всеми данными и вложениями`,`One file with all your data and attachments`],
+importB:[`Importa backup`,`Импорт резервной копии`,`Import backup`],
+importSub:[`Ripristina da un file esportato`,`Восстановить из экспортированного файла`,`Restore from an exported file`],
+privacy:[`Privacy`,`Конфиденциальность`,`Privacy`],
+privacySub:[`Dove sono salvati i tuoi dati`,`Где хранятся ваши данные`,`Where your data is stored`],
+replayIntro:[`Rivedi l'introduzione`,`Посмотреть введение ещё раз`,`View the introduction again`],
+wipeAll:[`Cancella tutti i dati`,`Удалить все данные`,`Delete all data`],
+testVer:[`Memovita · versione di prova`,`Memovita · тестовая версия`,`Memovita · test version`],
+close:[`Chiudi`,`Закрыть`,`Close`],
+areaPh:[`Es. Cane, Finanze, Casa al mare`,`Напр.: Собака, Финансы, Дача`,`E.g. Dog, Finances, Beach house`],
+icon:[`Icona`,`Иконка`,`Icon`],
+showHome:[`Mostra in Home`,`Показывать на главной`,`Show on Home`],
+showHomeSub:[`Spegnilo per nascondere il riquadro senza eliminarlo`,`Выключите, чтобы скрыть раздел, не удаляя его`,`Turn off to hide the area without deleting it`],
+createArea:[`Crea riquadro`,`Создать раздел`,`Create area`],
+deleteArea:[`Elimina riquadro`,`Удалить раздел`,`Delete area`],
+renameSub:[`Rinomina sottovoce`,`Переименовать подраздел`,`Rename item`],
+newSubIn:[x=>`Nuova sottovoce in `+x,x=>`Новый подраздел в «`+x+`»`,x=>`New item in `+x],
+subPh:[`Es. Assicurazione, Bollette luce`,`Напр.: Страховка, Счета за свет`,`E.g. Insurance, Electricity bills`],
+createSub:[`Crea sottovoce`,`Создать подраздел`,`Create item`],
+deleteSub:[`Elimina sottovoce`,`Удалить подраздел`,`Delete item`],
+whichDays:[`In quali giorni`,`В какие дни`,`On which days`],
+editDeadline:[`Modifica scadenza`,`Изменить срок`,`Edit deadline`],
+whatDue:[`Cosa scade`,`Что за срок`,`What is due`],
+date:[`Data`,`Дата`,`Date`],
+amountEur:[`Importo €`,`Сумма €`,`Amount €`],
+optional:[`Facoltativo`,`Необязательно`,`Optional`],
+repeats:[`Si ripete`,`Повторять`,`Repeats`],
+remindBefore:[`Avvisami prima (puoi sceglierne più di uno)`,`Напомнить заранее (можно выбрать несколько)`,`Remind me beforehand (you can pick more than one)`],
+remAlways:[`Il giorno della scadenza l'avviso arriva sempre.`,`В день срока напоминание приходит всегда.`,`On the due date the reminder always arrives.`],
+optionalF:[`Facoltative`,`Необязательно`,`Optional`],
+addDeadline:[`Aggiungi scadenza`,`Добавить срок`,`Add deadline`],
+deleteDeadline:[`Elimina scadenza`,`Удалить срок`,`Delete deadline`],
+scanAI:[`Scansiona con IA`,`Сканировать с ИИ`,`Scan with AI`],
+soon:[`Presto`,`Скоро`,`Soon`],
+scanAISub:[`Più facile e veloce: fotografi il documento e fa tutto l'app.`,`Проще и быстрее: вы фотографируете документ, а приложение делает всё само.`,`Easier and faster: you photograph the document and the app does the rest.`],
+manual:[`Inserisci a mano`,`Ввести вручную`,`Enter manually`],
+manualSub:[`Scegli il riquadro e compila tu.`,`Выберите раздел и заполните сами.`,`Pick the area and fill it in yourself.`],
+whichArea:[`In quale riquadro?`,`В какой раздел?`,`Which area?`],
+whichItem:[x=>x+`: quale voce?`,x=>x+`: какой подраздел?`,x=>x+`: which item?`],
+imgNF:[`Immagine non trovata su questo dispositivo.`,`Изображение не найдено на этом устройстве.`,`Image not found on this device.`],
+saveName:[`Salva nome`,`Сохранить название`,`Save name`],
+saveToPhone:[`Salva sul telefono`,`Сохранить на телефон`,`Save to phone`],
+openSharePdf:[`Apri o condividi PDF`,`Открыть или отправить PDF`,`Open or share PDF`],
+photoT:[`Foto`,`Фото`,`Photo`],
+pdfT:[`Documento PDF`,`PDF-документ`,`PDF document`],
+welcome:[`Benvenuto in Memovita`,`Добро пожаловать в Memovita`,`Welcome to Memovita`],
+next:[`Avanti`,`Далее`,`Next`],
+start:[`Inizia`,`Начать`,`Start`],
+skip:[`Salta`,`Пропустить`,`Skip`],
+onb1t:[`Tutta la tua vita pratica, in un posto solo`,`Вся ваша повседневная жизнь в одном месте`,`All your practical life, in one place`],
+onb1a:[`Bollette, bollo, palestra, visite, scuola: ogni area ha il suo riquadro colorato.`,`Счета, налоги, спортзал, визиты к врачу, школа: у каждой сферы свой цветной раздел.`,`Bills, car tax, gym, check-ups, school: every area has its own coloured tile.`],
+onb1b:[`Quando qualcosa sta per scadere, compare il campanello rosso.`,`Когда что-то подходит к сроку, появляется красный колокольчик.`,`When something is about to expire, the red bell appears.`],
+onb2t:[`I tuoi documenti restano tuoi`,`Ваши документы остаются вашими`,`Your documents stay yours`],
+onb2a:[`Tutti i dati restano solo su questo telefono. Nessuno li vede, nemmeno noi. Niente pubblicità, niente vendita di dati.`,`Все данные хранятся только на этом телефоне. Никто их не видит, даже мы. Никакой рекламы и продажи данных.`,`All your data stays only on this phone. Nobody sees it, not even us. No ads, no selling of data.`],
+onb2b:[`Puoi esportare un backup o cancellare tutto quando vuoi dal Profilo.`,`В Профиле можно в любой момент сделать резервную копию или удалить всё.`,`From Profile you can export a backup or delete everything whenever you like.`],
+onb3t:[`Con la scansione IA è tutto più facile`,`Со сканированием через ИИ всё проще`,`Everything is easier with AI scanning`],
+onb3a:[`Presto potrai fotografare un documento: l'app legge importo e scadenza e lo mette da sola nella casella giusta.`,`Скоро можно будет сфотографировать документ: приложение прочитает сумму и срок и само положит его в нужный раздел.`,`Soon you will be able to photograph a document: the app reads the amount and due date and files it in the right place by itself.`],
+onb3b:[`Intanto puoi inserire tutto a mano e allegare PDF e foto.`,`А пока можно вводить всё вручную и прикреплять PDF и фото.`,`Meanwhile you can enter everything by hand and attach PDFs and photos.`],
+aiT:[`Scansione IA`,`Сканирование с ИИ`,`AI scanning`],
+aiBody1:[`Arriva nella prossima versione. Fotografi o carichi un documento (bolletta, polizza, scontrino) e l'app riconosce cosa è, legge importo e scadenza e lo mette da sola nel riquadro giusto. Prima di salvare vedi sempre il riepilogo e puoi correggerlo.`,`Появится в следующей версии. Вы фотографируете или загружаете документ (счёт, полис, чек), а приложение определяет, что это, считывает сумму и срок и само кладёт его в нужный раздел. Перед сохранением вы всегда видите итог и можете его исправить.`,`Coming in the next version. You photograph or upload a document (bill, policy, receipt) and the app recognises what it is, reads the amount and due date and puts it in the right area by itself. Before saving you always see a summary and can correct it.`],
+aiBody2:[`Per ora puoi inserire la scadenza a mano e allegare la foto del documento nella sottovoce.`,`Пока можно ввести срок вручную и прикрепить фото документа в подразделе.`,`For now you can enter the deadline by hand and attach the document photo to the item.`],
+nameArea:[`Scrivi un nome per il riquadro`,`Введите название раздела`,`Enter a name for the area`],
+areaSaved:[`Riquadro salvato`,`Раздел сохранён`,`Area saved`],
+areaCreated:[`Riquadro creato`,`Раздел создан`,`Area created`],
+oneVisible:[`Almeno un riquadro deve restare visibile`,`Хотя бы один раздел должен оставаться видимым`,`At least one area must stay visible`],
+delQ:[x=>`Eliminare "`+x+`"?`,x=>`Удалить «`+x+`»?`,x=>`Delete "`+x+`"?`],
+delAreaBody:[`Spariscono anche tutte le sottovoci, le scadenze e i documenti dentro questo riquadro.`,`Вместе с ним исчезнут все подразделы, сроки и документы внутри этого раздела.`,`All items, deadlines and documents inside this area will disappear too.`],
+cancel:[`Annulla`,`Отмена`,`Cancel`],
+areaDeleted:[`Riquadro eliminato`,`Раздел удалён`,`Area deleted`],
+nameReq:[`Scrivi un nome`,`Введите название`,`Enter a name`],
+saved:[`Salvato`,`Сохранено`,`Saved`],
+subCreated:[`Sottovoce creata`,`Подраздел создан`,`Item created`],
+delSubBody:[`Spariscono anche le scadenze e i documenti di questa sottovoce.`,`Исчезнут также сроки и документы этого подраздела.`,`The deadlines and documents of this item will disappear too.`],
+subDeleted:[`Sottovoce eliminata`,`Подраздел удалён`,`Item deleted`],
+pickDate:[`Scegli una data`,`Выберите дату`,`Pick a date`],
+dlSaved:[`Scadenza salvata`,`Срок сохранён`,`Deadline saved`],
+dlAdded:[`Scadenza aggiunta`,`Срок добавлен`,`Deadline added`],
+dlDeleted:[`Scadenza eliminata`,`Срок удалён`,`Deadline deleted`],
+markedPaid:[`Segnato come pagato`,`Отмечено как оплаченное`,`Marked as paid`],
+markedDone:[`Segnato come fatto`,`Отмечено как выполненное`,`Marked as done`],
+nextSfx:[x=>`. Prossima: `+x,x=>`. Следующий срок: `+x,x=>`. Next: `+x],
+defAlertsSaved:[`Avvisi predefiniti salvati`,`Напоминания по умолчанию сохранены`,`Default alerts saved`],
+xHidden:[x=>x+` nascosto`,x=>`Скрыто: `+x,x=>x+` hidden`],
+xBack:[x=>x+` di nuovo in Home`,x=>`Снова на главной: `+x,x=>x+` back on Home`],
+nameList:[`Scrivi un nome per la lista`,`Введите название списка`,`Enter a name for the list`],
+listSaved:[`Lista salvata`,`Список сохранён`,`List saved`],
+listCreated:[`Lista creata`,`Список создан`,`List created`],
+delListBody:[`Spariscono gli articoli e i soliti di questa lista.`,`Исчезнут товары и привычные позиции этого списка.`,`The items and usuals of this list will disappear.`],
+listDeleted:[`Lista eliminata`,`Список удалён`,`List deleted`],
+xRemUsual:[x=>x+` tolto dai soliti`,x=>`Убрано из привычного: `+x,x=>x+` removed from usuals`],
+xAddUsual:[x=>x+` aggiunto ai soliti`,x=>`Добавлено в привычное: `+x,x=>x+` added to usuals`],
+nameItem:[`Scrivi il nome`,`Введите название`,`Enter the name`],
+itemDeleted:[`Articolo eliminato`,`Товар удалён`,`Item deleted`],
+itemsRemoved:[n=>n+(n===1?` articolo tolto`:` articoli tolti`),n=>`Убрано: `+n,n=>n+(n===1?` item removed`:` items removed`)],
+todosRemoved:[n=>n+(n===1?` tolto`:` tolti`),n=>`Убрано: `+n,n=>n+` removed`],
+writeSomething:[`Scrivi qualcosa`,`Напишите что-нибудь`,`Write something`],
+remindYou:[x=>`Te lo ricordo `+x,x=>`Напомню `+x,x=>`I'll remind you `+x],
+deleted:[`Eliminato`,`Удалено`,`Deleted`],
+todoHidden:[`Da fare nascosto`,`«Дела» скрыты`,`To do hidden`],
+todoShown:[`Da fare di nuovo in Home`,`«Дела» снова на главной`,`To do back on Home`],
+ackToast:[`Ok, ti riavviso più vicino alla scadenza`,`Хорошо, напомню ближе к сроку`,`OK, I'll remind you closer to the due date`],
+reopened:[`Scadenza riaperta`,`Срок снова открыт`,`Deadline reopened`],
+nameSaved:[`Nome salvato`,`Название сохранено`,`Name saved`],
+docFile:[`documento`,`документ`,`document`],
+privTitle:[`Privacy, in parole semplici`,`Конфиденциальность простыми словами`,`Privacy, in plain words`],
+priv1h:[`Dove sono i tuoi dati`,`Где ваши данные`,`Where your data is`],
+priv1:[`Tutto quello che inserisci (riquadri, scadenze, note, foto e PDF) resta <b>solo su questo telefono</b>, nella memoria del browser. Non viene inviato a nessun server.`,`Всё, что вы вводите (разделы, сроки, заметки, фото и PDF), хранится <b>только на этом телефоне</b>, в памяти браузера. Ничего не отправляется ни на какой сервер.`,`Everything you enter (areas, deadlines, notes, photos and PDFs) stays <b>only on this phone</b>, in the browser's memory. Nothing is sent to any server.`],
+priv2h:[`Chi li può vedere`,`Кто может их видеть`,`Who can see it`],
+priv2:[`Solo tu. Nessun altro, nemmeno chi ha creato Memovita, può leggere i tuoi dati.`,`Только вы. Никто другой, даже создатели Memovita, не может прочитать ваши данные.`,`Only you. Nobody else, not even the people who made Memovita, can read your data.`],
+priv3h:[`Cosa non facciamo`,`Чего мы не делаем`,`What we don't do`],
+priv3:[`Niente pubblicità, niente vendita di dati, niente profilazione. Non ti chiediamo nome, email o numero di telefono.`,`Никакой рекламы, продажи данных и профилирования. Мы не спрашиваем имя, email или номер телефона.`,`No ads, no selling of data, no profiling. We don't ask for your name, email or phone number.`],
+priv4h:[`Cosa raccogliamo`,`Что мы собираем`,`What we collect`],
+priv4:[`Nulla. In questa versione di prova non ci sono statistiche di utilizzo né tracciamenti.`,`Ничего. В этой тестовой версии нет ни статистики использования, ни отслеживания.`,`Nothing. This test version has no usage statistics and no tracking.`],
+priv5h:[`Se cambi telefono o cancelli il browser`,`Если вы меняете телефон или очищаете браузер`,`If you change phone or clear the browser`],
+priv5:[`I dati si perdono, perché esistono solo qui. Esporta ogni tanto un backup dal Profilo e conservalo dove preferisci.`,`Данные пропадут, потому что существуют только здесь. Время от времени делайте резервную копию в Профиле и храните её где удобно.`,`Your data is lost, because it exists only here. Export a backup from Profile every now and then and keep it wherever you prefer.`],
+priv6h:[`Cancellare tutto`,`Удалить всё`,`Deleting everything`],
+priv6:[`Dal Profilo, "Cancella tutti i dati" elimina ogni cosa da questo telefono in modo definitivo.`,`В Профиле кнопка «Удалить все данные» навсегда стирает всё с этого телефона.`,`In Profile, "Delete all data" permanently erases everything from this phone.`],
+priv7h:[`Nelle prossime versioni`,`В следующих версиях`,`In future versions`],
+priv7:[`Accesso con email, condivisione in famiglia e scansione IA richiederanno di salvare alcuni dati in modo protetto (server in Europa, cifratura, regole GDPR). Te lo chiederemo sempre prima, e potrai dire di no.`,`Вход по email, общий доступ для семьи и сканирование с ИИ потребуют защищённо хранить часть данных (сервер в Европе, шифрование, правила GDPR). Мы всегда спросим вас заранее, и вы сможете отказаться.`,`Email sign-in, family sharing and AI scanning will require saving some data securely (servers in Europe, encryption, GDPR rules). We will always ask you first, and you can say no.`],
+priv8:[`Versione di prova: non inserire documenti che non vuoi tenere sul telefono.`,`Тестовая версия: не добавляйте документы, которые не хотите хранить на телефоне.`,`Test version: don't add documents you don't want to keep on your phone.`],
+wipeT:[`Cancellare tutti i dati?`,`Удалить все данные?`,`Delete all data?`],
+wipeBody:[`Riquadri, scadenze, note e documenti vengono eliminati da questo telefono. Non si può annullare.`,`Разделы, сроки, заметки и документы будут удалены с этого телефона. Это нельзя отменить.`,`Areas, deadlines, notes and documents will be deleted from this phone. This cannot be undone.`],
+wipeBtn:[`Cancella tutto`,`Удалить всё`,`Delete everything`],
+dataDeleted:[`Dati cancellati`,`Данные удалены`,`Data deleted`],
+restoreT:[`Ripristinare il backup?`,`Восстановить резервную копию?`,`Restore the backup?`],
+restoreBody:[`I dati attuali su questo telefono vengono sostituiti da quelli del file.`,`Текущие данные на этом телефоне будут заменены данными из файла.`,`The current data on this phone will be replaced by the data in the file.`],
+restoreBtn:[`Ripristina`,`Восстановить`,`Restore`],
+restored:[`Backup ripristinato`,`Резервная копия восстановлена`,`Backup restored`],
+notBackup:[`Questo file non è un backup di Memovita`,`Этот файл не является резервной копией Memovita`,`This file is not a Memovita backup`],
+choosePdf:[`Scegli un file PDF`,`Выберите PDF-файл`,`Choose a PDF file`],
+chooseImg:[`Scegli una foto o uno screenshot`,`Выберите фото или скриншот`,`Choose a photo or screenshot`],
+savingNow:[`Salvataggio in corso...`,`Сохранение...`,`Saving...`],
+photoDefault:[`Foto `,`Фото `,`Photo `],
+docDefault:[`Documento`,`Документ`,`Document`],
+cantRead:[`Non riesco a leggere il file. Riprova`,`Не удаётся прочитать файл. Попробуйте ещё раз`,`I can't read the file. Try again`],
+photoAdded1:[`Foto aggiunta`,`Фото добавлено`,`Photo added`],
+photosAdded:[n=>n+` foto aggiunte`,n=>`Добавлено фото: `+n,n=>n+` photos added`],
+pdfAdded1:[`PDF aggiunto`,`PDF добавлен`,`PDF added`],
+pdfsAdded:[n=>n+` PDF aggiunti`,n=>`Добавлено PDF: `+n,n=>n+` PDFs added`]
+};
+/* nomi predefiniti: si traducono insieme alla lingua, solo se l'utente non li ha cambiati */
+const CANON=[
+['Casa','Дом','Home'],['Macchina','Машина','Car'],['Lavoro','Работа','Work'],['Sport','Спорт','Sport'],['Scuola/Asilo','Школа/Садик','School/Nursery'],['Vacanza','Отпуск','Holiday'],['Hobby','Хобби','Hobbies'],['Salute','Здоровье','Health'],
+['Bollette luce','Счета за свет','Electricity bills'],['Bollette gas','Счета за газ','Gas bills'],['Bollette acqua','Счета за воду','Water bills'],['Contatori','Счётчики','Meters'],['Raccolta rifiuti','Вывоз мусора','Waste collection'],['Condominio','Домовые взносы','Building fees'],
+['Assicurazione','Страховка','Insurance'],['Bollo','Налог на авто','Car tax'],['Revisione','Техосмотр','Car inspection'],['Tagliando','Плановое ТО','Service'],
+['Orari di lavoro','График работы','Work schedule'],['Buste paga','Расчётные листки','Payslips'],['CU','CU (справка о доходах)','CU (tax certificate)'],['Riunioni ed eventi','Встречи и события','Meetings and events'],
+['Corsi e allenamenti','Занятия и тренировки','Classes and training'],['Scheda','Программа тренировок','Workout plan'],['Abbonamento palestra','Абонемент в зал','Gym membership'],
+['Materiale utile','Полезные материалы','Useful materials'],['Circolari','Объявления школы','School notices'],['Calendario scolastico','Школьный календарь','School calendar'],
+['Periodi','Даты','Dates'],['Biglietti','Билеты','Tickets'],['Parcheggio','Парковка','Parking'],['Alberghi e pacchetti','Отели и пакеты','Hotels and packages'],
+['Giorni di frequenza','Дни занятий','Days attended'],['Pagamenti corso','Оплата курса','Course payments'],['Cose utili','Полезное','Useful things'],
+['Appuntamenti','Приёмы и записи','Appointments'],['Esami e documenti','Анализы и документы','Tests and documents'],
+['Supermercato','Супермаркет','Supermarket'],['Farmacia','Аптека','Pharmacy'],
+['Latte','Молоко','Milk'],['Pane','Хлеб','Bread'],['Uova','Яйца','Eggs'],['Acqua','Вода','Water'],['Frutta','Фрукты','Fruit'],['Cerotti','Пластыри','Plasters'],['Tachipirina','Парацетамол','Paracetamol'],['Detersivo piatti','Средство для посуды','Dish soap'],['Carta igienica','Туалетная бумага','Toilet paper'],['Sacchetti spazzatura','Мусорные пакеты','Bin bags']
+];
+const CMAP={};CANON.forEach(r=>r.forEach(v=>{CMAP[v]=r;}));
+function cn(s){const r=CMAP[s];return r?r[LANGS.indexOf(lang)]:s;}
+/* parole chiave extra per i reparti (russo e inglese) */
+const KWX={
+  frutta:['яблок','банан','груш','апельсин','лимон','мандарин','салат','помидор','томат','огурц','кабачк','картоф','морков','чеснок','фрукт','овощ','клубник','виноград','киви','шпинат','перец','баклажан','гриб','зелень','петрушк','укроп','авокадо','ананас','сельдерей','брокколи','капуст',' лук ','apple','banana',' pear','orange','lemon','lettuce','salad','tomato','zucchini','potato','carrot','onion','garlic','fruit',' veg','strawberr','grape','spinach','pepper','mushroom','avocado','cucumber','broccoli','cabbage','berries','eggplant'],
+  pane:['хлеб','булк','батон','печенье','сухар','круассан','пирог','торт','лаваш','bread','cracker','toast','cake','croissant','bagel',' bun'],
+  latte:['молок','йогурт','сливочн','сыр','моцарелл','пармезан','творог','яйц','сливк','сметан','кефир','маскарпоне','milk','yogurt','yoghurt','butter','cheese','mozzarella','parmesan','ricotta',' egg','kefir'],
+  carne:['курица','кури','говяд','свинин','мяс','колбас','ветчин','салями','рыба','рыбы','лосос','треск','креветк','сосиск','индейк','фарш','бекон','форел','chicken','beef','pork','meat','sausage',' ham','salami',' fish','salmon',' cod','shrimp','prawn','turkey','bacon','mince','steak'],
+  dispensa:['макарон','спагетт','пенне','лапш',' рис','мука','муки','сахар','соль','масло','уксус','консерв','горох','нут ','фасол','чечевиц','тунец','кофе',' чай','мёд',' мед ','варенье','джем','хлопья','соус','специ','шоколад','нутелла','песто','майонез','кетчуп','дрожж','бульон','pasta','spaghetti','penne',' rice','flour','sugar',' salt',' oil','vinegar','beans','chickpea','lentil','tuna','coffee',' tea','honey',' jam','cereal','sauce','spice','chocolate','nutella','pesto','mayo','ketchup','yeast','broth'],
+  surgelati:['заморож','мороженое','горошек','наггетс','пельмен','вареник','frozen','ice cream',' peas','nuggets','fish fingers'],
+  bevande:['вода','воды','вино','пиво','сок','кола','лимонад','напит','шампанск','просекко','минеральн','water','wine','beer','juice','cola',' soda','lemonade','drink','prosecco','champagne'],
+  pulizia:['порошок','стирально','отбелив','моющ','чистящ','губк','мусорн','фольг','плёнк','пленк','посудомоеч','швабр','тряпк','детергент','detergent','laundry','bleach','sponge','trash bag','bin bag','foil','cling','dishwasher','dish soap',' mop','cleaner','washing'],
+  igiene:['шампун','бальзам','мыло','гель для душа','зубн','дезодорант','туалетн','прокладк','бритв','крем','вата','влажные салфетки','платочки','подгузник','тампон','ополаскивател','ватные','shampoo','conditioner','soap','shower gel','toothpaste','toothbrush','deodorant','toilet paper','tampon','razor',' cream','cotton','wipes','tissue','diaper','nappies','mouthwash','floss','lotion'],
+  farmaci:['таблетк','парацетамол','ибупрофен','аспирин','пластырь','антисептик','градусник','термометр','витамин','сироп','капли','бинт','антигистамин','добавк','спрей','лекарств','нурофен','аптеч','paracetamol','ibuprofen','aspirin','plaster','band-aid','bandage','antiseptic','thermometer','vitamin','syrup','drops','gauze','antihistamine','supplement','nasal','medicine',' pills','tablet','painkiller']
+};
+/* cambio lingua: i nomi predefiniti seguono la lingua, i nomi scelti dall'utente restano */
+function retitle(){
+  S.areas.forEach(a=>{a.name=cn(a.name);(a.subs||[]).forEach(s=>{s.name=cn(s.name);});});
+  (S.lists||[]).forEach(l=>{l.name=cn(l.name);l.usual=(l.usual||[]).map(cn);(l.items||[]).forEach(i=>{i.name=cn(i.name);});});
+}
+
 const TEMI=[
   {bg:'#DCE6F2',e:'⛄'},{bg:'#F4D3DC',e:'❤️'},{bg:'#CFE3C2',e:'🌱'},{bg:'#E2D3EE',e:'🌸'},
   {bg:'#F7E7B8',e:'🌼'},{bg:'#FFE27A',e:'☀️'},{bg:'#9FD3E6',e:'🌊'},{bg:'#F7B9C2',e:'🍉'},
   {bg:'#C9B3DB',e:'🍇'},{bg:'#9CB09A',e:'🎃'},{bg:'#C98552',e:'🍂'},{bg:'#FFFFFF',e:'❄️'}
 ];
 const COLORI=['#1D4ED8','#557563','#3F4A5A','#15803D','#A15C07','#0E7490','#7E22CE','#BE185D','#9A5B2E','#6B2D5C'];
-const RIPETI=[['','Nessuna'],['settimanale','Ogni settimana'],['mensile','Ogni mese'],['bimestrale','Ogni 2 mesi'],['trimestrale','Ogni 3 mesi'],['semestrale','Ogni 6 mesi'],['annuale','Ogni anno'],['biennale','Ogni 2 anni']];
-const PREAVVISI=[[365,'1 anno'],[182,'6 mesi'],[90,'3 mesi'],[30,'30 giorni'],[7,'7 giorni'],[1,'1 giorno']];
+function RIPETI(){return [['',t('rep_none')],['settimanale',t('rep_week')],['mensile',t('rep_month')],['bimestrale',t('rep_2m')],['trimestrale',t('rep_3m')],['semestrale',t('rep_6m')],['annuale',t('rep_year')],['biennale',t('rep_2y')]];}
+function PREAVVISI(){return [[365,t('pre_365')],[182,t('pre_182')],[90,t('pre_90')],[30,t('pre_30')],[7,t('pre_7')],[1,t('pre_1')]];}
 const DEF_REMS=[30,7,1];
 
 const P='stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"';
@@ -313,7 +699,7 @@ function defaultAreas(){
     ['Hobby','#7E22CE','hobby',['Giorni di frequenza','Pagamenti corso','Cose utili']],
     ['Salute','#BE185D','salute',['Appuntamenti','Esami e documenti']]
   ];
-  return d.map(([name,color,icon,subs])=>({id:uid(),name,color,icon,subs:subs.map(n=>({id:uid(),name:n,entries:[],files:[],notes:''}))}));
+  return d.map(([name,color,icon,subs])=>({id:uid(),name:cn(name),color,icon,subs:subs.map(n=>({id:uid(),name:cn(n),entries:[],files:[],notes:''}))}));
 }
 
 /* ---------- utilità ---------- */
@@ -324,20 +710,19 @@ function parse(s){const a=String(s).split('-').map(Number);return new Date(a[0],
 function today(){return iso(new Date());}
 function diff(s){return Math.round((parse(s)-parse(today()))/86400000);}
 function fmtShort(s){const d=parse(s);return d.getDate()+' '+MESIb[d.getMonth()]+(d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():'');}
-function fmtLong(s){const d=parse(s);return GIORNI[d.getDay()]+' '+d.getDate()+' '+MESI[d.getMonth()].toLowerCase()+' '+d.getFullYear();}
-function money(n){if(n===''||n==null||isNaN(n))return '';try{return Number(n).toLocaleString('it-IT',{style:'currency',currency:'EUR'});}catch(e){return Number(n).toFixed(2)+' €';}}
+function fmtLong(s){const d=parse(s);return GIORNI[d.getDay()]+' '+d.getDate()+' '+MESIg[d.getMonth()]+' '+d.getFullYear();}
+function money(n){if(n===''||n==null||isNaN(n))return '';try{return Number(n).toLocaleString(DATA[lang].loc,{style:'currency',currency:'EUR'});}catch(e){return Number(n).toFixed(2)+' €';}}
 function addMonths(d,n){const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return d;}
-const WDL=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
 function wdn(d){return (d.getDay()+6)%7+1;}
 function nextDate(s,rep,days){const d=parse(s);if(rep==='settimanale'){if(days&&days.length){for(let i=0;i<7;i++){d.setDate(d.getDate()+1);if(days.indexOf(wdn(d))>=0)return iso(d);}return iso(d);}d.setDate(d.getDate()+7);return iso(d);}const m={mensile:1,bimestrale:2,trimestrale:3,semestrale:6,annuale:12,biennale:24}[rep];return m?iso(addMonths(d,m)):null;}
-function repLabel(e){if(e.repeat==='settimanale'&&e.days&&e.days.length)return 'Ogni '+e.days.slice().sort((a,b)=>a-b).map(n=>WDL[n-1]).join(', ');return (RIPETI.find(r=>r[0]===e.repeat)||['',''])[1];}
-function rel(s){const n=diff(s);if(n<0)return n===-1?'scaduta ieri':'scaduta da '+(-n)+' gg';if(n===0)return 'oggi';if(n===1)return 'domani';if(n<=31)return 'tra '+n+' gg';if(n<=60)return 'tra '+Math.round(n/7)+' settimane';if(n<=400)return 'tra '+Math.round(n/30.4)+' mesi';return fmtShort(s);}
+function repLabel(e){if(e.repeat==='settimanale'&&e.days&&e.days.length)return t('repEvery',e.days.slice().sort((a,b)=>a-b).map(n=>WDL[n-1]).join(', '));return (RIPETI().find(r=>r[0]===e.repeat)||['',''])[1];}
+function rel(s){const n=diff(s);if(n<0)return n===-1?t('relLateY'):t('relLate',-n);if(n===0)return t('relToday');if(n===1)return t('relTomorrow');if(n<=31)return t('relInDays',n);if(n<=60)return t('relInWeeks',Math.round(n/7));if(n<=400)return t('relInMonths',Math.round(n/30.4));return fmtShort(s);}
 function remsOf(e){if(Array.isArray(e.rems))return e.rems;if(e.rem)return [e.rem];return (S.settings.rems||DEF_REMS);}
-function remLabel(n){const r=PREAVVISI.find(x=>x[0]===n);return r?r[1]:n+' giorni';}
+function remLabel(n){const r=PREAVVISI().find(x=>x[0]===n);return r?r[1]:t('nDays',n);}
 /* stadio attuale: l'avviso più recente già scattato (0 = oggi o scaduta) */
 function stage(e){const d=diff(e.date);if(d<=0)return 0;const passed=remsOf(e).filter(t=>d<=t);return passed.length?Math.min.apply(null,passed):null;}
 function isHot(e){const st=stage(e);if(st===null)return false;if(st===0)return true;return e.ack!==st;}
-function stageText(e){const st=stage(e);if(st===null||st===0)return '';return 'Avviso '+remLabel(st)+' prima';}
+function stageText(e){const st=stage(e);if(st===null||st===0)return '';return t('stageText',remLabel(st));}
 
 /* ---------- spesa ---------- */
 const REPARTI=[
@@ -353,12 +738,12 @@ const REPARTI=[
   ['farmaci','Farmaci e salute',['tachipirina','paracetamol','ibuprofen','moment','aspirin','cerott','disinfett','termometr','vitamin','sciroppo','collirio','garze','antistaminic','integrator','pastigli','spray nasal','fermenti']],
   ['altro','Altro',[]]
 ];
-function guessDept(name){const n=' '+String(name).toLowerCase()+' ';for(const r of REPARTI){for(const k of r[2]){if(n.indexOf(k)>=0)return r[0];}}return 'altro';}
-function deptName(id){const r=REPARTI.find(x=>x[0]===id);return r?r[1]:'Altro';}
+function guessDept(name){const n=' '+String(name).toLowerCase()+' ';for(const r of REPARTI){for(const k of r[2].concat(KWX[r[0]]||[])){if(n.indexOf(k)>=0)return r[0];}}return 'altro';}
+function deptName(id){return t('d_'+id);}
 function defaultLists(){return [
-  {id:uid(),name:'Supermercato',color:'#0E7490',items:[],usual:['Latte','Pane','Uova','Acqua','Frutta']},
-  {id:uid(),name:'Farmacia',color:'#BE185D',items:[],usual:['Cerotti','Tachipirina']},
-  {id:uid(),name:'Casa',color:'#557563',items:[],usual:['Detersivo piatti','Carta igienica','Sacchetti spazzatura']}
+  {id:uid(),name:cn('Supermercato'),color:'#0E7490',items:[],usual:['Latte','Pane','Uova','Acqua','Frutta'].map(cn)},
+  {id:uid(),name:cn('Farmacia'),color:'#BE185D',items:[],usual:['Cerotti','Tachipirina'].map(cn)},
+  {id:uid(),name:cn('Casa'),color:'#557563',items:[],usual:['Detersivo piatti','Carta igienica','Sacchetti spazzatura'].map(cn)}
 ];}
 let shopSel=null;
 function findList(id){return (S.lists||[]).find(l=>l.id===id);}
@@ -369,14 +754,16 @@ function cap(t){t=String(t).trim();return t.charAt(0).toUpperCase()+t.slice(1);}
 const KEY='memovita:v1';
 let S=null;
 function load(){
-  try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&Array.isArray(o.areas))return o;}}catch(e){}
-  return {areas:defaultAreas(),onboarded:false,settings:{rems:DEF_REMS.slice()}};
+  try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&Array.isArray(o.areas)){setLangVar((o.settings&&o.settings.lang)||'it');return o;}}}catch(e){}
+  setLangVar(detectLang());
+  return {areas:defaultAreas(),onboarded:false,settings:{rems:DEF_REMS.slice(),lang:lang}};
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('Spazio pieno sul telefono: elimina qualche allegato');}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast(t('storageFull'));}}
 S=load();
 if(!Array.isArray(S.lists)||!S.lists.length)S.lists=defaultLists();
 if(!Array.isArray(S.todos))S.todos=[];
 if(!S.settings)S.settings={};
+if(!S.settings.lang)S.settings.lang=lang;
 if(!Array.isArray(S.settings.rems))S.settings.rems=S.settings.rem?Array.from(new Set([S.settings.rem,1])).sort((a,b)=>b-a):DEF_REMS.slice();
 
 function findArea(id){return S.areas.find(a=>a.id===id);}
@@ -393,26 +780,26 @@ function todoAt(t){if(!t.remDate)return null;const d=parse(t.remDate);const tm=(
 function todoHot(t){const d=todoAt(t);return !t.done&&!!d&&Date.now()>=d.getTime();}
 function todoHotList(){return (S.todos||[]).filter(todoHot);}
 function totalHot(){return hotList().length+todoHotList().length;}
-function todoWhen(t){if(!t.remDate)return '';const n=diff(t.remDate);const day=n===0?'oggi':n===1?'domani':n===-1?'ieri':fmtShort(t.remDate);return day+(t.remTime?' alle '+t.remTime:'');}
+function todoWhen(t){if(!t.remDate)return '';const n=diff(t.remDate);const day=n===0?t0('relToday'):n===1?t0('relTomorrow'):n===-1?t0('yesterday'):fmtShort(t.remDate);return day+(t.remTime?t0('atTime',t.remTime):'');}
 function quickRem(kind){const now=new Date();if(kind==='oggi'){let h=now.getHours()<17?18:Math.min(now.getHours()+1,23);return {remDate:today(),remTime:String(h).padStart(2,'0')+':00'};}
   if(kind==='domani'){const d=new Date();d.setDate(d.getDate()+1);return {remDate:iso(d),remTime:'09:00'};}return {remDate:'',remTime:''};}
 let todoQuick='';
 function subStatus(s){
   const open=s.entries.filter(e=>!e.done).sort((x,y)=>x.date.localeCompare(y.date));
-  if(!open.length)return {cls:'st-none',txt:s.entries.length?'Tutto fatto':'Vuota',next:null};
+  if(!open.length)return {cls:'st-none',txt:s.entries.length?t('allDone'):t('empty'),next:null};
   const e=open[0],n=diff(e.date);
   if(n<0)return {cls:'st-late',txt:rel(e.date),next:e};
   if(isHot(e))return {cls:'st-soon',txt:rel(e.date),next:e};
-  return {cls:'st-ok',txt:'Prossima: '+fmtShort(e.date),next:e};
+  return {cls:'st-ok',txt:t('nextP',fmtShort(e.date)),next:e};
 }
 function areaStatus(a){
   const open=[];a.subs.forEach(s=>s.entries.forEach(e=>{if(!e.done)open.push({s,e});}));
   open.sort((x,y)=>x.e.date.localeCompare(y.e.date));
   const hot=open.filter(o=>isHot(o.e));
   if(hot.length===1)return {hot:1,txt:hot[0].e.title+' '+rel(hot[0].e.date)};
-  if(hot.length>1)return {hot:hot.length,txt:hot.length+' in scadenza'};
-  if(open.length)return {hot:0,txt:'Prossima: '+fmtShort(open[0].e.date)};
-  return {hot:0,txt:a.subs.some(s=>s.entries.length||s.files.length)?'Tutto in ordine':'Da compilare'};
+  if(hot.length>1)return {hot:hot.length,txt:t('nDue',hot.length)};
+  if(open.length)return {hot:0,txt:t('nextP',fmtShort(open[0].e.date))};
+  return {hot:0,txt:a.subs.some(s=>s.entries.length||s.files.length)?t('allOrder'):t('toFill')};
 }
 function dotsFor(dateStr){
   const c=[];S.areas.forEach(a=>a.subs.forEach(s=>s.entries.forEach(e=>{if(!e.done&&e.date===dateStr&&c.indexOf(a.color)<0)c.push(a.color);})));
@@ -438,12 +825,12 @@ async function saveFile(filename,data){
   if(!DL){
     try{const blob=data instanceof Blob?data:new Blob([data],{type:'application/json'});const url=URL.createObjectURL(blob);
       const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
-      setTimeout(()=>URL.revokeObjectURL(url),4000);toast('File pronto');}
-    catch(e){toast('Salvataggio non riuscito. Riprova');}
+      setTimeout(()=>URL.revokeObjectURL(url),4000);toast(t('fileReady'));}
+    catch(e){toast(t('saveFail'));}
     return;
   }
-  try{await DL.save({filename,data});toast('File pronto');}
-  catch(err){const c=err&&err.code;if(c==='declined')return;if(c==='rate_limited'){toast('Attendi un attimo e riprova');return;}toast('Salvataggio non disponibile qui');}
+  try{await DL.save({filename,data});toast(t('fileReady'));}
+  catch(err){const c=err&&err.code;if(c==='declined')return;if(c==='rate_limited'){toast(t('waitRetry'));return;}toast(t('saveNA'));}
 }
 
 /* ---------- navigazione ---------- */
@@ -467,14 +854,15 @@ function render(){
   else if(V.name==='todo')app.innerHTML=vTodo();
   renderNav();loadThumbs();
   if(V.name==='search'){const i=document.getElementById('q');if(i){i.addEventListener('input',()=>{query=i.value;document.getElementById('res').innerHTML=searchResults();});}}
-  if(V.name==='sub'){const t=document.getElementById('notes');if(t)t.addEventListener('change',()=>{const s=findSub(V.aid,V.sid);if(s){s.notes=t.value;save();toast('Note salvate');}});}
+  if(V.name==='sub'){const t=document.getElementById('notes');if(t)t.addEventListener('change',()=>{const s=findSub(V.aid,V.sid);if(s){s.notes=t.value;save();toast(t0('notesSaved'));}});}
   if(!S.onboarded)showOnboarding();
 }
 function renderNav(){
   const cur={home:'home',todo:'home',area:'home',sub:'home',alerts:'home',search:'home',calendar:'calendar',shop:'shop',profile:'profile'}[V.name];
   const b=(id,lab,ic)=>'<button data-act="tab" data-v="'+id+'" '+(cur===id?'aria-current="page"':'')+'>'+ic+lab+'</button>';
-  document.getElementById('navin').innerHTML=b('home','Home',I.home(24))+b('calendar','Calendario',I.cal(24))+
-    '<button class="plus" data-act="add" aria-label="Aggiungi">'+I.plus(28)+'</button>'+b('shop','Spesa',I.cart(24))+b('profile','Profilo',I.user(24));
+  document.querySelector('nav.nav').setAttribute('aria-label',t('navLabel'));
+  document.getElementById('navin').innerHTML=b('home',t('navHome'),I.home(24))+b('calendar',t('navCal'),I.cal(24))+
+    '<button class="plus" data-act="add" aria-label="'+t('navAdd')+'">'+I.plus(28)+'</button>'+b('shop',t('navShop'),I.cart(24))+b('profile',t('navProfile'),I.user(24));
 }
 function falling(e,n){let h='';const L=['5%','24%','45%','66%','86%'];for(let i=0;i<(n||5);i++)h+='<span class="fall" aria-hidden="true" style="left:'+L[i%5]+';animation-delay:'+(i*1.8)+'s;animation-duration:'+(8+i%3)+'s">'+e+'</span>';return h;}
 function dotsHTML(c){return '<span class="dots">'+c.map(x=>'<i style="background:'+x+'"></i>').join('')+'</span>';}
@@ -488,14 +876,14 @@ function vHome(){
   const allUp=allOpen();
   const up=allUp.filter(o=>{const st=stage(o.e);return st!==null&&(isHot(o.e)||diff(o.e.date)<=7);}).slice(0,3);
   const tHot=todoHotList();
-  let rows=(up.length||tHot.length)?tHot.map(t=>'<button class="crow" style="background:'+TODO_COLOR+'" data-act="tab" data-v="todo"><span class="ic">'+svg('todo',22)+'</span><span class="tx"><span class="t">'+esc(t.text)+'</span><span class="s">Da fare</span></span><span class="when hot">'+esc(todoWhen(t))+'</span></button>').join('')+up.map(o=>crow(o)).join(''):(allUp.length?'<div class="empty">Nessun avviso per ora: le scadenze compaiono qui solo quando scatta il preavviso che hai scelto. Le trovi tutte nel Calendario.</div>':'<div class="empty">Nessuna scadenza in arrivo. Tocca il + in basso per aggiungere la prima.</div>');
+  let rows=(up.length||tHot.length)?tHot.map(t=>'<button class="crow" style="background:'+TODO_COLOR+'" data-act="tab" data-v="todo"><span class="ic">'+svg('todo',22)+'</span><span class="tx"><span class="t">'+esc(t.text)+'</span><span class="s">'+t0('todo')+'</span></span><span class="when hot">'+esc(todoWhen(t))+'</span></button>').join('')+up.map(o=>crow(o)).join(''):(allUp.length?'<div class="empty">'+t0('homeEmpty1')+'</div>':'<div class="empty">'+t0('homeEmpty2')+'</div>');
   const hiddenN=S.areas.filter(a=>a.hidden).length;
-  const tiles=S.areas.filter(a=>!a.hidden).map(a=>{const st=areaStatus(a);return '<button class="tile" style="background:'+a.color+'" data-act="area" data-a="'+a.id+'"><span class="ic">'+svg(a.icon,26)+'</span><span><span class="nm">'+esc(a.name)+'</span><br><span class="st">'+esc(st.txt)+'</span></span>'+(st.hot?'<span class="tbadge" aria-label="'+st.hot+' in scadenza">'+I.bell(15)+st.hot+'</span>':'')+'</button>';}).join('');
-  return '<header class="top"><div><div class="date">'+GIORNI[now.getDay()].replace(/^./,c=>c.toUpperCase())+' '+now.getDate()+' '+MESI[now.getMonth()].toLowerCase()+'</div><h1 class="brand">Memovita</h1><div class="slogan">la tua vita, senza dimenticare niente</div></div>'+
-    '<div class="topbtns"><button class="sbtn" data-act="tab" data-v="search" aria-label="Cerca">'+I.search(22)+'</button><button class="bell" data-act="tab" data-v="alerts" aria-label="Avvisi: '+allHot+'">'+I.bell(24,'#fff')+(allHot?'<span class="badge">'+allHot+'</span>':'')+'</button></div></header>'+
-    '<section class="calcard" style="background:'+t.bg+'">'+falling(t.e,5)+'<div class="head"><span class="month">'+I.cal(20)+MESI[now.getMonth()]+' '+now.getFullYear()+'</span><button class="pillbtn" data-act="tab" data-v="calendar">Apri calendario '+I.down(16)+'</button></div><div class="week">'+week+'</div></section>'+
-    '<section class="sec"><div class="sechead"><h2>In arrivo</h2>'+((up.length||tHot.length)?'<button class="link" data-act="tab" data-v="alerts">Vedi avvisi</button>':'')+'</div>'+rows+'</section>'+
-    '<section class="sec"><div class="sechead"><h2>Le mie aree</h2></div><div class="grid">'+tiles+todoTile()+'<button class="newtile" data-act="newarea">'+I.plus(20)+'Nuovo riquadro</button></div>'+(hiddenN?'<button class="link" data-act="tab" data-v="profile" style="margin-top:12px">'+hiddenN+(hiddenN===1?' riquadro nascosto':' riquadri nascosti')+': gestisci</button>':'')+'</section>';
+  const tiles=S.areas.filter(a=>!a.hidden).map(a=>{const st=areaStatus(a);return '<button class="tile" style="background:'+a.color+'" data-act="area" data-a="'+a.id+'"><span class="ic">'+svg(a.icon,26)+'</span><span><span class="nm">'+esc(a.name)+'</span><br><span class="st">'+esc(st.txt)+'</span></span>'+(st.hot?'<span class="tbadge" aria-label="'+t0('nDue',st.hot)+'">'+I.bell(15)+st.hot+'</span>':'')+'</button>';}).join('');
+  return '<header class="top"><div><div class="date">'+GIORNI[now.getDay()].replace(/^./,c=>c.toUpperCase())+' '+now.getDate()+' '+MESIg[now.getMonth()]+'</div><h1 class="brand">Memovita</h1><div class="slogan">'+t0('slogan')+'</div></div>'+
+    '<div class="topbtns"><button class="sbtn" data-act="tab" data-v="search" aria-label="'+t0('search')+'">'+I.search(22)+'</button><button class="bell" data-act="tab" data-v="alerts" aria-label="'+t0('alertsN',allHot)+'">'+I.bell(24,'#fff')+(allHot?'<span class="badge">'+allHot+'</span>':'')+'</button></div></header>'+
+    '<section class="calcard" style="background:'+t.bg+'">'+falling(t.e,5)+'<div class="head"><span class="month">'+I.cal(20)+MESI[now.getMonth()]+' '+now.getFullYear()+'</span><button class="pillbtn" data-act="tab" data-v="calendar">'+t0('openCal')+' '+I.down(16)+'</button></div><div class="week">'+week+'</div></section>'+
+    '<section class="sec"><div class="sechead"><h2>'+t0('upcoming')+'</h2>'+((up.length||tHot.length)?'<button class="link" data-act="tab" data-v="alerts">'+t0('seeAlerts')+'</button>':'')+'</div>'+rows+'</section>'+
+    '<section class="sec"><div class="sechead"><h2>'+t0('myAreas')+'</h2></div><div class="grid">'+tiles+todoTile()+'<button class="newtile" data-act="newarea">'+I.plus(20)+t0('newArea')+'</button></div>'+(hiddenN?'<button class="link" data-act="tab" data-v="profile" style="margin-top:12px">'+t0('hiddenAreas',hiddenN)+'</button>':'')+'</section>';
 }
 function crow(o){
   const hot=isHot(o.e);
@@ -505,45 +893,45 @@ function crow(o){
 
 function vArea(){
   const a=findArea(V.aid);if(!a){V={name:'home'};return vHome();}
-  const rows=a.subs.map(s=>{const st=subStatus(s);const extra=s.files.length?' · '+s.files.length+' doc':'';return '<button class="row" data-act="sub" data-a="'+a.id+'" data-s="'+s.id+'"><span class="dot '+st.cls+'"></span><span class="tx"><span class="t">'+esc(s.name)+'</span><span class="s">'+esc(st.txt+extra)+'</span></span>'+I.next(20)+'</button>';}).join('');
-  return '<div class="backbar"><button class="iconbtn" data-act="back" aria-label="Indietro">'+I.back(22)+'</button><button class="txtbtn" data-act="editarea" data-a="'+a.id+'">Modifica riquadro</button></div>'+
+  const rows=a.subs.map(s=>{const st=subStatus(s);const extra=s.files.length?t('docShort',s.files.length):'';return '<button class="row" data-act="sub" data-a="'+a.id+'" data-s="'+s.id+'"><span class="dot '+st.cls+'"></span><span class="tx"><span class="t">'+esc(s.name)+'</span><span class="s">'+esc(st.txt+extra)+'</span></span>'+I.next(20)+'</button>';}).join('');
+  return '<div class="backbar"><button class="iconbtn" data-act="back" aria-label="'+t('back')+'">'+I.back(22)+'</button><button class="txtbtn" data-act="editarea" data-a="'+a.id+'">'+t('editArea')+'</button></div>'+
     '<div class="hero" style="background:'+a.color+'"><span class="ic">'+svg(a.icon,30)+'</span><div><h1>'+esc(a.name)+'</h1><p>'+esc(areaStatus(a).txt)+'</p></div></div>'+
-    (a.subs.length?'<div class="list">'+rows+'</div>':'<div class="empty">Questo riquadro è vuoto. Aggiungi la prima sottovoce, per esempio "Assicurazione" o "Bollette".</div>')+
-    '<button class="addrow" data-act="newsub" data-a="'+a.id+'">'+I.plus(20)+'Nuova sottovoce</button>';
+    (a.subs.length?'<div class="list">'+rows+'</div>':'<div class="empty">'+t('areaEmpty')+'</div>')+
+    '<button class="addrow" data-act="newsub" data-a="'+a.id+'">'+I.plus(20)+t('newSub')+'</button>';
 }
 
 function gcalURL(a,s,e){
   const d=parse(e.date);const d2=new Date(d);d2.setDate(d.getDate()+1);const f=x=>iso(x).replace(/-/g,'');
-  const details=['Memovita: '+a.name+' › '+s.name,money(e.amount)?'Importo: '+money(e.amount):'',e.notes||''].filter(Boolean).join('\n');
+  const details=['Memovita: '+a.name+' › '+s.name,money(e.amount)?t('amountLbl')+money(e.amount):'',e.notes||''].filter(Boolean).join('\n');
   return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.title)+'&dates='+f(d)+'/'+f(d2)+'&details='+encodeURIComponent(details);
 }
 function vSub(){
   const a=findArea(V.aid),s=findSub(V.aid,V.sid);if(!a||!s){V={name:'home'};return vHome();}
   const open=s.entries.filter(e=>!e.done).sort((x,y)=>x.date.localeCompare(y.date));
   const done=s.entries.filter(e=>e.done).sort((x,y)=>(y.doneAt||y.date).localeCompare(x.doneAt||x.date));
-  let h='<div class="backbar"><button class="iconbtn" data-act="back" aria-label="Indietro">'+I.back(22)+'</button><button class="txtbtn" data-act="editsub" data-a="'+a.id+'" data-s="'+s.id+'">Rinomina</button></div>';
+  let h='<div class="backbar"><button class="iconbtn" data-act="back" aria-label="'+t('back')+'">'+I.back(22)+'</button><button class="txtbtn" data-act="editsub" data-a="'+a.id+'" data-s="'+s.id+'">'+t('rename')+'</button></div>';
   h+='<p class="muted" style="font-size:14px;font-weight:700;margin-bottom:2px">'+esc(a.name)+'</p><h1 style="font-size:28px;font-weight:800;margin-bottom:16px;word-break:break-word">'+esc(s.name)+'</h1>';
   if(open.length){
     const e=open[0];const hot=isHot(e);const st=stage(e);
-    h+='<section class="next" style="background:'+a.color+'"><div class="lbl">Prossima scadenza</div><div class="big">'+esc(e.title)+'</div><div class="meta">'+esc(fmtLong(e.date))+(money(e.amount)?' · '+esc(money(e.amount)):'')+'</div>'+
+    h+='<section class="next" style="background:'+a.color+'"><div class="lbl">'+t('nextDeadline')+'</div><div class="big">'+esc(e.title)+'</div><div class="meta">'+esc(fmtLong(e.date))+(money(e.amount)?' · '+esc(money(e.amount)):'')+'</div>'+
       '<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px"><span class="when'+(hot?' hot':'')+'">'+esc(rel(e.date))+'</span>'+(e.repeat?'<span class="when">'+esc(repLabel(e))+'</span>':'')+'</div>'+
-      '<p style="margin-top:10px;font-size:13px;font-weight:700">Avvisi: '+esc(remsOf(e).length?remsOf(e).slice().sort((a,b)=>b-a).map(remLabel).join(', ')+' prima':'solo il giorno della scadenza')+'</p>'+
+      '<p style="margin-top:10px;font-size:13px;font-weight:700">'+esc(remsOf(e).length?t('remsLine',remsOf(e).slice().sort((a,b)=>b-a).map(remLabel)):t('remsOnlyDue'))+'</p>'+
       (e.notes?'<p style="margin-top:10px;font-size:14px;line-height:1.45">'+esc(e.notes)+'</p>':'')+
-      '<div class="acts">'+(hot&&st>0?'<button class="wbtn" data-act="ack" data-e="'+e.id+'">'+I.bell(18)+'Ho visto l\'avviso</button>':'')+'<button class="wbtn" data-act="done" data-e="'+e.id+'">'+I.check(18)+(e.amount?'Segna come pagato':'Segna come fatto')+'</button>'+
-      '<a class="gbtn" href="'+gcalURL(a,s,e)+'" target="_blank" rel="noopener">'+I.cal(18)+'Aggiungi al calendario</a>'+
-      '<button class="gbtn" data-act="editentry" data-e="'+e.id+'">'+I.pen(18)+'Modifica</button></div></section>';
+      '<div class="acts">'+(hot&&st>0?'<button class="wbtn" data-act="ack" data-e="'+e.id+'">'+I.bell(18)+t('seenAlert')+'</button>':'')+'<button class="wbtn" data-act="done" data-e="'+e.id+'">'+I.check(18)+(e.amount?t('markPaid'):t('markDone'))+'</button>'+
+      '<a class="gbtn" href="'+gcalURL(a,s,e)+'" target="_blank" rel="noopener">'+I.cal(18)+t('addToCal')+'</a>'+
+      '<button class="gbtn" data-act="editentry" data-e="'+e.id+'">'+I.pen(18)+t('edit')+'</button></div></section>';
     if(open.length>1){h+='<div class="list" style="margin-bottom:12px">'+open.slice(1).map(x=>'<button class="row" data-act="editentry" data-e="'+x.id+'"><span class="dot '+(diff(x.date)<0?'st-late':isHot(x)?'st-soon':'st-ok')+'"></span><span class="tx"><span class="t">'+esc(x.title)+'</span><span class="s">'+esc(fmtShort(x.date)+(money(x.amount)?' · '+money(x.amount):''))+'</span></span>'+I.pen(18)+'</button>').join('')+'</div>';}
   }else{
-    h+='<div class="empty" style="margin-bottom:12px">Nessuna scadenza aperta. Aggiungine una e Memovita te la ricorda in tempo.</div>';
+    h+='<div class="empty" style="margin-bottom:12px">'+t('subEmpty')+'</div>';
   }
-  h+='<button class="addrow" data-act="newentry" style="margin-top:0;margin-bottom:24px">'+I.plus(20)+'Nuova scadenza</button>';
-  h+='<section class="sec"><div class="sechead"><h2>Documenti e foto</h2></div><div class="docbtns">'+
-    '<label class="docbtn">'+I.pdf(22)+'Aggiungi PDF<input type="file" accept="application/pdf" multiple data-upload="pdf" aria-label="Aggiungi PDF"></label>'+
-    '<label class="docbtn">'+I.cam(22)+'Foto o screenshot<input type="file" accept="image/*" multiple data-upload="img" aria-label="Aggiungi foto o screenshot"></label></div>';
-  if(s.files.length){h+='<div class="thumbs">'+s.files.map(f=>'<button class="thumb" data-act="file" data-f="'+f.id+'" aria-label="Apri '+esc(f.name)+'">'+(f.type==='img'?'<img alt="" data-thumb="'+f.id+'">':I.pdf(28)+'<span class="pdf">'+esc(f.name)+'</span>')+'</button>').join('')+'</div>';}
+  h+='<button class="addrow" data-act="newentry" style="margin-top:0;margin-bottom:24px">'+I.plus(20)+t('newDeadline')+'</button>';
+  h+='<section class="sec"><div class="sechead"><h2>'+t('docsPhotos')+'</h2></div><div class="docbtns">'+
+    '<label class="docbtn">'+I.pdf(22)+t('addPdf')+'<input type="file" accept="application/pdf" multiple data-upload="pdf" aria-label="'+t('addPdf')+'"></label>'+
+    '<label class="docbtn">'+I.cam(22)+t('photoShot')+'<input type="file" accept="image/*" multiple data-upload="img" aria-label="'+t('addPhotoShotAria')+'"></label></div>';
+  if(s.files.length){h+='<div class="thumbs">'+s.files.map(f=>'<button class="thumb" data-act="file" data-f="'+f.id+'" aria-label="'+esc(t('openX',f.name))+'">'+(f.type==='img'?'<img alt="" data-thumb="'+f.id+'">':I.pdf(28)+'<span class="pdf">'+esc(f.name)+'</span>')+'</button>').join('')+'</div>';}
   h+='</section>';
-  h+='<section class="sec"><div class="sechead"><h2>Note</h2></div><textarea id="notes" class="notes" placeholder="Numero contatore, codice cliente, contatti utili...">'+esc(s.notes||'')+'</textarea></section>';
-  if(done.length){h+='<section class="sec"><div class="sechead"><h2>Storico</h2></div><div class="list">'+done.map(x=>'<div class="row"><span class="dot st-ok"></span><span class="tx"><span class="t">'+esc(x.title)+'</span><span class="s">'+esc('Scadenza '+fmtShort(x.date)+(money(x.amount)?' · '+money(x.amount):'')+(x.doneAt?' · fatto il '+fmtShort(x.doneAt):''))+'</span></span><button class="iconbtn" style="width:38px;height:38px" data-act="undo" data-e="'+x.id+'" aria-label="Riapri">'+I.back(18)+'</button></div>').join('')+'</div></section>';}
+  h+='<section class="sec"><div class="sechead"><h2>'+t('notes')+'</h2></div><textarea id="notes" class="notes" placeholder="'+t('notesPh')+'">'+esc(s.notes||'')+'</textarea></section>';
+  if(done.length){h+='<section class="sec"><div class="sechead"><h2>'+t('history')+'</h2></div><div class="list">'+done.map(x=>'<div class="row"><span class="dot st-ok"></span><span class="tx"><span class="t">'+esc(x.title)+'</span><span class="s">'+esc(t('histDue')+fmtShort(x.date)+(money(x.amount)?' · '+money(x.amount):'')+(x.doneAt?t('histDone')+fmtShort(x.doneAt):''))+'</span></span><button class="iconbtn" style="width:38px;height:38px" data-act="undo" data-e="'+x.id+'" aria-label="'+t('reopen')+'">'+I.back(18)+'</button></div>').join('')+'</div></section>';}
   return h;
 }
 
@@ -556,71 +944,71 @@ function vCal(){
   for(let d=1;d<=days;d++){const s=iso(new Date(calView.y,calView.m,d));g+='<button class="mday'+(s===today()?' today':'')+(s===calSel?' sel':'')+'" data-act="selday" data-d="'+s+'" aria-label="'+esc(fmtLong(s))+'">'+d+dotsHTML(dotsFor(s))+'</button>';}
   const items=[];S.areas.forEach(a=>a.subs.forEach(s=>s.entries.forEach(e=>{if(e.date===calSel)items.push({a,s,e});})));
   const dayTodos=(S.todos||[]).filter(t=>t.remDate===calSel);
-  const list=(items.length||dayTodos.length)?dayTodos.map(todoRow).join('')+items.map(o=>o.e.done?'<div class="row" style="background:var(--surface);border-radius:18px;margin-bottom:8px"><span class="dot st-ok"></span><span class="tx"><span class="t">'+esc(o.e.title)+'</span><span class="s">'+esc(o.a.name+' · fatto')+'</span></span></div>':crow(o)).join(''):'<div class="empty">Nessuna scadenza in questo giorno.</div>';
-  return '<section class="calcard" style="background:'+t.bg+'">'+falling(t.e,5)+'<div class="head"><span class="month" style="font-size:20px">'+MESI[calView.m]+' '+calView.y+'</span><span class="calnav"><button data-act="mprev" aria-label="Mese precedente">'+I.back(20)+'</button><button data-act="mnext" aria-label="Mese successivo">'+I.next(20)+'</button></span></div><div class="mgrid">'+g+'</div></section>'+
+  const list=(items.length||dayTodos.length)?dayTodos.map(todoRow).join('')+items.map(o=>o.e.done?'<div class="row" style="background:var(--surface);border-radius:18px;margin-bottom:8px"><span class="dot st-ok"></span><span class="tx"><span class="t">'+esc(o.e.title)+'</span><span class="s">'+esc(o.a.name+t0('doneSfx'))+'</span></span></div>':crow(o)).join(''):'<div class="empty">'+t0('noDeadlinesDay')+'</div>';
+  return '<section class="calcard" style="background:'+t.bg+'">'+falling(t.e,5)+'<div class="head"><span class="month" style="font-size:20px">'+MESI[calView.m]+' '+calView.y+'</span><span class="calnav"><button data-act="mprev" aria-label="'+t0('prevMonth')+'">'+I.back(20)+'</button><button data-act="mnext" aria-label="'+t0('nextMonth')+'">'+I.next(20)+'</button></span></div><div class="mgrid">'+g+'</div></section>'+
     '<section class="sec"><div class="sechead"><h2 style="text-transform:none">'+esc(fmtLong(calSel).replace(/^./,c=>c.toUpperCase()))+'</h2></div>'+list+'</section>';
 }
 
-function vSearch(){return '<div class="backbar"><button class="iconbtn" data-act="back" aria-label="Indietro">'+I.back(22)+'</button><span></span></div><h1 style="font-size:26px;font-weight:800;margin-bottom:14px">Cerca</h1><input id="q" class="search" type="search" placeholder="Es. garanzia lavatrice, bollo, palestra" value="'+esc(query)+'" aria-label="Cerca"><div id="res">'+searchResults()+'</div>';}
+function vSearch(){return '<div class="backbar"><button class="iconbtn" data-act="back" aria-label="'+t('back')+'">'+I.back(22)+'</button><span></span></div><h1 style="font-size:26px;font-weight:800;margin-bottom:14px">'+t('search')+'</h1><input id="q" class="search" type="search" placeholder="'+t('searchPh')+'" value="'+esc(query)+'" aria-label="'+t('search')+'"><div id="res">'+searchResults()+'</div>';}
 function searchResults(){
-  const q=query.trim().toLowerCase();if(!q)return '<div class="empty">Cerca tra riquadri, sottovoci, scadenze, note, nomi dei documenti e liste della spesa.</div>';
+  const q=query.trim().toLowerCase();if(!q)return '<div class="empty">'+t('searchHint')+'</div>';
   const out=[];
   S.areas.forEach(a=>a.subs.forEach(s=>{
     const hay=[a.name,s.name,s.notes].concat(s.entries.map(e=>e.title+' '+(e.notes||''))).concat(s.files.map(f=>f.name)).join(' ').toLowerCase();
     if(hay.indexOf(q)>=0){const st=subStatus(s);out.push('<button class="row" data-act="sub" data-a="'+a.id+'" data-s="'+s.id+'"><span class="dot" style="background:'+a.color+'"></span><span class="tx"><span class="t">'+esc(s.name)+'</span><span class="s">'+esc(a.name+' · '+st.txt)+'</span></span>'+I.next(20)+'</button>');}
   }));
-  (S.todos||[]).forEach(t=>{if(t.text.toLowerCase().indexOf(q)>=0)out.push('<button class="row" data-act="tab" data-v="todo"><span class="dot" style="background:'+TODO_COLOR+'"></span><span class="tx"><span class="t">'+esc(t.text)+'</span><span class="s">'+esc('Da fare'+(t.done?' · fatto':t.remDate?' · '+todoWhen(t):''))+'</span></span>'+I.next(20)+'</button>');});
-  (S.lists||[]).forEach(l=>{const hits=l.items.filter(it=>it.name.toLowerCase().indexOf(q)>=0);if(hits.length||l.name.toLowerCase().indexOf(q)>=0)out.push('<button class="row" data-act="openlist" data-l="'+l.id+'"><span class="dot" style="background:'+l.color+'"></span><span class="tx"><span class="t">'+esc(hits.length?hits.map(h=>h.name).join(', '):l.name)+'</span><span class="s">'+esc('Spesa · '+l.name)+'</span></span>'+I.next(20)+'</button>');});
-  return out.length?'<div class="list">'+out.join('')+'</div>':'<div class="empty">Nessun risultato per "'+esc(query)+'".</div>';
+  (S.todos||[]).forEach(t=>{if(t.text.toLowerCase().indexOf(q)>=0)out.push('<button class="row" data-act="tab" data-v="todo"><span class="dot" style="background:'+TODO_COLOR+'"></span><span class="tx"><span class="t">'+esc(t.text)+'</span><span class="s">'+esc(t0('todo')+(t.done?t0('doneSfx'):t.remDate?' · '+todoWhen(t):''))+'</span></span>'+I.next(20)+'</button>');});
+  (S.lists||[]).forEach(l=>{const hits=l.items.filter(it=>it.name.toLowerCase().indexOf(q)>=0);if(hits.length||l.name.toLowerCase().indexOf(q)>=0)out.push('<button class="row" data-act="openlist" data-l="'+l.id+'"><span class="dot" style="background:'+l.color+'"></span><span class="tx"><span class="t">'+esc(hits.length?hits.map(h=>h.name).join(', '):l.name)+'</span><span class="s">'+esc(t('navShop')+' · '+l.name)+'</span></span>'+I.next(20)+'</button>');});
+  return out.length?'<div class="list">'+out.join('')+'</div>':'<div class="empty">'+esc(t('noResults',query))+'</div>';
 }
 
 function vShop(){
   const l=curList();
-  const chips=S.lists.map(x=>'<button class="lchip" data-act="openlist" data-l="'+x.id+'" aria-pressed="'+(x.id===l.id)+'" style="--c:'+x.color+'">'+esc(x.name)+(x.items.filter(i=>!i.done).length?'<span class="lnum">'+x.items.filter(i=>!i.done).length+'</span>':'')+'</button>').join('')+'<button class="lchip add" data-act="newlist">'+I.plus(16)+'Nuova lista</button>';
+  const chips=S.lists.map(x=>'<button class="lchip" data-act="openlist" data-l="'+x.id+'" aria-pressed="'+(x.id===l.id)+'" style="--c:'+x.color+'">'+esc(x.name)+(x.items.filter(i=>!i.done).length?'<span class="lnum">'+x.items.filter(i=>!i.done).length+'</span>':'')+'</button>').join('')+'<button class="lchip add" data-act="newlist">'+I.plus(16)+t('newList')+'</button>';
   const todo=l.items.filter(i=>!i.done),done=l.items.filter(i=>i.done);
   const inList=new Set(todo.map(i=>i.name.toLowerCase()));
   const usual=l.usual.filter(u=>!inList.has(u.toLowerCase()));
   let groups='';
   REPARTI.forEach(r=>{const its=todo.filter(i=>(i.dept||'altro')===r[0]);if(!its.length)return;
-    groups+='<div class="dept">'+esc(r[1])+'</div><div class="list" style="margin-bottom:12px">'+its.map(itemRow).join('')+'</div>';});
-  let h='<h1 style="font-size:26px;font-weight:800;margin-bottom:14px">Spesa</h1><div class="lchips">'+chips+'</div>'+
-    '<section class="hero" style="background:'+l.color+';margin-top:14px"><span class="ic">'+I.cart(30)+'</span><div style="flex:1;min-width:0"><h1>'+esc(l.name)+'</h1><p>'+(todo.length?todo.length+(todo.length===1?' cosa da comprare':' cose da comprare'):'Lista vuota')+'</p></div><button class="gbtn" data-act="editlist" data-l="'+l.id+'" aria-label="Modifica lista">'+I.pen(18)+'</button></section>'+
-    '<form id="additem" class="addform" autocomplete="off"><label for="newitem" class="sr">Aggiungi alla lista</label><input id="newitem" class="search" style="margin:0" placeholder="Cosa ti serve? Es. 2 latte"><button class="addbtn" type="submit" aria-label="Aggiungi">'+I.plus(24)+'</button></form>';
-  h+='<section class="sec"><div class="sechead"><h2>I soliti</h2><span class="muted" style="font-size:13px;font-weight:600">tocca per aggiungere</span></div>'+
-    (usual.length?'<div class="uchips">'+usual.map(u=>'<button class="uchip" data-act="addusual" data-u="'+esc(u)+'">'+I.plus(14)+esc(u)+'</button>').join('')+'</div>':'<p class="muted" style="font-size:14px">'+(l.usual.length?'Hai già in lista tutti i soliti.':'Tocca la stellina accanto a un articolo per metterlo tra i soliti.')+'</p>')+'</section>';
-  h+=todo.length?'<section class="sec"><div class="sechead"><h2>Da comprare</h2></div>'+groups+'</section>':'<div class="empty" style="margin-bottom:24px">Niente da comprare. Scrivi qui sopra o tocca uno dei soliti.</div>';
-  if(done.length)h+='<section class="sec"><div class="sechead"><h2>Nel carrello ('+done.length+')</h2><button class="link" data-act="cleardone">Togli i comprati</button></div><div class="list">'+done.map(itemRow).join('')+'</div></section>';
+    groups+='<div class="dept">'+esc(deptName(r[0]))+'</div><div class="list" style="margin-bottom:12px">'+its.map(itemRow).join('')+'</div>';});
+  let h='<h1 style="font-size:26px;font-weight:800;margin-bottom:14px">'+t('navShop')+'</h1><div class="lchips">'+chips+'</div>'+
+    '<section class="hero" style="background:'+l.color+';margin-top:14px"><span class="ic">'+I.cart(30)+'</span><div style="flex:1;min-width:0"><h1>'+esc(l.name)+'</h1><p>'+(todo.length?t('itemsToBuy',todo.length):t('listEmpty'))+'</p></div><button class="gbtn" data-act="editlist" data-l="'+l.id+'" aria-label="'+t('editList')+'">'+I.pen(18)+'</button></section>'+
+    '<form id="additem" class="addform" autocomplete="off"><label for="newitem" class="sr">'+t('addToList')+'</label><input id="newitem" class="search" style="margin:0" placeholder="'+t('addItemPh')+'"><button class="addbtn" type="submit" aria-label="'+t('add')+'">'+I.plus(24)+'</button></form>';
+  h+='<section class="sec"><div class="sechead"><h2>'+t('usuals')+'</h2><span class="muted" style="font-size:13px;font-weight:600">'+t('tapToAdd')+'</span></div>'+
+    (usual.length?'<div class="uchips">'+usual.map(u=>'<button class="uchip" data-act="addusual" data-u="'+esc(u)+'">'+I.plus(14)+esc(u)+'</button>').join('')+'</div>':'<p class="muted" style="font-size:14px">'+(l.usual.length?t('allUsualsIn'):t('starHint'))+'</p>')+'</section>';
+  h+=todo.length?'<section class="sec"><div class="sechead"><h2>'+t('toBuy')+'</h2></div>'+groups+'</section>':'<div class="empty" style="margin-bottom:24px">'+t('nothingToBuy')+'</div>';
+  if(done.length)h+='<section class="sec"><div class="sechead"><h2>'+t('inCart',done.length)+'</h2><button class="link" data-act="cleardone">'+t('removeBought')+'</button></div><div class="list">'+done.map(itemRow).join('')+'</div></section>';
   return h;
 }
 function itemRow(i){
   const l=curList();const isU=l.usual.some(u=>u.toLowerCase()===i.name.toLowerCase());
-  return '<div class="irow'+(i.done?' done':'')+'"><button class="icheck" data-act="toggleitem" data-i="'+i.id+'" aria-pressed="'+(!!i.done)+'" aria-label="'+(i.done?'Rimetti in lista ':'Preso: ')+esc(i.name)+'"><span class="box">'+(i.done?I.check(16):'')+'</span><span class="iname">'+(i.qty?'<b>'+esc(i.qty)+'</b> ':'')+esc(i.name)+'</span></button>'+
-    '<button class="ibtn'+(isU?' on':'')+'" data-act="staritem" data-i="'+i.id+'" aria-pressed="'+isU+'" aria-label="'+(isU?'Togli dai soliti':'Metti tra i soliti')+'">'+I.star(20,isU)+'</button>'+
-    '<button class="ibtn" data-act="edititem" data-i="'+i.id+'" aria-label="Modifica '+esc(i.name)+'">'+I.dots(20)+'</button></div>';
+  return '<div class="irow'+(i.done?' done':'')+'"><button class="icheck" data-act="toggleitem" data-i="'+i.id+'" aria-pressed="'+(!!i.done)+'" aria-label="'+(i.done?t('putBack'):t('got'))+esc(i.name)+'"><span class="box">'+(i.done?I.check(16):'')+'</span><span class="iname">'+(i.qty?'<b>'+esc(i.qty)+'</b> ':'')+esc(i.name)+'</span></button>'+
+    '<button class="ibtn'+(isU?' on':'')+'" data-act="staritem" data-i="'+i.id+'" aria-pressed="'+isU+'" aria-label="'+(isU?t('rmUsual'):t('addUsual'))+'">'+I.star(20,isU)+'</button>'+
+    '<button class="ibtn" data-act="edititem" data-i="'+i.id+'" aria-label="'+esc(t('editX',i.name))+'">'+I.dots(20)+'</button></div>';
 }
 function listForm(l){
   draft={color:l?l.color:COLORI[5]};
-  sheet(l?'Modifica lista':'Nuova lista',
-    '<div class="fld"><label for="fname">Nome</label><input id="fname" maxlength="30" value="'+esc(l?l.name:'')+'" placeholder="Es. Mercato, Ferramenta, Animali"></div>'+
-    '<div class="fld"><label>Colore</label><div class="swatches">'+COLORI.map(c=>'<button class="sw" style="background:'+c+'" data-act="pickc" data-c="'+c+'" aria-label="Colore" aria-pressed="'+(c===draft.color)+'"></button>').join('')+'</div></div>'+
-    '<button class="primary" data-act="savelist" data-l="'+(l?l.id:'')+'">'+(l?'Salva modifiche':'Crea lista')+'</button>'+
-    (l&&S.lists.length>1?'<button class="danger" data-act="dellist" data-l="'+l.id+'">Elimina lista</button>':''));
+  sheet(l?t('editList'):t('newList'),
+    '<div class="fld"><label for="fname">'+t('name')+'</label><input id="fname" maxlength="30" value="'+esc(l?l.name:'')+'" placeholder="'+t('listPh')+'"></div>'+
+    '<div class="fld"><label>'+t('colour')+'</label><div class="swatches">'+COLORI.map(c=>'<button class="sw" style="background:'+c+'" data-act="pickc" data-c="'+c+'" aria-label="'+t('colour')+'" aria-pressed="'+(c===draft.color)+'"></button>').join('')+'</div></div>'+
+    '<button class="primary" data-act="savelist" data-l="'+(l?l.id:'')+'">'+(l?t('saveChanges'):t('createList'))+'</button>'+
+    (l&&S.lists.length>1?'<button class="danger" data-act="dellist" data-l="'+l.id+'">'+t('deleteList')+'</button>':''));
 }
 function itemForm(i){
   const l=curList();const isU=l.usual.some(u=>u.toLowerCase()===i.name.toLowerCase());
-  sheet('Modifica articolo',
-    '<div class="two"><div class="fld"><label for="iname">Articolo</label><input id="iname" maxlength="50" value="'+esc(i.name)+'"></div>'+
-    '<div class="fld"><label for="iqty">Quantità</label><input id="iqty" maxlength="15" value="'+esc(i.qty||'')+'" placeholder="Es. 2, 1 kg"></div></div>'+
-    '<div class="fld"><label for="idept">Reparto</label><select id="idept">'+REPARTI.map(r=>'<option value="'+r[0]+'"'+((i.dept||'altro')===r[0]?' selected':'')+'>'+r[1]+'</option>').join('')+'</select></div>'+
-    '<div class="row" style="background:var(--surface);border-radius:18px;margin-bottom:14px"><span class="tx"><span class="t">Tra i soliti</span><span class="s">Lo ritrovi pronto da aggiungere</span></span><button class="switch" data-act="toggleswitch" role="switch" id="iusual" aria-checked="'+isU+'" aria-label="Tra i soliti"><i></i></button></div>'+
-    '<button class="primary" data-act="saveitem" data-i="'+i.id+'">Salva</button><button class="danger" data-act="delitem" data-i="'+i.id+'">Elimina articolo</button>');
+  sheet(t('editItemT'),
+    '<div class="two"><div class="fld"><label for="iname">'+t('item')+'</label><input id="iname" maxlength="50" value="'+esc(i.name)+'"></div>'+
+    '<div class="fld"><label for="iqty">'+t('qty')+'</label><input id="iqty" maxlength="15" value="'+esc(i.qty||'')+'" placeholder="'+t('qtyPh')+'"></div></div>'+
+    '<div class="fld"><label for="idept">'+t('aisle')+'</label><select id="idept">'+REPARTI.map(r=>'<option value="'+r[0]+'"'+((i.dept||'altro')===r[0]?' selected':'')+'>'+deptName(r[0])+'</option>').join('')+'</select></div>'+
+    '<div class="row" style="background:var(--surface);border-radius:18px;margin-bottom:14px"><span class="tx"><span class="t">'+t('inUsuals')+'</span><span class="s">'+t('inUsualsSub')+'</span></span><button class="switch" data-act="toggleswitch" role="switch" id="iusual" aria-checked="'+isU+'" aria-label="'+t('inUsuals')+'"><i></i></button></div>'+
+    '<button class="primary" data-act="saveitem" data-i="'+i.id+'">'+t('save')+'</button><button class="danger" data-act="delitem" data-i="'+i.id+'">'+t('deleteItem')+'</button>');
 }
 function addItem(raw){
   const l=curList();let t=String(raw||'').trim();if(!t)return false;
-  let qty='';const m=t.match(/^(\d+(?:[.,]\d+)?\s*(?:kg|g|gr|l|lt|ml|pz|x)?)\s+(.+)$/i);if(m){qty=m[1].trim();t=m[2];}
+  let qty='';const m=t.match(/^(\d+(?:[.,]\d+)?\s*(?:kg|g|gr|l|lt|ml|pz|x|кг|г|л|мл|шт)?)\s+(.+)$/i);if(m){qty=m[1].trim();t=m[2];}
   t=cap(t);
   const ex=l.items.find(i=>!i.done&&i.name.toLowerCase()===t.toLowerCase());
-  if(ex){if(qty)ex.qty=qty;toast(t+' è già in lista');save();render();return true;}
+  if(ex){if(qty)ex.qty=qty;toast(t0('alreadyOn',t));save();render();return true;}
   const prev=l.items.find(i=>i.name.toLowerCase()===t.toLowerCase());
   if(prev){prev.done=false;prev.qty=qty||prev.qty||'';}
   else l.items.push({id:uid(),name:t,qty,dept:guessDept(t),done:false});
@@ -631,71 +1019,72 @@ function findItem(id){const l=curList();return l?l.items.find(i=>i.id===id):null
 function todoTile(){
   if(S.settings.todoHidden)return '';
   const open=(S.todos||[]).filter(t=>!t.done);const hot=todoHotList().length;
-  const st=hot?(hot===1?'1 da ricordare ora':hot+' da ricordare ora'):open.length?(open.length===1?'1 cosa da fare':open.length+' cose da fare'):'Scrivi un\'idea al volo';
-  return '<button class="tile" style="background:'+TODO_COLOR+'" data-act="tab" data-v="todo"><span class="ic">'+svg('todo',26)+'</span><span><span class="nm">Da fare</span><br><span class="st">'+esc(st)+'</span></span>'+(hot?'<span class="tbadge" aria-label="'+hot+' da ricordare">'+I.bell(15)+hot+'</span>':'')+'</button>';
+  const st=hot?t('todoTileHot',hot):open.length?t('todoTileOpen',open.length):t('todoTileEmpty');
+  return '<button class="tile" style="background:'+TODO_COLOR+'" data-act="tab" data-v="todo"><span class="ic">'+svg('todo',26)+'</span><span><span class="nm">'+t('todo')+'</span><br><span class="st">'+esc(st)+'</span></span>'+(hot?'<span class="tbadge" aria-label="'+t('todoAria',hot)+'">'+I.bell(15)+hot+'</span>':'')+'</button>';
 }
 function todoRow(t){
   const hot=todoHot(t);
-  return '<div class="irow'+(t.done?' done':'')+'"><button class="icheck" data-act="toggletodo1" data-t="'+t.id+'" aria-pressed="'+(!!t.done)+'" aria-label="'+(t.done?'Da rifare: ':'Fatto: ')+esc(t.text)+'"><span class="box">'+(t.done?I.check(16):'')+'</span><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="iname">'+esc(t.text)+'</span>'+
+  return '<div class="irow'+(t.done?' done':'')+'"><button class="icheck" data-act="toggletodo1" data-t="'+t.id+'" aria-pressed="'+(!!t.done)+'" aria-label="'+(t.done?t0('redo'):t0('doneAria'))+esc(t.text)+'"><span class="box">'+(t.done?I.check(16):'')+'</span><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="iname">'+esc(t.text)+'</span>'+
     (t.remDate&&!t.done?'<span class="twhen'+(hot?' hot':'')+'">'+I.bell(13)+esc(todoWhen(t))+'</span>':'')+'</span></button>'+
-    '<button class="ibtn'+(t.remDate&&!t.done?' bellon':'')+'" data-act="edittodo" data-t="'+t.id+'" aria-label="Promemoria e modifica: '+esc(t.text)+'">'+(t.done?I.dots(20):I.bell(20))+'</button></div>';
+    '<button class="ibtn'+(t.remDate&&!t.done?' bellon':'')+'" data-act="edittodo" data-t="'+t.id+'" aria-label="'+t0('remEditAria')+esc(t.text)+'">'+(t.done?I.dots(20):I.bell(20))+'</button></div>';
 }
 function vTodo(){
   const open=(S.todos||[]).filter(t=>!t.done).sort((a,b)=>{const ha=todoHot(a),hb=todoHot(b);if(ha!==hb)return ha?-1:1;const da=todoAt(a),db=todoAt(b);if(da&&db)return da-db;if(da)return -1;if(db)return 1;return (b.created||'').localeCompare(a.created||'');});
   const done=(S.todos||[]).filter(t=>t.done);
-  const qc=[['','Nessun avviso'],['oggi','Oggi'],['domani','Domani']].map(q=>'<button type="button" class="dp" data-act="todoquick" data-q="'+q[0]+'" aria-pressed="'+(todoQuick===q[0])+'">'+(q[0]?I.bell(14)+' ':'')+q[1]+'</button>').join('');
-  let h='<div class="backbar"><button class="iconbtn" data-act="back" aria-label="Indietro">'+I.back(22)+'</button><span></span></div>'+
-    '<div class="hero" style="background:'+TODO_COLOR+'"><span class="ic">'+svg('todo',30)+'</span><div><h1>Da fare</h1><p>Idee e cose da non dimenticare</p></div></div>'+
-    '<form id="addtodo" class="addform" style="margin-bottom:10px" autocomplete="off"><label for="newtodo" class="sr">Nuova cosa da fare</label><input id="newtodo" class="search" style="margin:0" placeholder="Scrivi un\'idea o una cosa da fare"><button class="addbtn" type="submit" aria-label="Aggiungi">'+I.plus(24)+'</button></form>'+
-    '<div class="fld" style="margin-bottom:22px"><label>Ricordamelo</label><div class="todoq">'+qc+'</div></div>';
-  h+=open.length?'<section class="sec"><div class="list">'+open.map(todoRow).join('')+'</div><p class="muted" style="font-size:13px;margin-top:8px">Tocca il campanello di una riga per scegliere giorno e ora del promemoria.</p></section>':'<div class="empty" style="margin-bottom:24px">Niente da fare. Scrivi qui sopra la prima idea.</div>';
-  if(done.length)h+='<section class="sec"><div class="sechead"><h2>Fatto ('+done.length+')</h2><button class="link" data-act="cleartodo">Togli i fatti</button></div><div class="list">'+done.map(todoRow).join('')+'</div></section>';
+  const qc=[['',t('noAlert')],['oggi',t('today')],['domani',t('tomorrow')]].map(q=>'<button type="button" class="dp" data-act="todoquick" data-q="'+q[0]+'" aria-pressed="'+(todoQuick===q[0])+'">'+(q[0]?I.bell(14)+' ':'')+q[1]+'</button>').join('');
+  let h='<div class="backbar"><button class="iconbtn" data-act="back" aria-label="'+t('back')+'">'+I.back(22)+'</button><span></span></div>'+
+    '<div class="hero" style="background:'+TODO_COLOR+'"><span class="ic">'+svg('todo',30)+'</span><div><h1>'+t('todo')+'</h1><p>'+t('todoSub')+'</p></div></div>'+
+    '<form id="addtodo" class="addform" style="margin-bottom:10px" autocomplete="off"><label for="newtodo" class="sr">'+t('newTodo')+'</label><input id="newtodo" class="search" style="margin:0" placeholder="'+t('todoPh')+'"><button class="addbtn" type="submit" aria-label="'+t('add')+'">'+I.plus(24)+'</button></form>'+
+    '<div class="fld" style="margin-bottom:22px"><label>'+t('remindMe')+'</label><div class="todoq">'+qc+'</div></div>';
+  h+=open.length?'<section class="sec"><div class="list">'+open.map(todoRow).join('')+'</div><p class="muted" style="font-size:13px;margin-top:8px">'+t('todoHint')+'</p></section>':'<div class="empty" style="margin-bottom:24px">'+t('todoEmpty')+'</div>';
+  if(done.length)h+='<section class="sec"><div class="sechead"><h2>'+t('doneN',done.length)+'</h2><button class="link" data-act="cleartodo">'+t('removeDone')+'</button></div><div class="list">'+done.map(todoRow).join('')+'</div></section>';
   return h;
 }
 function todoForm(t){
-  sheet('Promemoria',
-    '<div class="fld"><label for="ttext">Cosa</label><textarea id="ttext" maxlength="300">'+esc(t.text)+'</textarea></div>'+
-    '<div class="fld"><label>Ricordamelo</label><div class="todoq">'+[['','Nessuno'],['oggi','Oggi'],['domani','Domani']].map(q=>'<button type="button" class="dp" data-act="todoset" data-q="'+q[0]+'">'+q[1]+'</button>').join('')+'</div></div>'+
-    '<div class="two"><div class="fld"><label for="tdate">Giorno</label><input id="tdate" type="date" value="'+esc(t.remDate||'')+'"></div><div class="fld"><label for="ttime">Ora</label><input id="ttime" type="time" value="'+esc(t.remTime||'')+'"></div></div>'+
-    (t.remDate?'<a class="primary" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:var(--surface);color:var(--text);margin-bottom:6px" href="'+todoGcal(t)+'" target="_blank" rel="noopener">'+I.cal(18)+'Aggiungi al calendario del telefono</a>':'')+
-    '<button class="primary" data-act="savetodo" data-t="'+t.id+'">Salva</button><button class="danger" data-act="deltodo" data-t="'+t.id+'">Elimina</button>');
+  sheet(t0('reminder'),
+    '<div class="fld"><label for="ttext">'+t0('what')+'</label><textarea id="ttext" maxlength="300">'+esc(t.text)+'</textarea></div>'+
+    '<div class="fld"><label>'+t0('remindMe')+'</label><div class="todoq">'+[['',t0('none')],['oggi',t0('today')],['domani',t0('tomorrow')]].map(q=>'<button type="button" class="dp" data-act="todoset" data-q="'+q[0]+'">'+q[1]+'</button>').join('')+'</div></div>'+
+    '<div class="two"><div class="fld"><label for="tdate">'+t0('day')+'</label><input id="tdate" type="date" value="'+esc(t.remDate||'')+'"></div><div class="fld"><label for="ttime">'+t0('time')+'</label><input id="ttime" type="time" value="'+esc(t.remTime||'')+'"></div></div>'+
+    (t.remDate?'<a class="primary" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:var(--surface);color:var(--text);margin-bottom:6px" href="'+todoGcal(t)+'" target="_blank" rel="noopener">'+I.cal(18)+t0('addPhoneCal')+'</a>':'')+
+    '<button class="primary" data-act="savetodo" data-t="'+t.id+'">'+t0('save')+'</button><button class="danger" data-act="deltodo" data-t="'+t.id+'">'+t0('del')+'</button>');
 }
 function todoGcal(t){const d=todoAt(t);const e=new Date(d.getTime()+30*60000);const f=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0')+'T'+String(x.getHours()).padStart(2,'0')+String(x.getMinutes()).padStart(2,'0')+'00';
-  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(t.text.slice(0,80))+'&dates='+f(d)+'/'+f(e)+'&details='+encodeURIComponent('Memovita: Da fare');}
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(t.text.slice(0,80))+'&dates='+f(d)+'/'+f(e)+'&details='+encodeURIComponent('Memovita: '+t0('todo'));}
 function findTodo(id){return (S.todos||[]).find(t=>t.id===id);}
-function addTodo(raw){const txt=String(raw||'').trim();if(!txt)return false;const t=Object.assign({id:uid(),text:cap(txt),done:false,created:new Date().toISOString()},quickRem(todoQuick));S.todos.push(t);save();render();toast(t.remDate?'Aggiunto, te lo ricordo '+todoWhen(t):'Aggiunto');return true;}
+function addTodo(raw){const txt=String(raw||'').trim();if(!txt)return false;const t=Object.assign({id:uid(),text:cap(txt),done:false,created:new Date().toISOString()},quickRem(todoQuick));S.todos.push(t);save();render();toast(t.remDate?t0('todoAddedRem',todoWhen(t)):t0('todoAdded'));return true;}
 
 function vAlerts(){
   const hot=hotList();const late=hot.filter(o=>diff(o.e.date)<0),soon=hot.filter(o=>diff(o.e.date)>=0);
-  let h='<div class="backbar"><button class="iconbtn" data-act="back" aria-label="Indietro">'+I.back(22)+'</button><span></span></div><h1 style="font-size:26px;font-weight:800;margin-bottom:16px">Avvisi</h1>';
+  let h='<div class="backbar"><button class="iconbtn" data-act="back" aria-label="'+t('back')+'">'+I.back(22)+'</button><span></span></div><h1 style="font-size:26px;font-weight:800;margin-bottom:16px">'+t('alerts')+'</h1>';
   const th=todoHotList();
-  if(!hot.length&&!th.length)return h+'<div class="empty">Nessun avviso: niente in scadenza nei prossimi giorni.</div>';
-  if(th.length)h+='<section class="sec"><div class="sechead"><h2>Da fare</h2></div><div class="list">'+th.map(todoRow).join('')+'</div></section>';
-  if(late.length)h+='<section class="sec"><div class="sechead"><h2>Scadute</h2></div>'+late.map(crow).join('')+'</section>';
-  if(soon.length)h+='<section class="sec"><div class="sechead"><h2>In scadenza</h2></div>'+soon.map(o=>{const st=stage(o.e);return crow(o)+(st>0?'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-2px 4px 12px"><span class="muted" style="font-size:13px;font-weight:700">'+esc(stageText(o.e))+'</span><button class="link" data-act="ack" data-a="'+o.a.id+'" data-s="'+o.s.id+'" data-e="'+o.e.id+'">Ho visto</button></div>':'');}).join('')+'</section>';
+  if(!hot.length&&!th.length)return h+'<div class="empty">'+t('noAlerts')+'</div>';
+  if(th.length)h+='<section class="sec"><div class="sechead"><h2>'+t('todo')+'</h2></div><div class="list">'+th.map(todoRow).join('')+'</div></section>';
+  if(late.length)h+='<section class="sec"><div class="sechead"><h2>'+t('overdue')+'</h2></div>'+late.map(crow).join('')+'</section>';
+  if(soon.length)h+='<section class="sec"><div class="sechead"><h2>'+t('dueSoon')+'</h2></div>'+soon.map(o=>{const st=stage(o.e);return crow(o)+(st>0?'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-2px 4px 12px"><span class="muted" style="font-size:13px;font-weight:700">'+esc(stageText(o.e))+'</span><button class="link" data-act="ack" data-a="'+o.a.id+'" data-s="'+o.s.id+'" data-e="'+o.e.id+'">'+t('seen')+'</button></div>':'');}).join('')+'</section>';
   return h;
 }
 
 function vProfile(){
-  const areasList=S.areas.map(a=>'<div class="row"><span class="dot" style="background:'+a.color+'"></span><span class="tx"><span class="t">'+esc(a.name)+'</span><span class="s">'+(a.hidden?'Nascosto dalla Home':'Visibile in Home')+'</span></span><button class="switch" data-act="togglearea" data-a="'+a.id+'" role="switch" aria-checked="'+(!a.hidden)+'" aria-label="Mostra '+esc(a.name)+' in Home"><i></i></button></div>').join('');
-  return '<h1 style="font-size:26px;font-weight:800;margin-bottom:16px">Profilo</h1>'+
-  '<section class="sec"><div class="sechead"><h2>Avvisi predefiniti</h2></div><p class="muted" style="font-size:14px;margin-bottom:10px">Valgono per ogni nuova scadenza. Puoi cambiarli anche scadenza per scadenza.</p><div id="defrems">'+remChips(S.settings.rems)+'</div><button class="primary" data-act="savedefrems" style="margin-top:12px">Salva avvisi predefiniti</button></section>'+
-  '<section class="sec"><div class="sechead"><h2>Riquadri in Home</h2></div><p class="muted" style="font-size:14px;margin-bottom:10px">Nascondi quelli che non usi. Puoi riattivarli quando vuoi.</p><div class="list">'+areasList+'<div class="row"><span class="dot" style="background:'+TODO_COLOR+'"></span><span class="tx"><span class="t">Da fare</span><span class="s">'+(S.settings.todoHidden?'Nascosto dalla Home':'Visibile in Home')+'</span></span><button class="switch" data-act="toggletodo" role="switch" aria-checked="'+(!S.settings.todoHidden)+'" aria-label="Mostra Da fare in Home"><i></i></button></div></div></section>'+
-  '<section class="sec"><div class="sechead"><h2>I tuoi dati</h2></div><div class="list">'+
-   '<button class="row" data-act="export" data-needs-dl><span class="tx"><span class="t">Esporta backup</span><span class="s">Un file con tutti i dati e gli allegati</span></span>'+I.next(20)+'</button>'+
-   '<label class="row" style="position:relative;cursor:pointer"><span class="tx"><span class="t">Importa backup</span><span class="s">Ripristina da un file esportato</span></span>'+I.next(20)+'<input type="file" accept="application/json,.json" data-upload="backup" style="position:absolute;inset:0;opacity:0" aria-label="Importa backup"></label>'+
-   '<button class="row" data-act="privacy"><span class="tx"><span class="t">Privacy</span><span class="s">Dove sono salvati i tuoi dati</span></span>'+I.next(20)+'</button>'+
-   '<button class="row" data-act="intro"><span class="tx"><span class="t">Rivedi l\'introduzione</span></span>'+I.next(20)+'</button>'+
+  const areasList=S.areas.map(a=>'<div class="row"><span class="dot" style="background:'+a.color+'"></span><span class="tx"><span class="t">'+esc(a.name)+'</span><span class="s">'+(a.hidden?t('hiddenHome'):t('shownHome'))+'</span></span><button class="switch" data-act="togglearea" data-a="'+a.id+'" role="switch" aria-checked="'+(!a.hidden)+'" aria-label="'+esc(t('showXHome',a.name))+'"><i></i></button></div>').join('');
+  return '<h1 style="font-size:26px;font-weight:800;margin-bottom:16px">'+t('profile')+'</h1>'+
+  '<section class="sec"><div class="sechead"><h2>'+t('language')+'</h2></div><div class="todoq">'+LANGS.map(l=>'<button type="button" class="dp" data-act="setlang" data-l="'+l+'" lang="'+l+'" aria-pressed="'+(l===lang)+'">'+LNAME[l]+'</button>').join('')+'</div></section>'+
+  '<section class="sec"><div class="sechead"><h2>'+t('defAlerts')+'</h2></div><p class="muted" style="font-size:14px;margin-bottom:10px">'+t('defAlertsSub')+'</p><div id="defrems">'+remChips(S.settings.rems)+'</div><button class="primary" data-act="savedefrems" style="margin-top:12px">'+t('saveDefAlerts')+'</button></section>'+
+  '<section class="sec"><div class="sechead"><h2>'+t('areasHome')+'</h2></div><p class="muted" style="font-size:14px;margin-bottom:10px">'+t('areasHomeSub')+'</p><div class="list">'+areasList+'<div class="row"><span class="dot" style="background:'+TODO_COLOR+'"></span><span class="tx"><span class="t">'+t('todo')+'</span><span class="s">'+(S.settings.todoHidden?t('hiddenHome'):t('shownHome'))+'</span></span><button class="switch" data-act="toggletodo" role="switch" aria-checked="'+(!S.settings.todoHidden)+'" aria-label="'+esc(t('showXHome',t('todo')))+'"><i></i></button></div></div></section>'+
+  '<section class="sec"><div class="sechead"><h2>'+t('yourData')+'</h2></div><div class="list">'+
+   '<button class="row" data-act="export" data-needs-dl><span class="tx"><span class="t">'+t('exportB')+'</span><span class="s">'+t('exportSub')+'</span></span>'+I.next(20)+'</button>'+
+   '<label class="row" style="position:relative;cursor:pointer"><span class="tx"><span class="t">'+t('importB')+'</span><span class="s">'+t('importSub')+'</span></span>'+I.next(20)+'<input type="file" accept="application/json,.json" data-upload="backup" style="position:absolute;inset:0;opacity:0" aria-label="'+t('importB')+'"></label>'+
+   '<button class="row" data-act="privacy"><span class="tx"><span class="t">'+t('privacy')+'</span><span class="s">'+t('privacySub')+'</span></span>'+I.next(20)+'</button>'+
+   '<button class="row" data-act="intro"><span class="tx"><span class="t">'+t('replayIntro')+'</span></span>'+I.next(20)+'</button>'+
   '</div></section>'+
-  '<button class="danger" data-act="wipe">Cancella tutti i dati</button>'+
-  '<p class="muted" style="font-size:13px;text-align:center;margin-top:16px">Memovita · versione di prova</p>';
+  '<button class="danger" data-act="wipe">'+t('wipeAll')+'</button>'+
+  '<p class="muted" style="font-size:13px;text-align:center;margin-top:16px">'+t('testVer')+'</p>';
 }
 
 /* ---------- sheet ---------- */
 const layer=document.getElementById('layer');let lastFocus=null;
 function sheet(title,body){
   lastFocus=document.activeElement;
-  layer.innerHTML='<div class="sheetwrap" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><div class="backdrop" data-act="close"></div><div class="sheet"><button class="iconbtn x" data-act="close" aria-label="Chiudi">'+I.x(20)+'</button><h2>'+esc(title)+'</h2>'+body+'</div></div>';
+  layer.innerHTML='<div class="sheetwrap" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><div class="backdrop" data-act="close"></div><div class="sheet"><button class="iconbtn x" data-act="close" aria-label="'+t('close')+'">'+I.x(20)+'</button><h2>'+esc(title)+'</h2>'+body+'</div></div>';
   const f=layer.querySelector('input:not([type=file]),select,textarea,button.primary');if(f)setTimeout(()=>f.focus(),30);
 }
 function close(){layer.innerHTML='';if(lastFocus&&lastFocus.focus)try{lastFocus.focus();}catch(e){}}
@@ -704,76 +1093,77 @@ let toastT=null;
 function toast(msg){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t);}t.textContent=msg;clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),2200);}
 
 let draft={};
+const LNAME={it:'Italiano',ru:'Русский',en:'English'};
 function areaForm(a){
   draft={color:a?a.color:COLORI[0],icon:a?a.icon:'stella'};
-  sheet(a?'Modifica riquadro':'Nuovo riquadro',
-    '<div class="fld"><label for="fname">Nome</label><input id="fname" maxlength="30" value="'+esc(a?a.name:'')+'" placeholder="Es. Cane, Finanze, Casa al mare"></div>'+
-    '<div class="fld"><label>Colore</label><div class="swatches">'+COLORI.map(c=>'<button class="sw" style="background:'+c+'" data-act="pickc" data-c="'+c+'" aria-label="Colore" aria-pressed="'+(c===draft.color)+'"></button>').join('')+'</div></div>'+
-    '<div class="fld"><label>Icona</label><div class="icons">'+Object.keys(ICONE).map(k=>'<button class="icn" data-act="picki" data-i="'+k+'" aria-label="'+k+'" aria-pressed="'+(k===draft.icon)+'">'+svg(k,22)+'</button>').join('')+'</div></div>'+
-    (a?'<div class="row" style="background:var(--surface);border-radius:18px;margin-bottom:14px"><span class="tx"><span class="t">Mostra in Home</span><span class="s">Spegnilo per nascondere il riquadro senza eliminarlo</span></span><button class="switch" data-act="toggleswitch" role="switch" id="fvis" aria-checked="'+(!a.hidden)+'" aria-label="Mostra in Home"><i></i></button></div>':'')+
-    '<button class="primary" data-act="savearea" data-a="'+(a?a.id:'')+'">'+(a?'Salva modifiche':'Crea riquadro')+'</button>'+
-    (a?'<button class="danger" data-act="delarea" data-a="'+a.id+'">Elimina riquadro</button>':''));
+  sheet(a?t('editArea'):t('newArea'),
+    '<div class="fld"><label for="fname">'+t('name')+'</label><input id="fname" maxlength="30" value="'+esc(a?a.name:'')+'" placeholder="'+t('areaPh')+'"></div>'+
+    '<div class="fld"><label>'+t('colour')+'</label><div class="swatches">'+COLORI.map(c=>'<button class="sw" style="background:'+c+'" data-act="pickc" data-c="'+c+'" aria-label="'+t('colour')+'" aria-pressed="'+(c===draft.color)+'"></button>').join('')+'</div></div>'+
+    '<div class="fld"><label>'+t('icon')+'</label><div class="icons">'+Object.keys(ICONE).map(k=>'<button class="icn" data-act="picki" data-i="'+k+'" aria-label="'+k+'" aria-pressed="'+(k===draft.icon)+'">'+svg(k,22)+'</button>').join('')+'</div></div>'+
+    (a?'<div class="row" style="background:var(--surface);border-radius:18px;margin-bottom:14px"><span class="tx"><span class="t">'+t('showHome')+'</span><span class="s">'+t('showHomeSub')+'</span></span><button class="switch" data-act="toggleswitch" role="switch" id="fvis" aria-checked="'+(!a.hidden)+'" aria-label="'+t('showHome')+'"><i></i></button></div>':'')+
+    '<button class="primary" data-act="savearea" data-a="'+(a?a.id:'')+'">'+(a?t('saveChanges'):t('createArea'))+'</button>'+
+    (a?'<button class="danger" data-act="delarea" data-a="'+a.id+'">'+t('deleteArea')+'</button>':''));
 }
 function subForm(a,s){
-  sheet(s?'Rinomina sottovoce':'Nuova sottovoce in '+a.name,
-    '<div class="fld"><label for="fname">Nome</label><input id="fname" maxlength="40" value="'+esc(s?s.name:'')+'" placeholder="Es. Assicurazione, Bollette luce"></div>'+
-    '<button class="primary" data-act="savesub" data-a="'+a.id+'" data-s="'+(s?s.id:'')+'">'+(s?'Salva':'Crea sottovoce')+'</button>'+
-    (s?'<button class="danger" data-act="delsub" data-a="'+a.id+'" data-s="'+s.id+'">Elimina sottovoce</button>':''));
+  sheet(s?t('renameSub'):t('newSubIn',a.name),
+    '<div class="fld"><label for="fname">'+t('name')+'</label><input id="fname" maxlength="40" value="'+esc(s?s.name:'')+'" placeholder="'+t('subPh')+'"></div>'+
+    '<button class="primary" data-act="savesub" data-a="'+a.id+'" data-s="'+(s?s.id:'')+'">'+(s?t('save'):t('createSub'))+'</button>'+
+    (s?'<button class="danger" data-act="delsub" data-a="'+a.id+'" data-s="'+s.id+'">'+t('deleteSub')+'</button>':''));
 }
 function daysBlock(e){const sel=(e&&e.days&&e.days.length)?e.days:[wdn(e?parse(e.date):new Date())];const show=!!(e&&e.repeat==='settimanale');
-  return '<div class="fld" id="fdays"'+(show?'':' hidden')+'><label>In quali giorni</label><div class="daypick">'+WDL.map((l,i)=>'<button type="button" class="dp" data-act="pickday" data-n="'+(i+1)+'" aria-pressed="'+(sel.indexOf(i+1)>=0)+'">'+l+'</button>').join('')+'</div></div>';}
-function remChips(sel){return '<div class="rempick">'+PREAVVISI.map(r=>'<button type="button" class="dp" data-act="pickday" data-r="'+r[0]+'" aria-pressed="'+(sel.indexOf(r[0])>=0)+'">'+r[1]+'</button>').join('')+'</div>';}
+  return '<div class="fld" id="fdays"'+(show?'':' hidden')+'><label>'+t('whichDays')+'</label><div class="daypick">'+WDL.map((l,i)=>'<button type="button" class="dp" data-act="pickday" data-n="'+(i+1)+'" aria-pressed="'+(sel.indexOf(i+1)>=0)+'">'+l+'</button>').join('')+'</div></div>';}
+function remChips(sel){return '<div class="rempick">'+PREAVVISI().map(r=>'<button type="button" class="dp" data-act="pickday" data-r="'+r[0]+'" aria-pressed="'+(sel.indexOf(r[0])>=0)+'">'+r[1]+'</button>').join('')+'</div>';}
 function entryForm(aid,sid,e){
   const s=findSub(aid,sid);
-  const rep=RIPETI.map(r=>'<option value="'+r[0]+'"'+((e?e.repeat||'':'')===r[0]?' selected':'')+'>'+r[1]+'</option>').join('');
+  const rep=RIPETI().map(r=>'<option value="'+r[0]+'"'+((e?e.repeat||'':'')===r[0]?' selected':'')+'>'+r[1]+'</option>').join('');
   const remv=e?remsOf(e):S.settings.rems;
   const rem=remChips(remv);
-  sheet(e?'Modifica scadenza':'Nuova scadenza',
-    '<div class="fld"><label for="ftitle">Cosa scade</label><input id="ftitle" maxlength="60" value="'+esc(e?e.title:s.name)+'"></div>'+
-    '<div class="two"><div class="fld" id="fdatefld"'+(e&&e.repeat==='settimanale'?' hidden':'')+'><label for="fdate">Data</label><input id="fdate" type="date" value="'+esc(e?e.date:today())+'"></div>'+
-    '<div class="fld"><label for="famount">Importo €</label><input id="famount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Facoltativo" value="'+esc(e&&e.amount!==''&&e.amount!=null?e.amount:'')+'"></div></div>'+
-    '<div class="fld"><label for="frep">Si ripete</label><select id="frep">'+rep+'</select></div>'+daysBlock(e)+
-    '<div class="fld"><label>Avvisami prima (puoi sceglierne più di uno)</label>'+rem+'<span class="muted" style="font-size:13px">Il giorno della scadenza l\'avviso arriva sempre.</span></div>'+
-    '<div class="fld"><label for="fnotes">Note</label><textarea id="fnotes" placeholder="Facoltative">'+esc(e?e.notes||'':'')+'</textarea></div>'+
-    '<button class="primary" data-act="saveentry" data-a="'+aid+'" data-s="'+sid+'" data-e="'+(e?e.id:'')+'">'+(e?'Salva modifiche':'Aggiungi scadenza')+'</button>'+
-    (e?'<button class="danger" data-act="delentry" data-a="'+aid+'" data-s="'+sid+'" data-e="'+e.id+'">Elimina scadenza</button>':''));
+  sheet(e?t('editDeadline'):t('newDeadline'),
+    '<div class="fld"><label for="ftitle">'+t('whatDue')+'</label><input id="ftitle" maxlength="60" value="'+esc(e?e.title:s.name)+'"></div>'+
+    '<div class="two"><div class="fld" id="fdatefld"'+(e&&e.repeat==='settimanale'?' hidden':'')+'><label for="fdate">'+t('date')+'</label><input id="fdate" type="date" value="'+esc(e?e.date:today())+'"></div>'+
+    '<div class="fld"><label for="famount">'+t('amountEur')+'</label><input id="famount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="'+t('optional')+'" value="'+esc(e&&e.amount!==''&&e.amount!=null?e.amount:'')+'"></div></div>'+
+    '<div class="fld"><label for="frep">'+t('repeats')+'</label><select id="frep">'+rep+'</select></div>'+daysBlock(e)+
+    '<div class="fld"><label>'+t('remindBefore')+'</label>'+rem+'<span class="muted" style="font-size:13px">'+t('remAlways')+'</span></div>'+
+    '<div class="fld"><label for="fnotes">'+t('notes')+'</label><textarea id="fnotes" placeholder="'+t('optionalF')+'">'+esc(e?e.notes||'':'')+'</textarea></div>'+
+    '<button class="primary" data-act="saveentry" data-a="'+aid+'" data-s="'+sid+'" data-e="'+(e?e.id:'')+'">'+(e?t('saveChanges'):t('addDeadline'))+'</button>'+
+    (e?'<button class="danger" data-act="delentry" data-a="'+aid+'" data-s="'+sid+'" data-e="'+e.id+'">'+t('deleteDeadline')+'</button>':''));
 }
 function addSheet(){
-  sheet('Aggiungi',
-    '<button class="choice ai" data-act="aiinfo"><span class="ic" style="width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0">'+I.spark(28)+'</span><span><span class="t">Scansiona con IA</span><span class="soon">Presto</span><br><span class="s">Più facile e veloce: fotografi il documento e fa tutto l\'app.</span></span></button>'+
-    '<button class="choice man" data-act="manual"><span class="ic" style="width:52px;height:52px;border-radius:16px;background:var(--chip);display:flex;align-items:center;justify-content:center;flex-shrink:0">'+I.pen(26)+'</span><span><span class="t">Inserisci a mano</span><br><span class="s muted">Scegli il riquadro e compila tu.</span></span></button>');
+  sheet(t('navAdd'),
+    '<button class="choice ai" data-act="aiinfo"><span class="ic" style="width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0">'+I.spark(28)+'</span><span><span class="t">'+t('scanAI')+'</span><span class="soon">'+t('soon')+'</span><br><span class="s">'+t('scanAISub')+'</span></span></button>'+
+    '<button class="choice man" data-act="manual"><span class="ic" style="width:52px;height:52px;border-radius:16px;background:var(--chip);display:flex;align-items:center;justify-content:center;flex-shrink:0">'+I.pen(26)+'</span><span><span class="t">'+t('manual')+'</span><br><span class="s muted">'+t('manualSub')+'</span></span></button>');
 }
 function pickArea(){
-  sheet('In quale riquadro?','<div class="pick">'+S.areas.filter(a=>!a.hidden).map(a=>'<button style="background:'+a.color+'" data-act="pickarea" data-a="'+a.id+'">'+svg(a.icon,22)+'<span>'+esc(a.name)+'</span></button>').join('')+'</div>');
+  sheet(t('whichArea'),'<div class="pick">'+S.areas.filter(a=>!a.hidden).map(a=>'<button style="background:'+a.color+'" data-act="pickarea" data-a="'+a.id+'">'+svg(a.icon,22)+'<span>'+esc(a.name)+'</span></button>').join('')+'</div>');
 }
 function pickSub(a){
-  sheet(a.name+': quale voce?','<div class="list">'+a.subs.map(s=>'<button class="row" data-act="picksub" data-a="'+a.id+'" data-s="'+s.id+'"><span class="dot" style="background:'+a.color+'"></span><span class="tx"><span class="t">'+esc(s.name)+'</span></span>'+I.next(20)+'</button>').join('')+'</div><button class="addrow" data-act="newsub" data-a="'+a.id+'" data-then="entry">'+I.plus(20)+'Nuova sottovoce</button>');
+  sheet(t('whichItem',a.name),'<div class="list">'+a.subs.map(s=>'<button class="row" data-act="picksub" data-a="'+a.id+'" data-s="'+s.id+'"><span class="dot" style="background:'+a.color+'"></span><span class="tx"><span class="t">'+esc(s.name)+'</span></span>'+I.next(20)+'</button>').join('')+'</div><button class="addrow" data-act="newsub" data-a="'+a.id+'" data-then="entry">'+I.plus(20)+t('newSub')+'</button>');
 }
 async function fileSheet(f){
   const data=await fget(f.id);
-  const body=(f.type==='img'?(data?'<div class="viewer"><img src="'+data+'" alt="'+esc(f.name)+'"></div>':'<div class="pdfbox">Immagine non trovata su questo dispositivo.</div>'):'<div class="pdfbox">'+I.pdf(40)+'<br>'+esc(f.name)+'</div>')+
-    '<div class="fld"><label for="fname">Nome</label><input id="fname" maxlength="60" value="'+esc(f.name)+'"></div>'+
-    '<button class="primary" data-act="renfile" data-f="'+f.id+'">Salva nome</button>'+
-    (data?'<button class="primary" data-act="savefile" data-f="'+f.id+'" data-needs-dl style="background:var(--surface);color:var(--text)">'+(f.type==='img'?'Salva sul telefono':'Apri o condividi PDF')+'</button>':'')+
-    '<button class="danger" data-act="delfile" data-f="'+f.id+'">Elimina</button>';
-  sheet(f.type==='img'?'Foto':'Documento PDF',body);
+  const body=(f.type==='img'?(data?'<div class="viewer"><img src="'+data+'" alt="'+esc(f.name)+'"></div>':'<div class="pdfbox">'+t('imgNF')+'</div>'):'<div class="pdfbox">'+I.pdf(40)+'<br>'+esc(f.name)+'</div>')+
+    '<div class="fld"><label for="fname">'+t('name')+'</label><input id="fname" maxlength="60" value="'+esc(f.name)+'"></div>'+
+    '<button class="primary" data-act="renfile" data-f="'+f.id+'">'+t('saveName')+'</button>'+
+    (data?'<button class="primary" data-act="savefile" data-f="'+f.id+'" data-needs-dl style="background:var(--surface);color:var(--text)">'+(f.type==='img'?t('saveToPhone'):t('openSharePdf'))+'</button>':'')+
+    '<button class="danger" data-act="delfile" data-f="'+f.id+'">'+t('del')+'</button>';
+  sheet(f.type==='img'?t('photoT'):t('pdfT'),body);
 }
 
 /* ---------- onboarding ---------- */
 let onbStep=0;
-const ONB=[
-  {art:'ring',t:'Tutta la tua vita pratica, in un posto solo',p:['Bollette, bollo, palestra, visite, scuola: ogni area ha il suo riquadro colorato.','Quando qualcosa sta per scadere, compare il campanello rosso.']},
-  {art:'🔒',t:'I tuoi documenti restano tuoi',p:['Tutti i dati restano solo su questo telefono. Nessuno li vede, nemmeno noi. Niente pubblicità, niente vendita di dati.','Puoi esportare un backup o cancellare tutto quando vuoi dal Profilo.']},
-  {art:'✨',t:'Con la scansione IA è tutto più facile',p:['Presto potrai fotografare un documento: l\'app legge importo e scadenza e lo mette da sola nella casella giusta.','Intanto puoi inserire tutto a mano e allegare PDF e foto.']}
-];
+function ONB(){return [
+  {art:'ring',t:t('onb1t'),p:[t('onb1a'),t('onb1b')]},
+  {art:'🔒',t:t('onb2t'),p:[t('onb2a'),t('onb2b')]},
+  {art:'✨',t:t('onb3t'),p:[t('onb3a'),t('onb3b')]}
+];}
 function showOnboarding(){
   if(document.querySelector('.onb'))return renderOnb();
-  const d=document.createElement('div');d.className='onb';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Benvenuto in Memovita');document.body.appendChild(d);renderOnb();
+  const d=document.createElement('div');d.className='onb';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',t('welcome'));document.body.appendChild(d);renderOnb();
 }
 function renderOnb(){
-  const d=document.querySelector('.onb');if(!d)return;const s=ONB[onbStep];
-  d.innerHTML='<div class="in"><div class="art" aria-hidden="true">'+(s.art==='ring'?ringHTML():s.art)+'</div><div class="steps" aria-hidden="true">'+ONB.map((x,i)=>'<i class="'+(i<=onbStep?'on':'')+'"></i>').join('')+'</div><h1>'+esc(s.t)+'</h1>'+s.p.map(x=>'<p>'+esc(x)+'</p>').join('')+
-    '<button class="primary" style="margin-top:18px" data-act="onbnext">'+(onbStep<ONB.length-1?'Avanti':'Inizia')+'</button>'+(onbStep<ONB.length-1?'<button class="ghost" data-act="onbskip">Salta</button>':'')+'</div>';
+  const d=document.querySelector('.onb');if(!d)return;const O=ONB(),s=O[onbStep];d.setAttribute('aria-label',t('welcome'));
+  d.innerHTML='<div class="in"><div class="art" aria-hidden="true">'+(s.art==='ring'?ringHTML():s.art)+'</div><div class="steps" aria-hidden="true">'+O.map((x,i)=>'<i class="'+(i<=onbStep?'on':'')+'"></i>').join('')+'</div><h1>'+esc(s.t)+'</h1>'+s.p.map(x=>'<p>'+esc(x)+'</p>').join('')+
+    '<button class="primary" style="margin-top:18px" data-act="onbnext">'+(onbStep<O.length-1?t('next'):t('start'))+'</button>'+(onbStep<O.length-1?'<button class="ghost" data-act="onbskip">'+t('skip')+'</button>':'')+'<div class="todoq" style="margin-top:14px">'+LANGS.map(l=>'<button type="button" class="dp" data-act="setlang" data-l="'+l+'" lang="'+l+'" aria-pressed="'+(l===lang)+'">'+LNAME[l]+'</button>').join('')+'</div></div>';
   const b=d.querySelector('.primary');if(b)b.focus();
 }
 function ringHTML(){
@@ -798,7 +1188,7 @@ const A={
   mprev:()=>{calView.m--;if(calView.m<0){calView.m=11;calView.y--;}render();},
   mnext:()=>{calView.m++;if(calView.m>11){calView.m=0;calView.y++;}render();},
   add:()=>addSheet(),
-  aiinfo:()=>sheet('Scansione IA','<p class="para">Arriva nella prossima versione. Fotografi o carichi un documento (bolletta, polizza, scontrino) e l\'app riconosce cosa è, legge importo e scadenza e lo mette da sola nel riquadro giusto. Prima di salvare vedi sempre il riepilogo e puoi correggerlo.</p><p class="para muted">Per ora puoi inserire la scadenza a mano e allegare la foto del documento nella sottovoce.</p><button class="primary" data-act="manual">Inserisci a mano</button>'),
+  aiinfo:()=>sheet(t('aiT'),'<p class="para">'+t('aiBody1')+'</p><p class="para muted">'+t('aiBody2')+'</p><button class="primary" data-act="manual">'+t('manual')+'</button>'),
   manual:()=>pickArea(),
   pickarea:d=>pickSub(findArea(d.a)),
   picksub:d=>entryForm(d.a,d.s,null),
@@ -806,90 +1196,84 @@ const A={
   editarea:d=>areaForm(findArea(d.a)),
   pickc:(d,el)=>{draft.color=d.c;layer.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));},
   picki:(d,el)=>{draft.icon=d.i;layer.querySelectorAll('.icn').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));},
-  savearea:d=>{const n=val('fname').trim();if(!n){toast('Scrivi un nome per il riquadro');return;}
-    if(d.a){const a=findArea(d.a);a.name=n;a.color=draft.color;a.icon=draft.icon;const sw=document.getElementById('fvis');if(sw){const h=sw.getAttribute('aria-checked')!=='true';if(h&&S.areas.filter(x=>!x.hidden&&x.id!==a.id).length===0){toast('Almeno un riquadro deve restare visibile');return;}a.hidden=h;}toast('Riquadro salvato');}
-    else{S.areas.push({id:uid(),name:n,color:draft.color,icon:draft.icon,subs:[]});toast('Riquadro creato');}
+  savearea:d=>{const n=val('fname').trim();if(!n){toast(t('nameArea'));return;}
+    if(d.a){const a=findArea(d.a);a.name=n;a.color=draft.color;a.icon=draft.icon;const sw=document.getElementById('fvis');if(sw){const h=sw.getAttribute('aria-checked')!=='true';if(h&&S.areas.filter(x=>!x.hidden&&x.id!==a.id).length===0){toast(t('oneVisible'));return;}a.hidden=h;}toast(t('areaSaved'));}
+    else{S.areas.push({id:uid(),name:n,color:draft.color,icon:draft.icon,subs:[]});toast(t('areaCreated'));}
     save();close();render();},
-  delarea:d=>{const a=findArea(d.a);sheet('Eliminare "'+a.name+'"?','<p class="para">Spariscono anche tutte le sottovoci, le scadenze e i documenti dentro questo riquadro.</p><button class="primary" style="background:var(--bell);color:#fff" data-act="delarea2" data-a="'+a.id+'">Elimina riquadro</button><button class="ghost" data-act="close">Annulla</button>');},
-  delarea2:async d=>{const a=findArea(d.a);if(!a)return;for(const s of a.subs)for(const f of s.files)await fdel(f.id);S.areas=S.areas.filter(x=>x.id!==d.a);save();close();tab('home');toast('Riquadro eliminato');},
+  delarea:d=>{const a=findArea(d.a);sheet(t('delQ',a.name),'<p class="para">'+t('delAreaBody')+'</p><button class="primary" style="background:var(--bell);color:#fff" data-act="delarea2" data-a="'+a.id+'">'+t('deleteArea')+'</button><button class="ghost" data-act="close">'+t('cancel')+'</button>');},
+  delarea2:async d=>{const a=findArea(d.a);if(!a)return;for(const s of a.subs)for(const f of s.files)await fdel(f.id);S.areas=S.areas.filter(x=>x.id!==d.a);save();close();tab('home');toast(t('areaDeleted'));},
   newsub:(d,el)=>{const a=findArea(d.a);subForm(a,null);if(el&&el.dataset.then)draft.then='entry';else draft.then=null;},
   editsub:d=>subForm(findArea(d.a),findSub(d.a,d.s)),
-  savesub:d=>{const n=val('fname').trim();if(!n){toast('Scrivi un nome');return;}const a=findArea(d.a);
-    if(d.s){findSub(d.a,d.s).name=n;save();close();render();toast('Salvato');return;}
+  savesub:d=>{const n=val('fname').trim();if(!n){toast(t('nameReq'));return;}const a=findArea(d.a);
+    if(d.s){findSub(d.a,d.s).name=n;save();close();render();toast(t('saved'));return;}
     const s={id:uid(),name:n,entries:[],files:[],notes:''};a.subs.push(s);save();render();
-    if(draft.then==='entry'){draft.then=null;entryForm(a.id,s.id,null);}else{close();toast('Sottovoce creata');}},
-  delsub:d=>{const s=findSub(d.a,d.s);sheet('Eliminare "'+s.name+'"?','<p class="para">Spariscono anche le scadenze e i documenti di questa sottovoce.</p><button class="primary" style="background:var(--bell);color:#fff" data-act="delsub2" data-a="'+d.a+'" data-s="'+d.s+'">Elimina sottovoce</button><button class="ghost" data-act="close">Annulla</button>');},
-  delsub2:async d=>{const a=findArea(d.a),s=findSub(d.a,d.s);if(!s)return;for(const f of s.files)await fdel(f.id);a.subs=a.subs.filter(x=>x.id!==d.s);save();close();if(V.name==='sub')back();else render();toast('Sottovoce eliminata');},
+    if(draft.then==='entry'){draft.then=null;entryForm(a.id,s.id,null);}else{close();toast(t('subCreated'));}},
+  delsub:d=>{const s=findSub(d.a,d.s);sheet(t('delQ',s.name),'<p class="para">'+t('delSubBody')+'</p><button class="primary" style="background:var(--bell);color:#fff" data-act="delsub2" data-a="'+d.a+'" data-s="'+d.s+'">'+t('deleteSub')+'</button><button class="ghost" data-act="close">'+t('cancel')+'</button>');},
+  delsub2:async d=>{const a=findArea(d.a),s=findSub(d.a,d.s);if(!s)return;for(const f of s.files)await fdel(f.id);a.subs=a.subs.filter(x=>x.id!==d.s);save();close();if(V.name==='sub')back();else render();toast(t('subDeleted'));},
   toggleswitch:(d,el)=>{el.setAttribute('aria-checked',String(el.getAttribute('aria-checked')!=='true'));},
   pickday:(d,el)=>{el.setAttribute('aria-pressed',String(el.getAttribute('aria-pressed')!=='true'));},
   newentry:()=>entryForm(V.aid,V.sid,null),
   editentry:d=>{const s=findSub(V.aid,V.sid);entryForm(V.aid,V.sid,s.entries.find(e=>e.id===d.e));},
-  saveentry:d=>{const s=findSub(d.a,d.s);const title=val('ftitle').trim()||s.name;const rp=val('frep');const date=rp==='settimanale'?today():val('fdate');if(!date){toast('Scegli una data');return;}
+  saveentry:d=>{const s=findSub(d.a,d.s);const title=val('ftitle').trim()||s.name;const rp=val('frep');const date=rp==='settimanale'?today():val('fdate');if(!date){toast(t('pickDate'));return;}
     const am=val('famount');const o={title,date,amount:am===''?'':Math.round(parseFloat(am.replace(',','.'))*100)/100,repeat:val('frep'),rems:Array.from(layer.querySelectorAll('.dp[data-r][aria-pressed="true"]')).map(b=>+b.dataset.r).sort((a,b)=>b-a),notes:val('fnotes').trim()};
     if(o.amount!==''&&isNaN(o.amount))o.amount='';
     if(o.repeat==='settimanale'){let ds=Array.from(layer.querySelectorAll('.dp[data-n][aria-pressed="true"]')).map(b=>+b.dataset.n);if(!ds.length)ds=[wdn(parse(o.date))];o.days=ds.sort((a,b)=>a-b);const dd=parse(o.date);for(let i=0;i<7&&o.days.indexOf(wdn(dd))<0;i++)dd.setDate(dd.getDate()+1);o.date=iso(dd);}else{o.days=[];}
-    if(d.e){const ex=s.entries.find(e=>e.id===d.e);Object.assign(ex,o);delete ex.ack;delete ex.rem;toast('Scadenza salvata');}
-    else{s.entries.push(Object.assign({id:uid(),done:false},o));toast('Scadenza aggiunta');}
+    if(d.e){const ex=s.entries.find(e=>e.id===d.e);Object.assign(ex,o);delete ex.ack;delete ex.rem;toast(t('dlSaved'));}
+    else{s.entries.push(Object.assign({id:uid(),done:false},o));toast(t('dlAdded'));}
     save();close();if(V.name!=='sub'||V.sid!==d.s){go({name:'sub',aid:d.a,sid:d.s});}else render();},
-  delentry:d=>{const s=findSub(d.a,d.s);s.entries=s.entries.filter(e=>e.id!==d.e);save();close();render();toast('Scadenza eliminata');},
+  delentry:d=>{const s=findSub(d.a,d.s);s.entries=s.entries.filter(e=>e.id!==d.e);save();close();render();toast(t('dlDeleted'));},
   done:d=>{const s=findSub(V.aid,V.sid);const e=s.entries.find(x=>x.id===d.e);if(!e)return;e.done=true;e.doneAt=today();
-    let msg=e.amount?'Segnato come pagato':'Segnato come fatto';
-    if(e.repeat){const nd=nextDate(e.date,e.repeat,e.days);if(nd){s.entries.push({id:uid(),title:e.title,date:nd,amount:e.amount,repeat:e.repeat,days:e.days||[],rems:remsOf(e).slice(),notes:e.notes,done:false});msg+='. Prossima: '+fmtShort(nd);}}
+    let msg=e.amount?t('markedPaid'):t('markedDone');
+    if(e.repeat){const nd=nextDate(e.date,e.repeat,e.days);if(nd){s.entries.push({id:uid(),title:e.title,date:nd,amount:e.amount,repeat:e.repeat,days:e.days||[],rems:remsOf(e).slice(),notes:e.notes,done:false});msg+=t('nextSfx',fmtShort(nd));}}
     save();render();toast(msg);},
-  savedefrems:()=>{S.settings.rems=Array.from(document.querySelectorAll('#defrems .dp[aria-pressed="true"]')).map(b=>+b.dataset.r).sort((a,b)=>b-a);save();toast('Avvisi predefiniti salvati');},
-  togglearea:d=>{const a=findArea(d.a);if(!a)return;const vis=S.areas.filter(x=>!x.hidden).length;if(!a.hidden&&vis<=1){toast('Almeno un riquadro deve restare visibile');return;}a.hidden=!a.hidden;save();render();toast(a.hidden?a.name+' nascosto':a.name+' di nuovo in Home');},
+  savedefrems:()=>{S.settings.rems=Array.from(document.querySelectorAll('#defrems .dp[aria-pressed="true"]')).map(b=>+b.dataset.r).sort((a,b)=>b-a);save();toast(t('defAlertsSaved'));},
+  togglearea:d=>{const a=findArea(d.a);if(!a)return;const vis=S.areas.filter(x=>!x.hidden).length;if(!a.hidden&&vis<=1){toast(t('oneVisible'));return;}a.hidden=!a.hidden;save();render();toast(a.hidden?t('xHidden',a.name):t('xBack',a.name));},
   openlist:d=>{shopSel=d.l;if(V.name!=='shop'){stack.length=0;V={name:'shop'};}render();window.scrollTo(0,0);},
   newlist:()=>listForm(null),
   editlist:d=>listForm(findList(d.l)),
-  savelist:d=>{const n=val('fname').trim();if(!n){toast('Scrivi un nome per la lista');return;}
-    if(d.l){const l=findList(d.l);l.name=n;l.color=draft.color;toast('Lista salvata');}
-    else{const l={id:uid(),name:cap(n),color:draft.color,items:[],usual:[]};S.lists.push(l);shopSel=l.id;toast('Lista creata');}
+  savelist:d=>{const n=val('fname').trim();if(!n){toast(t('nameList'));return;}
+    if(d.l){const l=findList(d.l);l.name=n;l.color=draft.color;toast(t('listSaved'));}
+    else{const l={id:uid(),name:cap(n),color:draft.color,items:[],usual:[]};S.lists.push(l);shopSel=l.id;toast(t('listCreated'));}
     save();close();render();},
-  dellist:d=>{const l=findList(d.l);sheet('Eliminare "'+l.name+'"?','<p class="para">Spariscono gli articoli e i soliti di questa lista.</p><button class="primary" style="background:var(--bell);color:#fff" data-act="dellist2" data-l="'+l.id+'">Elimina lista</button><button class="ghost" data-act="close">Annulla</button>');},
-  dellist2:d=>{S.lists=S.lists.filter(x=>x.id!==d.l);shopSel=null;save();close();render();toast('Lista eliminata');},
+  dellist:d=>{const l=findList(d.l);sheet(t('delQ',l.name),'<p class="para">'+t('delListBody')+'</p><button class="primary" style="background:var(--bell);color:#fff" data-act="dellist2" data-l="'+l.id+'">'+t('deleteList')+'</button><button class="ghost" data-act="close">'+t('cancel')+'</button>');},
+  dellist2:d=>{S.lists=S.lists.filter(x=>x.id!==d.l);shopSel=null;save();close();render();toast(t('listDeleted'));},
   addusual:d=>{addItem(d.u);},
   toggleitem:d=>{const i=findItem(d.i);if(!i)return;i.done=!i.done;save();render();},
-  staritem:d=>{const i=findItem(d.i);const l=curList();if(!i)return;const k=l.usual.findIndex(u=>u.toLowerCase()===i.name.toLowerCase());if(k>=0){l.usual.splice(k,1);toast(i.name+' tolto dai soliti');}else{l.usual.push(i.name);toast(i.name+' aggiunto ai soliti');}save();render();},
+  staritem:d=>{const i=findItem(d.i);const l=curList();if(!i)return;const k=l.usual.findIndex(u=>u.toLowerCase()===i.name.toLowerCase());if(k>=0){l.usual.splice(k,1);toast(t('xRemUsual',i.name));}else{l.usual.push(i.name);toast(t('xAddUsual',i.name));}save();render();},
   edititem:d=>{const i=findItem(d.i);if(i)itemForm(i);},
-  saveitem:d=>{const i=findItem(d.i);const l=curList();if(!i)return;const n=cap(val('iname'));if(!n.trim()){toast('Scrivi il nome');return;}
+  saveitem:d=>{const i=findItem(d.i);const l=curList();if(!i)return;const n=cap(val('iname'));if(!n.trim()){toast(t('nameItem'));return;}
     const old=i.name;i.name=n;i.qty=val('iqty').trim();i.dept=val('idept');
     const want=document.getElementById('iusual').getAttribute('aria-checked')==='true';
     l.usual=l.usual.filter(u=>u.toLowerCase()!==old.toLowerCase()&&u.toLowerCase()!==n.toLowerCase());if(want)l.usual.push(n);
-    save();close();render();toast('Salvato');},
-  delitem:d=>{const l=curList();l.items=l.items.filter(i=>i.id!==d.i);save();close();render();toast('Articolo eliminato');},
-  cleardone:()=>{const l=curList();const n=l.items.filter(i=>i.done).length;l.items=l.items.filter(i=>!i.done);save();render();toast(n+(n===1?' articolo tolto':' articoli tolti'));},
+    save();close();render();toast(t('saved'));},
+  delitem:d=>{const l=curList();l.items=l.items.filter(i=>i.id!==d.i);save();close();render();toast(t('itemDeleted'));},
+  cleardone:()=>{const l=curList();const n=l.items.filter(i=>i.done).length;l.items=l.items.filter(i=>!i.done);save();render();toast(t('itemsRemoved',n));},
   todoquick:d=>{todoQuick=d.q;render();const n=document.getElementById('newtodo');if(n)n.focus();},
   toggletodo1:d=>{const t=findTodo(d.t);if(!t)return;t.done=!t.done;t.doneAt=t.done?today():undefined;save();render();},
   edittodo:d=>{const t=findTodo(d.t);if(t)todoForm(t);},
   todoset:d=>{const r=quickRem(d.q);document.getElementById('tdate').value=r.remDate;document.getElementById('ttime').value=r.remTime;},
-  savetodo:d=>{const t=findTodo(d.t);if(!t)return;const txt=val('ttext').trim();if(!txt){toast('Scrivi qualcosa');return;}t.text=cap(txt);t.remDate=val('tdate');t.remTime=t.remDate?(val('ttime')||'09:00'):'';save();close();render();toast(t.remDate?'Te lo ricordo '+todoWhen(t):'Salvato');},
-  deltodo:d=>{S.todos=S.todos.filter(t=>t.id!==d.t);save();close();render();toast('Eliminato');},
-  cleartodo:()=>{const n=S.todos.filter(t=>t.done).length;S.todos=S.todos.filter(t=>!t.done);save();render();toast(n+(n===1?' tolto':' tolti'));},
-  toggletodo:()=>{S.settings.todoHidden=!S.settings.todoHidden;save();render();toast(S.settings.todoHidden?'Da fare nascosto':'Da fare di nuovo in Home');},
-  ack:d=>{const s=findSub(d.a||V.aid,d.s||V.sid);const e=s&&s.entries.find(x=>x.id===d.e);if(!e)return;e.ack=stage(e);save();render();toast('Ok, ti riavviso più vicino alla scadenza');},
-  undo:d=>{const s=findSub(V.aid,V.sid);const e=s.entries.find(x=>x.id===d.e);if(e){e.done=false;delete e.doneAt;save();render();toast('Scadenza riaperta');}},
+  savetodo:d=>{const t=findTodo(d.t);if(!t)return;const txt=val('ttext').trim();if(!txt){toast(t('writeSomething'));return;}t.text=cap(txt);t.remDate=val('tdate');t.remTime=t.remDate?(val('ttime')||'09:00'):'';save();close();render();toast(t.remDate?t0('remindYou',todoWhen(t)):t0('saved'));},
+  deltodo:d=>{S.todos=S.todos.filter(t=>t.id!==d.t);save();close();render();toast(t('deleted'));},
+  cleartodo:()=>{const n=S.todos.filter(t=>t.done).length;S.todos=S.todos.filter(t=>!t.done);save();render();toast(t('todosRemoved',n));},
+  toggletodo:()=>{S.settings.todoHidden=!S.settings.todoHidden;save();render();toast(S.settings.todoHidden?t('todoHidden'):t('todoShown'));},
+  ack:d=>{const s=findSub(d.a||V.aid,d.s||V.sid);const e=s&&s.entries.find(x=>x.id===d.e);if(!e)return;e.ack=stage(e);save();render();toast(t('ackToast'));},
+  undo:d=>{const s=findSub(V.aid,V.sid);const e=s.entries.find(x=>x.id===d.e);if(e){e.done=false;delete e.doneAt;save();render();toast(t('reopened'));}},
   file:d=>{const s=findSub(V.aid,V.sid);const f=s.files.find(x=>x.id===d.f);if(f)fileSheet(f);},
-  renfile:d=>{const s=findSub(V.aid,V.sid);const f=s.files.find(x=>x.id===d.f);const n=val('fname').trim();if(f&&n){f.name=n;save();close();render();toast('Nome salvato');}},
+  renfile:d=>{const s=findSub(V.aid,V.sid);const f=s.files.find(x=>x.id===d.f);const n=val('fname').trim();if(f&&n){f.name=n;save();close();render();toast(t('nameSaved'));}},
   savefile:async d=>{const s=findSub(V.aid,V.sid);const f=s.files.find(x=>x.id===d.f);const data=await fget(d.f);if(!f||!data)return;
-    let name=f.name.replace(/[\\/:*?"<>|]+/g,' ').trim()||'documento';const ext=f.type==='img'?(data.indexOf('image/png')>0?'.png':'.jpg'):'.pdf';if(!name.toLowerCase().endsWith(ext))name+=ext;
+    let name=f.name.replace(/[\\/:*?"<>|]+/g,' ').trim()||t('docFile');const ext=f.type==='img'?(data.indexOf('image/png')>0?'.png':'.jpg'):'.pdf';if(!name.toLowerCase().endsWith(ext))name+=ext;
     saveFile(name,dataURLtoBlob(data));},
-  delfile:async d=>{const s=findSub(V.aid,V.sid);s.files=s.files.filter(x=>x.id!==d.f);await fdel(d.f);save();close();render();toast('Eliminato');},
+  delfile:async d=>{const s=findSub(V.aid,V.sid);s.files=s.files.filter(x=>x.id!==d.f);await fdel(d.f);save();close();render();toast(t('deleted'));},
   export:async()=>{const files={};for(const a of S.areas)for(const s of a.subs)for(const f of s.files){const x=await fget(f.id);if(x)files[f.id]=x;}
     saveFile('memovita-backup-'+today()+'.json',JSON.stringify({app:'memovita',v:1,state:S,files}));},
-  privacy:()=>sheet('Privacy, in parole semplici',
-    '<h3 class="ph">Dove sono i tuoi dati</h3><p class="para">Tutto quello che inserisci (riquadri, scadenze, note, foto e PDF) resta <b>solo su questo telefono</b>, nella memoria del browser. Non viene inviato a nessun server.</p>'+
-    '<h3 class="ph">Chi li può vedere</h3><p class="para">Solo tu. Nessun altro, nemmeno chi ha creato Memovita, può leggere i tuoi dati.</p>'+
-    '<h3 class="ph">Cosa non facciamo</h3><p class="para">Niente pubblicità, niente vendita di dati, niente profilazione. Non ti chiediamo nome, email o numero di telefono.</p>'+
-    '<h3 class="ph">Cosa raccogliamo</h3><p class="para">Nulla. In questa versione di prova non ci sono statistiche di utilizzo né tracciamenti.</p>'+
-    '<h3 class="ph">Se cambi telefono o cancelli il browser</h3><p class="para">I dati si perdono, perché esistono solo qui. Esporta ogni tanto un backup dal Profilo e conservalo dove preferisci.</p>'+
-    '<h3 class="ph">Cancellare tutto</h3><p class="para">Dal Profilo, "Cancella tutti i dati" elimina ogni cosa da questo telefono in modo definitivo.</p>'+
-    '<h3 class="ph">Nelle prossime versioni</h3><p class="para">Accesso con email, condivisione in famiglia e scansione IA richiederanno di salvare alcuni dati in modo protetto (server in Europa, cifratura, regole GDPR). Te lo chiederemo sempre prima, e potrai dire di no.</p>'+
-    '<p class="para muted">Versione di prova: non inserire documenti che non vuoi tenere sul telefono.</p>'),
+  privacy:()=>sheet(t('privTitle'),
+    [1,2,3,4,5,6,7].map(n=>'<h3 class="ph">'+t('priv'+n+'h')+'</h3><p class="para">'+t('priv'+n)+'</p>').join('')+'<p class="para muted">'+t('priv8')+'</p>'),
   intro:()=>{S.onboarded=false;onbStep=0;showOnboarding();},
-  onbnext:()=>{if(onbStep<ONB.length-1){onbStep++;renderOnb();}else endOnb();},
+  onbnext:()=>{if(onbStep<ONB().length-1){onbStep++;renderOnb();}else endOnb();},
   onbskip:()=>endOnb(),
-  wipe:()=>sheet('Cancellare tutti i dati?','<p class="para">Riquadri, scadenze, note e documenti vengono eliminati da questo telefono. Non si può annullare.</p><button class="primary" style="background:var(--bell);color:#fff" data-act="wipe2">Cancella tutto</button><button class="ghost" data-act="close">Annulla</button>'),
-  wipe2:async()=>{for(const a of S.areas)for(const s of a.subs)for(const f of s.files)await fdel(f.id);S={areas:defaultAreas(),onboarded:true,settings:{rems:DEF_REMS.slice()},lists:defaultLists(),todos:[]};shopSel=null;save();close();tab('home');toast('Dati cancellati');}
+  wipe:()=>sheet(t('wipeT'),'<p class="para">'+t('wipeBody')+'</p><button class="primary" style="background:var(--bell);color:#fff" data-act="wipe2">'+t('wipeBtn')+'</button><button class="ghost" data-act="close">'+t('cancel')+'</button>'),
+  setlang:d=>{if(LANGS.indexOf(d.l)<0||d.l===lang)return;setLangVar(d.l);S.settings.lang=lang;retitle();save();applyMeta();render();},
+  wipe2:async()=>{for(const a of S.areas)for(const s of a.subs)for(const f of s.files)await fdel(f.id);S={areas:defaultAreas(),onboarded:true,settings:{rems:DEF_REMS.slice(),lang:lang},lists:defaultLists(),todos:[]};shopSel=null;save();close();tab('home');toast(t('dataDeleted'));}
 };
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const f=A[t.dataset.act];if(f){e.preventDefault();f(t.dataset,t,e);}});
 document.addEventListener('submit',e=>{if(e.target.id==='addtodo'){e.preventDefault();const inp=document.getElementById('newtodo');if(addTodo(inp.value)){const n=document.getElementById('newtodo');if(n)n.focus();}return;}if(e.target.id==='additem'){e.preventDefault();const inp=document.getElementById('newitem');const v=inp.value;if(addItem(v)){const n=document.getElementById('newitem');if(n)n.focus();}}});
@@ -900,29 +1284,31 @@ document.addEventListener('change',async e=>{
   const files=Array.from(t.files);const file=files[0];t.value='';
   if(kind==='backup'){
     try{const txt=await file.text();const o=JSON.parse(txt);if(!o||o.app!=='memovita'||!o.state||!Array.isArray(o.state.areas))throw 0;
-      sheet('Ripristinare il backup?','<p class="para">I dati attuali su questo telefono vengono sostituiti da quelli del file.</p><button class="primary" id="doimp">Ripristina</button><button class="ghost" data-act="close">Annulla</button>');
-      document.getElementById('doimp').addEventListener('click',async()=>{for(const id in (o.files||{}))await fput(id,o.files[id]);S=o.state;S.onboarded=true;if(!Array.isArray(S.todos))S.todos=[];if(!Array.isArray(S.lists)||!S.lists.length)S.lists=defaultLists();shopSel=null;if(!S.settings)S.settings={};if(!Array.isArray(S.settings.rems))S.settings.rems=DEF_REMS.slice();save();close();tab('home');toast('Backup ripristinato');});
-    }catch(err){toast('Questo file non è un backup di Memovita');}
+      sheet(t0('restoreT'),'<p class="para">'+t0('restoreBody')+'</p><button class="primary" id="doimp">'+t0('restoreBtn')+'</button><button class="ghost" data-act="close">'+t0('cancel')+'</button>');
+      document.getElementById('doimp').addEventListener('click',async()=>{for(const id in (o.files||{}))await fput(id,o.files[id]);S=o.state;S.onboarded=true;if(!Array.isArray(S.todos))S.todos=[];if(!Array.isArray(S.lists)||!S.lists.length)S.lists=defaultLists();shopSel=null;if(!S.settings)S.settings={};if(!Array.isArray(S.settings.rems))S.settings.rems=DEF_REMS.slice();S.settings.lang=lang;retitle();save();close();tab('home');toast(t0('restored'));});
+    }catch(err){toast(t0('notBackup'));}
     return;
   }
   const s=findSub(V.aid,V.sid);if(!s)return;
   const ok=files.filter(f=>kind==='pdf'?(!f.type||f.type==='application/pdf'):(!f.type||f.type.indexOf('image/')===0));
-  if(!ok.length){toast(kind==='pdf'?'Scegli un file PDF':'Scegli una foto o uno screenshot');return;}
-  toast('Salvataggio in corso...');
+  if(!ok.length){toast(kind==='pdf'?t0('choosePdf'):t0('chooseImg'));return;}
+  toast(t0('savingNow'));
   let added=0;
   for(const f of ok){
     try{let data=await readAsDataURL(f);if(kind==='img')data=await shrinkImage(data);
       const id=uid();await fput(id,data);
       const base=(f.name||'').replace(/\.[^.]+$/,'');
-      s.files.push({id,type:kind,name:base||(kind==='img'?'Foto '+fmtShort(today()):'Documento'),date:today()});added++;
+      s.files.push({id,type:kind,name:base||(kind==='img'?t0('photoDefault')+fmtShort(today()):t0('docDefault')),date:today()});added++;
     }catch(err){}
   }
   save();render();
-  if(!added)toast('Non riesco a leggere il file. Riprova');
-  else toast(kind==='img'?(added===1?'Foto aggiunta':added+' foto aggiunte'):(added===1?'PDF aggiunto':added+' PDF aggiunti'));
+  if(!added)toast(t0('cantRead'));
+  else toast(kind==='img'?(added===1?t0('photoAdded1'):t0('photosAdded',added)):(added===1?t0('pdfAdded1'):t0('pdfsAdded',added)));
 });
 async function loadThumbs(){const els=document.querySelectorAll('img[data-thumb]');for(const el of els){const d=await fget(el.dataset.thumb);if(d)el.src=d;}}
 
+function applyMeta(){const m=document.querySelector('meta[name=description]');if(m)m.setAttribute('content',t('desc'));document.documentElement.lang=lang;}
+applyMeta();
 render();
 setInterval(()=>{if(!layer.innerHTML&&V.name!=='search'&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render();},60000);
 })();
