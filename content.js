@@ -151,16 +151,6 @@ window.SITE_CONTENT = {
       tools: ['Seedance', 'GPT Image', 'CapCut'],
     },
     {
-      id: 'hair-dye',
-      draft: true, // no video yet: hidden on the page until the video is uploaded
-      category: 'brands',
-      brand: 'Hair color',
-      title: { ru: 'Краска для волос', it: 'Tinta per capelli', en: 'Hair dye' },
-      task: { ru: 'Описание задачи скоро появится.', it: 'La descrizione dell’obiettivo arriverà presto.', en: 'Brief description coming soon.' },
-      done: { ru: 'Здесь будет рассказ о том, что сделано.', it: 'Qui racconterò cosa ho fatto.', en: 'The making-of story goes here.' },
-      tools: ['Veo', 'Seedream', 'CapCut'],
-    },
-    {
       id: 'candles',
       category: 'brands',
       brand: 'Ritual Candles',
@@ -232,6 +222,15 @@ window.SITE_CONTENT = {
       task: { ru: 'Описание задачи скоро появится.', it: 'La descrizione dell’obiettivo arriverà presto.', en: 'Brief description coming soon.' },
       done: { ru: 'Здесь будет рассказ о том, что сделано.', it: 'Qui racconterò cosa ho fatto.', en: 'The making-of story goes here.' },
       tools: ['GPT Image', 'Seedance', 'Hedra', 'MiniMax', 'Suno', 'CapCut'],
+    },
+    {
+      id: 'g11-guerre',
+      category: 'brands',
+      brand: 'G11 Guerre',
+      title: { ru: 'G11 Guerre', it: 'G11 Guerre', en: 'G11 Guerre' },
+      task: { ru: 'Описание задачи скоро появится.', it: 'La descrizione dell'obiettivo arriverà presto.', en: 'Brief description coming soon.' },
+      done: { ru: 'Здесь будет рассказ о том, что сделано.', it: 'Qui racconterò cosa ho fatto.', en: 'The making-of story goes here.' },
+      tools: ['Seedance', 'GPT Image', 'CapCut'],
     },
     {
       id: 'verokek',
