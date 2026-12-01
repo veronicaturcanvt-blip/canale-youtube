@@ -266,6 +266,15 @@ window.SITE_CONTENT = {
       done: { ru: 'Здесь будет рассказ о том, что сделано.', it: 'Qui racconterò cosa ho fatto.', en: 'The making-of story goes here.' },
       tools: [],
     },
+    {
+      id: 'cartone-protagonista',
+      category: 'animation',
+      brand: 'Cartone',
+      title: { ru: 'Мультфильм, где герой — твой ребёнок', it: 'Il cartone dove il protagonista è tuo figlio', en: 'The cartoon starring your child' },
+      task: { ru: 'Описание задачи скоро появится.', it: 'La descrizione dell’obiettivo arriverà presto.', en: 'Brief description coming soon.' },
+      done: { ru: 'Здесь будет рассказ о том, что сделано.', it: 'Qui racconterò cosa ho fatto.', en: 'The making-of story goes here.' },
+      tools: [],
+    },
   ],
 
   process: [
