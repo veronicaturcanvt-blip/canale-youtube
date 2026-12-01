@@ -226,8 +226,8 @@ window.SITE_CONTENT = {
     {
       id: 'g11-guerre',
       category: 'brands',
-      brand: 'G11 Guerre',
-      title: { ru: 'G11 Guerre', it: 'G11 Guerre', en: 'G11 Guerre' },
+      brand: 'G11GUER',
+      title: { ru: 'G11GUER', it: 'G11GUER', en: 'G11GUER' },
       task: { ru: 'Описание задачи скоро появится.', it: 'La descrizione dell'obiettivo arriverà presto.', en: 'Brief description coming soon.' },
       done: { ru: 'Здесь будет рассказ о том, что сделано.', it: 'Qui racconterò cosa ho fatto.', en: 'The making-of story goes here.' },
       tools: ['Seedance', 'GPT Image', 'CapCut'],
