@@ -214,14 +214,13 @@ window.SITE_CONTENT = {
       tools: ['GPT Image', 'Seedance', 'CapCut'],
     },
     {
-      id: 'unbeatable',
-      draft: true, // no video yet: hidden on the page until the video is uploaded
-      category: 'animation',
-      brand: 'UNBEATABLE GIRLS',
-      title: { ru: 'UNBEATABLE GIRLS', it: 'UNBEATABLE GIRLS', en: 'UNBEATABLE GIRLS' },
-      task: { ru: 'Описание задачи скоро появится.', it: 'La descrizione dell’obiettivo arriverà presto.', en: 'Brief description coming soon.' },
-      done: { ru: 'Здесь будет рассказ о том, что сделано.', it: 'Qui racconterò cosa ho fatto.', en: 'The making-of story goes here.' },
-      tools: ['GPT Image', 'Seedance', 'Hedra', 'MiniMax', 'Suno', 'CapCut'],
+      id: ‘la-befana’,
+      category: ‘animation’,
+      brand: ‘La Befana’,
+      title: { ru: ‘La Befana’, it: ‘La Befana’, en: ‘La Befana’ },
+      task: { ru: ‘Описание задачи скоро появится.’, it: ‘La descrizione dell’obiettivo arriverà presto.’, en: ‘Brief description coming soon.’ },
+      done: { ru: ‘Здесь будет рассказ о том, что сделано.’, it: ‘Qui racconterò cosa ho fatto.’, en: ‘The making-of story goes here.’ },
+      tools: [‘GPT Image’, ‘Seedance’, ‘Hedra’, ‘MiniMax’, ‘Suno’, ‘CapCut’],
     },
     {
       id: 'g11-guerre',
