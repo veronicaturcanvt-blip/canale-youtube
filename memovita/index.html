@@ -363,7 +363,6 @@ rename:[`Rinomina`,`Переименовать`,`Rename`],
 nextDeadline:[`Prossima scadenza`,`Ближайший срок`,`Next deadline`],
 remsOnlyDue:[`Avvisi: solo il giorno della scadenza`,`Напоминания: только в день срока`,`Reminders: only on the due date`],
 remsLine:[l=>`Avvisi: `+l.join(`, `)+` prima`,l=>`Напоминания: `+l.map(x=>`за `+x).join(`, `),l=>`Reminders: `+l.join(`, `)+` before`],
-seenAlert:[`Ho visto l'avviso`,`Напоминание получено`,`I've seen the alert`],
 markPaid:[`Segna come pagato`,`Отметить оплаченным`,`Mark as paid`],
 markDone:[`Segna come fatto`,`Отметить выполненным`,`Mark as done`],
 addToCal:[`Aggiungi al calendario`,`Добавить в календарь`,`Add to calendar`],
@@ -455,7 +454,6 @@ alerts:[`Avvisi`,`Напоминания`,`Alerts`],
 noAlerts:[`Nessun avviso: niente in scadenza nei prossimi giorni.`,`Напоминаний нет: в ближайшие дни ничего не горит.`,`No alerts: nothing due in the coming days.`],
 overdue:[`Scadute`,`Просрочено`,`Overdue`],
 dueSoon:[`In scadenza`,`Скоро срок`,`Due soon`],
-seen:[`Ho visto`,`Вижу`,`Seen`],
 profile:[`Profilo`,`Профиль`,`Profile`],
 language:[`Lingua`,`Язык`,`Language`],
 defAlerts:[`Avvisi predefiniti`,`Напоминания по умолчанию`,`Default alerts`],
@@ -568,7 +566,6 @@ remindYou:[x=>`Te lo ricordo `+x,x=>`Напомню `+x,x=>`I'll remind you `+x]
 deleted:[`Eliminato`,`Удалено`,`Deleted`],
 todoHidden:[`Da fare nascosto`,`«Дела» скрыты`,`To do hidden`],
 todoShown:[`Da fare di nuovo in Home`,`«Дела» снова на главной`,`To do back on Home`],
-ackToast:[`Ok, ti riavviso più vicino alla scadenza`,`Хорошо, напомню ближе к сроку`,`OK, I'll remind you closer to the due date`],
 reopened:[`Scadenza riaperta`,`Срок снова открыт`,`Deadline reopened`],
 nameSaved:[`Nome salvato`,`Название сохранено`,`Name saved`],
 docFile:[`documento`,`документ`,`document`],
@@ -848,7 +845,7 @@ const app=document.getElementById('app');
 function render(){
   if(V.name==='home')app.innerHTML=vHome();
   else if(V.name==='area')app.innerHTML=vArea();
-  else if(V.name==='sub')app.innerHTML=vSub();
+  else if(V.name==='sub'){app.innerHTML=vSub();markSeen(V.aid,V.sid);}
   else if(V.name==='calendar')app.innerHTML=vCal();
   else if(V.name==='search')app.innerHTML=vSearch();
   else if(V.name==='alerts')app.innerHTML=vAlerts();
@@ -860,6 +857,9 @@ function render(){
   if(V.name==='sub'){const t=document.getElementById('notes');if(t)t.addEventListener('change',()=>{const s=findSub(V.aid,V.sid);if(s){s.notes=t.value;save();toast(t0('notesSaved'));}});}
   if(!S.onboarded)showOnboarding();
 }
+/* aprire la scheda di una scadenza = avviso visto (torna a suonare al preavviso successivo) */
+function markSeen(aid,sid){const s=findSub(aid,sid);if(!s)return;let ch=false;
+  s.entries.forEach(e=>{if(e.done)return;const st=stage(e);if(st>0&&e.ack!==st){e.ack=st;ch=true;}});if(ch)save();}
 function renderNav(){
   const cur={home:'home',todo:'home',area:'home',sub:'home',alerts:'home',search:'home',calendar:'calendar',shop:'shop',profile:'profile'}[V.name];
   const b=(id,lab,ic)=>'<button data-act="tab" data-v="'+id+'" '+(cur===id?'aria-current="page"':'')+'>'+ic+lab+'</button>';
@@ -915,12 +915,12 @@ function vSub(){
   let h='<div class="backbar"><button class="iconbtn" data-act="back" aria-label="'+t('back')+'">'+I.back(22)+'</button><button class="txtbtn" data-act="editsub" data-a="'+a.id+'" data-s="'+s.id+'">'+t('rename')+'</button></div>';
   h+='<p class="muted" style="font-size:14px;font-weight:700;margin-bottom:2px">'+esc(a.name)+'</p><h1 style="font-size:28px;font-weight:800;margin-bottom:16px;word-break:break-word">'+esc(s.name)+'</h1>';
   if(open.length){
-    const e=open[0];const hot=isHot(e);const st=stage(e);
+    const e=open[0];const hot=isHot(e);
     h+='<section class="next" style="background:'+a.color+'"><div class="lbl">'+t('nextDeadline')+'</div><div class="big">'+esc(e.title)+'</div><div class="meta">'+esc(fmtLong(e.date))+(money(e.amount)?' · '+esc(money(e.amount)):'')+'</div>'+
       '<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px"><span class="when'+(hot?' hot':'')+'">'+esc(rel(e.date))+'</span>'+(e.repeat?'<span class="when">'+esc(repLabel(e))+'</span>':'')+'</div>'+
       '<p style="margin-top:10px;font-size:13px;font-weight:700">'+esc(remsOf(e).length?t('remsLine',remsOf(e).slice().sort((a,b)=>b-a).map(remLabel)):t('remsOnlyDue'))+'</p>'+
       (e.notes?'<p style="margin-top:10px;font-size:14px;line-height:1.45">'+esc(e.notes)+'</p>':'')+
-      '<div class="acts">'+(hot&&st>0?'<button class="wbtn" data-act="ack" data-e="'+e.id+'">'+I.bell(18)+t('seenAlert')+'</button>':'')+'<button class="wbtn" data-act="done" data-e="'+e.id+'">'+I.check(18)+(e.amount?t('markPaid'):t('markDone'))+'</button>'+
+      '<div class="acts">'+'<button class="'+(diff(e.date)<=0?'wbtn':'gbtn')+'" data-act="done" data-e="'+e.id+'">'+I.check(18)+(e.amount?t('markPaid'):t('markDone'))+'</button>'+
       '<a class="gbtn" href="'+gcalURL(a,s,e)+'" target="_blank" rel="noopener">'+I.cal(18)+t('addToCal')+'</a>'+
       '<button class="gbtn" data-act="editentry" data-e="'+e.id+'">'+I.pen(18)+t('edit')+'</button></div></section>';
     if(open.length>1){h+='<div class="list" style="margin-bottom:12px">'+open.slice(1).map(x=>'<button class="row" data-act="editentry" data-e="'+x.id+'"><span class="dot '+(diff(x.date)<0?'st-late':isHot(x)?'st-soon':'st-ok')+'"></span><span class="tx"><span class="t">'+esc(x.title)+'</span><span class="s">'+esc(fmtShort(x.date)+(money(x.amount)?' · '+money(x.amount):''))+'</span></span>'+I.pen(18)+'</button>').join('')+'</div>';}
@@ -1063,7 +1063,7 @@ function vAlerts(){
   if(!hot.length&&!th.length)return h+'<div class="empty">'+t('noAlerts')+'</div>';
   if(th.length)h+='<section class="sec"><div class="sechead"><h2>'+t('todo')+'</h2></div><div class="list">'+th.map(todoRow).join('')+'</div></section>';
   if(late.length)h+='<section class="sec"><div class="sechead"><h2>'+t('overdue')+'</h2></div>'+late.map(crow).join('')+'</section>';
-  if(soon.length)h+='<section class="sec"><div class="sechead"><h2>'+t('dueSoon')+'</h2></div>'+soon.map(o=>{const st=stage(o.e);return crow(o)+(st>0?'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-2px 4px 12px"><span class="muted" style="font-size:13px;font-weight:700">'+esc(stageText(o.e))+'</span><button class="link" data-act="ack" data-a="'+o.a.id+'" data-s="'+o.s.id+'" data-e="'+o.e.id+'">'+t('seen')+'</button></div>':'');}).join('')+'</section>';
+  if(soon.length)h+='<section class="sec"><div class="sechead"><h2>'+t('dueSoon')+'</h2></div>'+soon.map(o=>{const st=stage(o.e);return crow(o)+(st>0?'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-2px 4px 12px"><span class="muted" style="font-size:13px;font-weight:700">'+esc(stageText(o.e))+'</span></div>':'');}).join('')+'</section>';
   return h;
 }
 
@@ -1260,7 +1260,6 @@ const A={
   deltodo:d=>{S.todos=S.todos.filter(t=>t.id!==d.t);save();close();render();toast(t('deleted'));},
   cleartodo:()=>{const n=S.todos.filter(t=>t.done).length;S.todos=S.todos.filter(t=>!t.done);save();render();toast(t('todosRemoved',n));},
   toggletodo:()=>{S.settings.todoHidden=!S.settings.todoHidden;save();render();toast(S.settings.todoHidden?t('todoHidden'):t('todoShown'));},
-  ack:d=>{const s=findSub(d.a||V.aid,d.s||V.sid);const e=s&&s.entries.find(x=>x.id===d.e);if(!e)return;e.ack=stage(e);save();render();toast(t('ackToast'));},
   undo:d=>{const s=findSub(V.aid,V.sid);const e=s.entries.find(x=>x.id===d.e);if(e){e.done=false;delete e.doneAt;save();render();toast(t('reopened'));}},
   file:d=>{const s=findSub(V.aid,V.sid);const f=s.files.find(x=>x.id===d.f);if(f)fileSheet(f);},
   renfile:d=>{const s=findSub(V.aid,V.sid);const f=s.files.find(x=>x.id===d.f);const n=val('fname').trim();if(f&&n){f.name=n;save();close();render();toast(t('nameSaved'));}},
