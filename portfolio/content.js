@@ -27,9 +27,9 @@ window.SITE_CONTENT = {
       nav: { works: 'Работы', process: 'Процесс', contacts: 'Контакты', menu: 'Меню', lang: 'Язык' },
       hero: {
         kicker: 'AI-видеокреатор · Милан',
-        name: 'Make Your Brand Impossible to Ignore.',
-        tagline: 'Creative AI Video Advertising That Captures Attention and Makes People Want to Buy.',
-        sub: 'Cinematic visuals. Creative storytelling. Advertising designed for modern brands.',
+        name: 'Ваш бренд невозможно не заметить.',
+        tagline: 'Креативная AI-видеореклама, которая приковывает внимание и вызывает желание купить.',
+        sub: 'Кинематографичная картинка. Креативный сторителлинг. Реклама для современных брендов.',
         showreel: 'Смотреть шоурил',
         about: 'Обо мне',
         pause: 'Остановить фоновое видео',
@@ -38,9 +38,10 @@ window.SITE_CONTENT = {
       about: {
         title: 'Обо мне',
         text: [
-          'Я Вероника, для интернета — vero.tur. Живу в Милане и делаю видео, которые продают: рекламные ролики и визуальные истории для брендов в Reels, Shorts и TikTok. Беру на себя всё, от идеи и сценария до готового ролика. Без съёмочной группы, аренды локаций и недель ожидания.',
-          'Нейросети рисуют картинку, а я отвечаю за то, чтобы ваш продукт запомнили: ролик досмотрели до конца, пересмотрели и захотели купить.',
-          'Всегда в курсе новинок искусственного интеллекта и социальных сетей.',
+          'Я Вероника. Живу в Милане и создаю рекламные ролики и визуальные истории, которые помогают брендам выделиться, привлечь внимание и превратить зрителей в потенциальных клиентов.',
+          'От креативной идеи до сценария, от создания до постпродакшна: я веду каждый этап, чтобы превратить продукт или айдентику бренда в оригинальный видеоконтент для Reels, Shorts и TikTok.',
+          'Искусственный интеллект позволяет мне выйти за рамки традиционного продакшна: без съёмочной группы, дорогих локаций и долгого ожидания. Но одной технологии недостаточно. Направление ей задаёт креатив.',
+          'Моя цель? Создавать видео, которые не просто смотрят: они оставляют след, делают ваш бренд запоминающимся и вызывают желание купить.',
         ],
         study: {
           title: 'Непрерывное обучение AI Content Creation · 2026 – сейчас',
@@ -65,9 +66,9 @@ window.SITE_CONTENT = {
       nav: { works: 'Lavori', process: 'Processo', contacts: 'Contatti', menu: 'Menu', lang: 'Lingua' },
       hero: {
         kicker: 'AI video creator · Milano',
-        name: 'Make Your Brand Impossible to Ignore.',
-        tagline: 'Creative AI Video Advertising That Captures Attention and Makes People Want to Buy.',
-        sub: 'Cinematic visuals. Creative storytelling. Advertising designed for modern brands.',
+        name: 'Rendi il tuo brand impossibile da ignorare.',
+        tagline: 'Video pubblicitari creativi con l’IA che catturano l’attenzione e fanno venire voglia di comprare.',
+        sub: 'Immagini cinematografiche. Storytelling creativo. Pubblicità pensata per i brand moderni.',
         showreel: 'Guarda lo showreel',
         about: 'Chi sono',
         pause: 'Metti in pausa il video di sfondo',
@@ -76,9 +77,10 @@ window.SITE_CONTENT = {
       about: {
         title: 'Chi sono',
         text: [
-          'Sono Veronica, online vero.tur. Vivo a Milano e creo video che vendono: spot pubblicitari e storie visive per brand su Reels, Shorts e TikTok. Mi occupo di tutto, dall’idea e la sceneggiatura fino al video finito. Senza troupe, affitto di location o settimane di attesa.',
-          'L’IA disegna l’immagine, io faccio in modo che il vostro prodotto resti in testa: che il video venga guardato fino alla fine, rivisto e che faccia venire voglia di comprare.',
-          'Sempre aggiornata sulle novità dell’intelligenza artificiale e dei social media.',
+          'Sono Veronica. Vivo a Milano e creo video pubblicitari e storie visive che aiutano i brand a distinguersi, catturare l’attenzione e trasformare gli spettatori in potenziali clienti.',
+          'Dall’idea creativa alla sceneggiatura, dalla realizzazione alla post-produzione: seguo ogni fase del processo per trasformare un prodotto o un’identità di brand in un contenuto video originale, pensato per Reels, Shorts e TikTok.',
+          'L’intelligenza artificiale mi permette di superare i limiti della produzione tradizionale: niente troupe, costose location o lunghe attese. Ma la tecnologia, da sola, non basta. È la creatività a darle una direzione.',
+          'Il mio obiettivo? Creare video che non si limitino a essere guardati, ma che lascino il segno, facciano ricordare il tuo brand e stimolino il desiderio di acquistare.',
         ],
         study: {
           title: 'Formazione continua in AI Content Creation · 2026 – in corso',
@@ -114,9 +116,10 @@ window.SITE_CONTENT = {
       about: {
         title: 'About me',
         text: [
-          'I’m Veronica, online vero.tur. I live in Milan and make videos that sell: ads and visual stories for brands on Reels, Shorts and TikTok. I handle everything, from the idea and script to the finished video. No film crew, no location rentals, no weeks of waiting.',
-          'AI draws the picture. I make sure your product sticks: people watch to the end, watch again and want to buy.',
-          'Always up to date with the latest in artificial intelligence and social media.',
+          'I’m Veronica. I live in Milan and create advertising videos and visual stories that help brands stand out, capture attention and turn viewers into potential customers.',
+          'From the creative idea to the script, from production to post-production: I take care of every stage of the process to turn a product or a brand identity into original video content, made for Reels, Shorts and TikTok.',
+          'Artificial intelligence lets me go beyond the limits of traditional production: no film crew, expensive locations or long waits. But technology alone isn’t enough. Creativity is what gives it direction.',
+          'My goal? To create videos that don’t just get watched, but leave a mark, make your brand memorable and spark the desire to buy.',
         ],
         study: {
           title: 'Ongoing training in AI Content Creation · 2026 – present',
