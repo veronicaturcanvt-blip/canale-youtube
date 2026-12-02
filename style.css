@@ -183,7 +183,7 @@ h1, h2, h3, p { margin: 0; }
 }
 .kicker::before { content: ''; width: 28px; height: 2px; background: currentColor; border-radius: 2px; }
 .hero__name {
-  font: 900 clamp(56px, 16vw, 184px)/.9 var(--font-display);
+  font: 900 clamp(40px, 7vw, 96px)/.98 var(--font-display); max-width: 22ch; text-wrap: balance;
   letter-spacing: -.02em;
   display: flex; flex-direction: column;
 }
@@ -195,6 +195,10 @@ h1, h2, h3, p { margin: 0; }
   max-width: 34ch; margin-top: 22px;
   font: 400 italic clamp(21px, 3.4vw, 34px)/1.3 var(--font-display);
   color: var(--text-soft); text-wrap: balance;
+}
+.hero__sub {
+  margin-top: 14px; max-width: 52ch;
+  font: 500 13px/1.6 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--pink);
 }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 @media (max-width: 420px) { .hero__actions .btn { flex: 1 1 100%; } }
