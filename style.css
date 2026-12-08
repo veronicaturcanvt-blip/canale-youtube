@@ -504,6 +504,10 @@ h1, h2, h3, p { margin: 0; }
 .modal__label { font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin-bottom: 4px; }
 .modal__block p { color: var(--text-soft); }
 .modal__para + .modal__para { margin-top: .7em; }
+.modal__list { display: grid; gap: .45em; margin-top: .5em; color: var(--text-soft); }
+.modal__list li { position: relative; padding-left: 1.1em; }
+.modal__list li::before { content: ''; position: absolute; left: .15em; top: .68em; width: .38em; height: .38em; border-radius: 50%; background: var(--accent); }
+.modal__label + .modal__list { margin-top: 0; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .tags li { padding: 5px 12px; border-radius: 999px; font: 500 12px/1.4 var(--font-mono); background: var(--accent-soft); color: var(--accent); }
 
@@ -539,3 +543,6 @@ h1, h2, h3, p { margin: 0; }
 .about__study { margin-top: 22px; padding: 14px 18px; border-left: 2px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; background: linear-gradient(90deg, rgba(var(--accent-rgb),.10), rgba(var(--pink-rgb),.05) 70%, transparent); }
 .about__study-title { display: block; color: var(--text); font-weight: 600; font-size: 15px; margin-bottom: 4px; }
 .about__study p { margin: 0; font-size: 15px; }
+
+/* Display serif defaults to old-style figures (G11 looks like subscript): use full-height digits in headings. */
+.modal__title, .section__title, .row__title, .hero__name, .episode__title, .aud__title { font-variant-numeric: lining-nums; }

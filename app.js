@@ -314,7 +314,18 @@
   });
 
   // One <p> per line, so multi-paragraph descriptions keep their breaks.
-  const paras = (text) => String(text).split('\n').filter(Boolean).map((line) => el('p', { class: 'modal__para', text: line }));
+  // Lines starting with "• " become a bulleted list.
+  const paras = (text) => {
+    const out = [];
+    for (const line of String(text).split('\n').filter(Boolean)) {
+      if (line.startsWith('• ')) {
+        let list = out[out.length - 1];
+        if (!list || list.tagName !== 'UL') out.push(list = el('ul', { class: 'modal__list' }));
+        list.append(el('li', { text: line.slice(2) }));
+      } else out.push(el('p', { class: 'modal__para', text: line }));
+    }
+    return out;
+  };
 
   function fillInfo(w) {
     modalInfo.replaceChildren(
