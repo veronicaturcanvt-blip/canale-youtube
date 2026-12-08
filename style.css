@@ -503,6 +503,7 @@ h1, h2, h3, p { margin: 0; }
 .modal__block + .modal__block { margin-top: 18px; }
 .modal__label { font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin-bottom: 4px; }
 .modal__block p { color: var(--text-soft); }
+.modal__para + .modal__para { margin-top: .7em; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .tags li { padding: 5px 12px; border-radius: 999px; font: 500 12px/1.4 var(--font-mono); background: var(--accent-soft); color: var(--accent); }
 

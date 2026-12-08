@@ -158,7 +158,11 @@ window.SITE_CONTENT = {
         it: 'Il brand NU voleva un video promozionale che raccontasse il cappotto non come un capo d’abbigliamento, ma come uno stile di vita: eleganza e atmosfera urbana.',
         en: 'NU wanted a promo video that presents the coat not as a piece of clothing but as a lifestyle: elegance and an urban atmosphere.',
       },
-      done: { ru: 'Здесь будет рассказ о том, что сделано.', it: 'Qui racconterò cosa ho fatto.', en: 'The making-of story goes here.' },
+      done: {
+        ru: 'Создала образы героини в Seedream Pro: её внешность, наряд и городскую атмосферу.\nДоработала ключевые сцены в ChatGPT Image: композицию, свет и детали пальто.\nОживила статичные кадры в Seedance 2.1 и превратила их в кинематографичные клипы с естественными движениями и плавными переходами между сценами.\nСмонтировала финальный рилс в CapCut: нарезка, ритм, музыка и формат 9:16 для Instagram Reels и TikTok.',
+        it: 'Ho generato le immagini della protagonista con Seedream Pro, definendo identità visiva, outfit e ambientazione urbana.\nHo affinato le scene chiave con ChatGPT Image, ottimizzando composizione, luce e dettagli del cappotto.\nHo animato le immagini statiche in clip cinematografiche con Seedance 2.1, applicando movimenti naturali e transizioni fluide tra le scene.\nHo montato il reel finale in CapCut: taglio, ritmo, musica e formato 9:16 ottimizzato per Instagram Reels e TikTok.',
+        en: 'I generated the heroine’s images in Seedream Pro, defining her look, outfit and urban setting.\nI refined the key scenes in ChatGPT Image, polishing composition, light and the details of the coat.\nI turned the stills into cinematic clips in Seedance 2.1, with natural movement and smooth transitions between scenes.\nI edited the final reel in CapCut: cuts, pacing, music and a 9:16 format optimised for Instagram Reels and TikTok.',
+      },
       tools: ['Seedream Pro', 'ChatGPT Image', 'Seedance 2.1', 'CapCut'],
     },
     {

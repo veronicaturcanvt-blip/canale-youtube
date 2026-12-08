@@ -313,12 +313,15 @@
     modalMedia.classList.add('is-soon');
   });
 
+  // One <p> per line, so multi-paragraph descriptions keep their breaks.
+  const paras = (text) => String(text).split('\n').filter(Boolean).map((line) => el('p', { class: 'modal__para', text: line }));
+
   function fillInfo(w) {
     modalInfo.replaceChildren(
       el('p', { class: 'modal__brand', text: L(w.brand) }),
       el('h2', { class: 'modal__title', id: 'modalTitle', text: L(w.title) }),
-      el('div', { class: 'modal__block' }, [el('p', { class: 'modal__label', text: t('modal.task') }), el('p', { text: L(w.task) })]),
-      el('div', { class: 'modal__block' }, [el('p', { class: 'modal__label', text: t('modal.done') }), el('p', { text: L(w.done) })]),
+      el('div', { class: 'modal__block' }, [el('p', { class: 'modal__label', text: t('modal.task') }), ...paras(L(w.task))]),
+      el('div', { class: 'modal__block' }, [el('p', { class: 'modal__label', text: t('modal.done') }), ...paras(L(w.done))]),
       el('div', { class: 'modal__block' }, [
         el('p', { class: 'modal__label', text: t('modal.tools') }),
         el('ul', { class: 'tags' }, (w.tools || []).map((x) => el('li', { text: x }))),
