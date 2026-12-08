@@ -153,7 +153,11 @@ window.SITE_CONTENT = {
       category: 'brands',
       brand: 'NU',
       title: { ru: 'Пальто NU', it: 'Cappotto NU', en: 'NU coat' },
-      task: { ru: 'Описание задачи скоро появится.', it: 'La descrizione dell’obiettivo arriverà presto.', en: 'Brief description coming soon.' },
+      task: {
+        ru: 'Бренд NU хотел рекламный ролик, который показал бы пальто не как предмет гардероба, а как образ жизни: элегантность и атмосфера большого города.',
+        it: 'Il brand NU voleva un video promozionale che raccontasse il cappotto non come un capo d’abbigliamento, ma come uno stile di vita: eleganza e atmosfera urbana.',
+        en: 'NU wanted a promo video that presents the coat not as a piece of clothing but as a lifestyle: elegance and an urban atmosphere.',
+      },
       done: { ru: 'Здесь будет рассказ о том, что сделано.', it: 'Qui racconterò cosa ho fatto.', en: 'The making-of story goes here.' },
       tools: ['Seedance', 'GPT Image', 'CapCut'],
     },
