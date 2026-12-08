@@ -267,9 +267,17 @@ window.SITE_CONTENT = {
       category: 'brands',
       brand: 'G11GUER',
       title: { ru: 'G11GUER', it: 'G11GUER', en: 'G11GUER' },
-      task: { ru: 'Описание задачи скоро появится.', it: 'La descrizione dell’obiettivo arriverà presto.', en: 'Brief description coming soon.' },
-      done: { ru: 'Здесь будет рассказ о том, что сделано.', it: 'Qui racconterò cosa ho fatto.', en: 'The making-of story goes here.' },
-      tools: ['Seedance', 'GPT Image', 'CapCut'],
+      task: {
+        ru: 'AI fashion-фильм для стритвир-бренда G11GUER.\n• Сделать fashion-контент для G11GUER, который не отличить от настоящей съёмки.\n• Точно воспроизвести вещи бренда: крой, цвет, пропорции, фактуру тканей и принты — без выдуманной одежды.\n• Сохранить эстетику бренда: расслабленный, но стильный кэжуал, лёгкая чувственность, ничего лишнего.\n• Вдохновиться вайбом Кейт Мосс: прямая вспышка, плёночное зерно, спонтанность.\n• Избежать типичного «AI-лука»: пластиковой кожи, идеальных шаблонных лиц, неестественных пропорций.',
+        it: 'AI fashion film per il brand di streetwear G11GUER.\n• Creare un contenuto fashion per G11GUER indistinguibile da uno shooting reale.\n• Riprodurre fedelmente i capi del brand: taglio, colore, proporzioni, texture dei tessuti e stampe, senza sostituirli con capi inventati.\n• Restare nell’estetica del brand: casual rilassato ma di stile, sensualità leggera, nessun eccesso.\n• Ispirarsi al vibe di Kate Moss: flash diretto, grana della pellicola, spontaneità.\n• Evitare il tipico «look AI»: pelle di plastica, volti perfetti e standard, proporzioni innaturali.',
+        en: 'An AI fashion film for the streetwear brand G11GUER.\n• Create fashion content for G11GUER that can’t be told apart from a real shoot.\n• Reproduce the brand’s pieces faithfully: cut, colour, proportions, fabric texture and prints, with no invented garments.\n• Stay within the brand’s aesthetic: relaxed but stylish casual, a light sensuality, nothing over the top.\n• Take inspiration from Kate Moss’s vibe: direct flash, film grain, spontaneity.\n• Avoid the typical “AI look”: plastic skin, perfect generic faces, unnatural proportions.',
+      },
+      done: {
+        ru: '• Концепция: ночь после вечеринки в отеле, а фразы, напечатанные на одежде, становятся немым диалогом истории.\n• Раскадровка и референс-листы персонажей, чтобы лица, фигуры и вещи совпадали в каждой сцене.\n• Персонажи сняты только со спины и в профиль, чтобы внимание оставалось на вещах, принтах и фактуре.\n• Единство комнаты, света и времени суток между сценами и вертикальный монтаж 9:16 для Reels и TikTok.',
+        it: '• Concept: la notte dopo la festa in hotel, con le frasi stampate sui capi a fare da dialogo muto della storia.\n• Storyboard e reference sheet dei personaggi per mantenere volti, corpi e capi coerenti in ogni scena.\n• Personaggi ripresi solo di schiena e di profilo, per tenere l’attenzione su capi, stampe e texture.\n• Continuità di stanza, luce e ora del giorno tra le scene, e montaggio verticale 9:16 per Reels e TikTok.',
+        en: '• Concept: the night after a hotel party, with the phrases printed on the clothes acting as the story’s silent dialogue.\n• A storyboard and character reference sheets to keep faces, bodies and garments consistent in every scene.\n• Characters shown only from behind and in profile, keeping the focus on the garments, prints and textures.\n• Continuity of room, light and time of day across scenes, and a vertical 9:16 edit for Reels and TikTok.',
+      },
+      tools: ['GPT Image', 'Seedream', 'Seedance 2.5', 'CapCut'],
     },
     {
       id: 'verokek',
