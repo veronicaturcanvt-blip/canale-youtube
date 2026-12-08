@@ -110,7 +110,7 @@
     if (missing.poster.has(w.id)) card.classList.add('is-soon');
     media.append(img, soonBlock(), el('span', { class: 'card__play', html: ICONS.play }));
     card.append(media, el('span', {}, [
-      el('span', { class: 'card__brand', text: w.brand }),
+      el('span', { class: 'card__brand', text: L(w.brand) }),
       el('span', { class: 'card__title', text: L(w.title) }),
     ]));
     card.addEventListener('click', () => openWork(w));
@@ -315,7 +315,7 @@
 
   function fillInfo(w) {
     modalInfo.replaceChildren(
-      el('p', { class: 'modal__brand', text: w.brand }),
+      el('p', { class: 'modal__brand', text: L(w.brand) }),
       el('h2', { class: 'modal__title', id: 'modalTitle', text: L(w.title) }),
       el('div', { class: 'modal__block' }, [el('p', { class: 'modal__label', text: t('modal.task') }), el('p', { text: L(w.task) })]),
       el('div', { class: 'modal__block' }, [el('p', { class: 'modal__label', text: t('modal.done') }), el('p', { text: L(w.done) })]),

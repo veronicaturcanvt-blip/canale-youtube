@@ -141,6 +141,7 @@ window.SITE_CONTENT = {
   categories: [
     { id: 'brands', title: { ru: 'Реклама брендов', it: 'Spot per brand', en: 'Brand ads' } },
     { id: 'animation', title: { ru: 'Анимация и персонажи', it: 'Animazione e personaggi', en: 'Animation & characters' } },
+    { id: 'private', title: { ru: 'Видео для частных заказчиков', it: 'Video per clienti privati', en: 'Videos for private clients' } },
     { id: 'postcards', title: { ru: 'Дизайн открыток', it: 'Design di cartoline', en: 'Postcard design' } },
     { id: 'slides', title: { ru: 'Слайды для презентаций', it: 'Slide per presentazioni', en: 'Presentation slides' } },
   ],
@@ -268,6 +269,23 @@ window.SITE_CONTENT = {
         ru: 'Придумала персонажей в 3D-стиле: она уходит с чемоданом, он на коленях умоляет остаться, а когда дверь закрывается, пускается в пляс. Поворот в конце делает ролик смешным, и его досматривают до конца.',
         it: 'Ho creato i personaggi in stile 3D: lei se ne va con la valigia, lui in ginocchio la supplica di restare e, appena la porta si chiude, si mette a ballare. È il colpo di scena finale a far ridere e a far guardare il video fino alla fine.',
         en: 'I designed the characters in 3D style: she leaves with her suitcase, he begs her on his knees to stay, and the moment the door shuts he starts dancing. The twist at the end is what makes people laugh and watch to the last second.',
+      },
+      tools: ['GPT Image', 'Seedance', 'CapCut'],
+    },
+    {
+      id: 'sister-birthday',
+      category: 'private',
+      brand: { ru: 'Частный заказ', it: 'Cliente privato', en: 'Private client' },
+      title: { ru: 'С днём рождения, сестра!', it: 'Buon compleanno, sorella!', en: 'Happy birthday, sis!' },
+      task: {
+        ru: 'Персональное видеопоздравление сестре на день рождения: удивить именинницу и подарить ей момент, как из кино.',
+        it: 'Un video di auguri personale per il compleanno di una sorella: sorprendere la festeggiata e regalarle un momento da film.',
+        en: 'A personal birthday video for a sister: surprise the birthday girl and give her a moment straight out of a film.',
+      },
+      done: {
+        ru: 'Кадр от первого лица: в руках торт со свечами, а по заснеженной лесной дороге на закате подлетает бордовый внедорожник и тормозит в паре шагов. Именинница выглядывает из окна и задувает свечи. Всего 11 секунд, а поздравление хочется пересматривать.',
+        it: 'Inquadratura in soggettiva: in mano una torta con le candeline, mentre su una strada innevata nel bosco al tramonto arriva un fuoristrada bordeaux che frena a un passo. La festeggiata si sporge dal finestrino e spegne le candeline. Solo 11 secondi, ma vien voglia di rivederlo.',
+        en: 'A first-person shot: a cake with lit candles in hand, as a burgundy SUV races down a snowy forest road at sunset and stops a step away. The birthday girl leans out of the window and blows out the candles. Just 11 seconds, and you want to watch it again.',
       },
       tools: ['GPT Image', 'Seedance', 'CapCut'],
     },
