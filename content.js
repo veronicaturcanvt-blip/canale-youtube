@@ -207,9 +207,17 @@ window.SITE_CONTENT = {
       category: 'brands',
       brand: 'Pan Ladus',
       title: { ru: 'Pan Ladus', it: 'Pan Ladus', en: 'Pan Ladus' },
-      task: { ru: 'Описание задачи скоро появится.', it: 'La descrizione dell’obiettivo arriverà presto.', en: 'Brief description coming soon.' },
-      done: { ru: 'Здесь будет рассказ о том, что сделано.', it: 'Qui racconterò cosa ho fatto.', en: 'The making-of story goes here.' },
-      tools: ['Veo', 'GPT Image', 'CapCut'],
+      task: {
+        ru: 'Презентационный ролик для Pan Ladus, ателье премиальной перетяжки салонов автомобилей, по реальному брифу клиента. Главная мысль: «Мы продаём не перетяжку, а право на индивидуальность». Вертикальный формат 9:16, 15–35 секунд, премиальная стилистика рекламы люксовых автомобилей.',
+        it: 'Video di presentazione per Pan Ladus, atelier di rivestimento interni auto premium, su brief reale del cliente. Il messaggio da trasmettere: «Non vendiamo un rivestimento, vendiamo il diritto all’individualità». Formato verticale 9:16, 15–35 secondi, stile premium da pubblicità di auto di lusso.',
+        en: 'A presentation video for Pan Ladus, a premium car-interior upholstery atelier, made to the client’s real brief. The message: “We don’t sell upholstery, we sell the right to individuality.” Vertical 9:16, 15–35 seconds, in the premium style of luxury car ads.',
+      },
+      done: {
+        ru: 'Раскадровку и сцены построила только на реальных материалах клиента: лицо основателя, его швейная машина, готовые работы и логотип.\nРолик открывается разговорным хуком с липсинком, а дальше показан весь ремесленный процесс — кожа, раскрой, шитьё, отделка — вплоть до готовых салонов и финального логотипа. Вместо голоса звучат настоящие звуки мастерской.',
+        it: 'Ho costruito storyboard e scene partendo solo dai materiali reali del cliente: il volto del fondatore, la sua macchina da cucire, i lavori finiti e il logo.\nHo aperto il video con un gancio parlato con lip-sync, poi ho mostrato tutto il processo artigianale — pelle, taglio, cucitura, rifinitura — fino ai risultati e al logo finale, con i suoni reali del mestiere al posto della voce.',
+        en: 'I built the storyboard and scenes only from the client’s real materials: the founder’s face, his sewing machine, the finished work and the logo.\nThe video opens with a spoken hook with lip-sync, then shows the whole craft process — leather, cutting, stitching, finishing — through to the results and the final logo, with the real sounds of the trade instead of a voice.',
+      },
+      tools: ['GPT Image', 'Seedream Pro', 'Seedance 2.1', 'MiniMax', 'CapCut'],
     },
     {
       id: 'bruler-damour',
