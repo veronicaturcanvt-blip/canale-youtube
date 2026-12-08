@@ -220,6 +220,23 @@ window.SITE_CONTENT = {
       tools: ['GPT Image', 'Seedance', 'CapCut'],
     },
     {
+      id: 'dolci',
+      category: 'brands',
+      brand: 'Dolci',
+      title: { ru: 'Кондитерская Dolci', it: 'Pasticceria Dolci', en: 'Dolci Pastry Shop' },
+      task: {
+        ru: 'Рождественский ролик для кондитерской: показать фирменный бордовый маффин так, чтобы его захотелось попробовать прямо сейчас.',
+        it: 'Uno spot natalizio per una pasticceria: mostrare il muffin bordeaux della casa in modo che venga voglia di assaggiarlo subito.',
+        en: 'A Christmas spot for a pastry shop: show the signature burgundy muffin so viewers want to taste it right now.',
+      },
+      done: {
+        ru: 'Хук — руки шефа, который спиралью выводит бордовый крем. Дальше девушка в белой шубе идёт по заснеженной улице, заходит в Dolci, пробует крем пальцем, и всё заканчивается фразой «I’m obsessed with Dolci!». Цвет продукта повторяется в образе героини, поэтому ролик запоминается.',
+        it: 'L’hook sono le mani dello chef che decorano a spirale il muffin con la crema bordeaux. Poi una ragazza in pelliccia bianca cammina per una via innevata, entra da Dolci, assaggia la crema con un dito e chiude con «I’m obsessed with Dolci!». Il colore del prodotto ritorna nel look della protagonista, così il video resta in mente.',
+        en: 'The hook is the chef’s hands piping burgundy cream in a spiral. Then a girl in a white fur coat walks down a snowy street, steps into Dolci, tastes the cream with a fingertip and ends on “I’m obsessed with Dolci!”. The product’s colour returns in her outfit, which makes the video stick.',
+      },
+      tools: ['GPT Image', 'Seedance', 'CapCut'],
+    },
+    {
       id: 'la-befana',
       category: 'animation',
       brand: 'La Befana',
