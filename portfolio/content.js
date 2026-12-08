@@ -159,7 +159,7 @@ window.SITE_CONTENT = {
         en: 'NU wanted a promo video that presents the coat not as a piece of clothing but as a lifestyle: elegance and an urban atmosphere.',
       },
       done: { ru: 'Здесь будет рассказ о том, что сделано.', it: 'Qui racconterò cosa ho fatto.', en: 'The making-of story goes here.' },
-      tools: ['Seedance', 'GPT Image', 'CapCut'],
+      tools: ['Seedream Pro', 'ChatGPT Image', 'Seedance 2.1', 'CapCut'],
     },
     {
       id: 'candles',
