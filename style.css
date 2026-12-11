@@ -546,3 +546,6 @@ h1, h2, h3, p { margin: 0; }
 
 /* Display serif defaults to old-style figures (G11 looks like subscript): use full-height digits in headings. */
 .modal__title, .section__title, .row__title, .hero__name, .episode__title, .aud__title { font-variant-numeric: lining-nums; }
+
+.concept-tag { display: inline-block; margin-top: 6px; padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(var(--accent-rgb),.45); color: var(--accent); font: 500 10px/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.concept-tag--modal { margin: 0 0 14px; font-size: 11px; }

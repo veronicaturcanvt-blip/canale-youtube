@@ -112,6 +112,7 @@
     card.append(media, el('span', {}, [
       el('span', { class: 'card__brand', text: L(w.brand) }),
       el('span', { class: 'card__title', text: L(w.title) }),
+      w.concept ? el('span', { class: 'concept-tag', text: t('works.concept') }) : null,
     ]));
     card.addEventListener('click', () => openWork(w));
     return card;
@@ -331,6 +332,7 @@
     modalInfo.replaceChildren(
       el('p', { class: 'modal__brand', text: L(w.brand) }),
       el('h2', { class: 'modal__title', id: 'modalTitle', text: L(w.title) }),
+      w.concept ? el('span', { class: 'concept-tag concept-tag--modal', text: t('works.concept') }) : null,
       el('div', { class: 'modal__block' }, [el('p', { class: 'modal__label', text: t('modal.task') }), ...paras(L(w.task))]),
       el('div', { class: 'modal__block' }, [el('p', { class: 'modal__label', text: t('modal.done') }), ...paras(L(w.done))]),
       el('div', { class: 'modal__block' }, [

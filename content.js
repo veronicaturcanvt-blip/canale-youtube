@@ -50,7 +50,7 @@ window.SITE_CONTENT = {
         cta: 'Обсудить проект',
         facts: ['Милан', 'IT · EN · RU', 'Reels · Shorts · TikTok'],
       },
-      works: { title: 'Работы', soon: 'Скоро', soonText: 'Ролик уже в монтаже. Загляните чуть позже.', prev: 'Назад', next: 'Вперёд', open: 'Открыть работу' },
+      works: { title: 'Работы', soon: 'Скоро', soonText: 'Ролик уже в монтаже. Загляните чуть позже.', prev: 'Назад', next: 'Вперёд', open: 'Открыть работу', concept: 'Рекламный концепт' },
       modal: { task: 'Задача', done: 'Что сделано', tools: 'Инструменты', close: 'Закрыть', showreel: 'Шоурил' },
       process: { title: 'Процесс', subtitle: 'Семь эпизодов — от идеи до ролика, который досматривают.' },
       tools: { title: 'Инструменты, которые я использую', subtitle: 'Нейросети меняются каждый месяц. Вкус — нет.' },
@@ -89,7 +89,7 @@ window.SITE_CONTENT = {
         cta: 'Parliamo del tuo progetto',
         facts: ['Milano', 'IT · EN · RU', 'Reels · Shorts · TikTok'],
       },
-      works: { title: 'Lavori', soon: 'Presto', soonText: 'Il video è in montaggio. Torna tra poco.', prev: 'Indietro', next: 'Avanti', open: 'Apri il lavoro' },
+      works: { title: 'Lavori', soon: 'Presto', soonText: 'Il video è in montaggio. Torna tra poco.', prev: 'Indietro', next: 'Avanti', open: 'Apri il lavoro', concept: 'Concept pubblicitario' },
       modal: { task: 'Obiettivo', done: 'Cosa ho fatto', tools: 'Strumenti', close: 'Chiudi', showreel: 'Showreel' },
       process: { title: 'Processo', subtitle: 'Sette episodi, dall’idea a uno spot che si guarda fino alla fine.' },
       tools: { title: 'Strumenti che uso', subtitle: 'Le reti neurali cambiano ogni mese. Il gusto no.' },
@@ -128,7 +128,7 @@ window.SITE_CONTENT = {
         cta: 'Let’s talk about your project',
         facts: ['Milan', 'IT · EN · RU', 'Reels · Shorts · TikTok'],
       },
-      works: { title: 'Work', soon: 'Soon', soonText: 'This one is still in the edit. Check back soon.', prev: 'Previous', next: 'Next', open: 'Open work' },
+      works: { title: 'Work', soon: 'Soon', soonText: 'This one is still in the edit. Check back soon.', prev: 'Previous', next: 'Next', open: 'Open work', concept: 'Ad concept' },
       modal: { task: 'The brief', done: 'What I did', tools: 'Tools', close: 'Close', showreel: 'Showreel' },
       process: { title: 'Process', subtitle: 'Seven episodes, from an idea to an ad people actually finish.' },
       tools: { title: 'Tools I use', subtitle: 'The models change every month. Taste doesn’t.' },
@@ -239,6 +239,7 @@ window.SITE_CONTENT = {
     {
       id: 'dolci',
       category: 'brands',
+      concept: true, // invented brand: shown with the 'ad concept' label
       brand: 'Dolci',
       title: { ru: 'Кондитерская Dolci', it: 'Pasticceria Dolci', en: 'Dolci Pastry Shop' },
       task: {
