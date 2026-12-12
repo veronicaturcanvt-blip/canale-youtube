@@ -295,11 +295,20 @@ window.SITE_CONTENT = {
     {
       id: 'la-befana',
       category: 'animation',
+      concept: true, // ad concept, not a client brief
       brand: 'La Befana',
-      title: { ru: 'La Befana', it: 'La Befana', en: 'La Befana' },
-      task: { ru: 'Описание задачи скоро появится.', it: 'La descrizione dell’obiettivo arriverà presto.', en: 'Brief description coming soon.' },
-      done: { ru: 'Здесь будет рассказ о том, что сделано.', it: 'Qui racconterò cosa ho fatto.', en: 'The making-of story goes here.' },
-      tools: ['GPT Image', 'Seedance', 'Hedra', 'MiniMax', 'Suno', 'CapCut'],
+      title: { ru: 'Современная Бефана', it: 'La Befana moderna', en: 'The Modern Befana' },
+      task: {
+        ru: 'Реалистичный персонаж для сезонных кампаний · вертикальное видео 9:16, ~30 секунд.\nДля чего нужно такое видео:\n• Сезонные кампании для кондитерских, брендов сладостей и панеттоне, супермаркетов и торговых центров (Рождество, Крещение).\n• Реалистичный маскот, который может возвращаться в разных роликах и каналах с тем же лицом и в том же стиле.\n• Эмоциональный сторителлинг для соцсетей с кинематографичной картинкой — без затрат на площадку, актёров, грим и спецэффекты (полёт над городом, ночные сцены).\n• Контент, готовый для Reels, TikTok и Shorts.',
+        it: 'Personaggio realistico per campagne stagionali · video verticale 9:16, ~30 secondi.\nA cosa serve un video così:\n• Campagne stagionali per pasticcerie, marchi di dolci e panettoni, supermercati e centri commerciali (Natale, Epifania).\n• Una mascotte realistica che può tornare in più video e canali, con lo stesso volto e lo stesso stile.\n• Storytelling emotivo per i social, con un look cinematografico senza i costi di un set, di attori, trucco ed effetti speciali (il volo sulla città, le scene notturne).\n• Contenuti pronti per Reels, TikTok e Shorts.',
+        en: 'A realistic character for seasonal campaigns · vertical 9:16 video, ~30 seconds.\nWhat a video like this is for:\n• Seasonal campaigns for pastry shops, sweets and panettone brands, supermarkets and shopping centres (Christmas, Epiphany).\n• A realistic mascot that can come back across videos and channels, with the same face and style.\n• Emotional storytelling for social media, with a cinematic look without the cost of a set, actors, make-up and special effects (the flight over the city, the night scenes).\n• Content ready for Reels, TikTok and Shorts.',
+      },
+      done: {
+        ru: 'Я создала персонажа с нуля, с референс-листом (лицо, костюм, вид спереди, сбоку и со спины), чтобы он был одинаковым в каждой сцене. Написала сценарий и нарисовала раскадровку, затем сгенерировала и собрала клипы: обстановка, свет, камин и реквизит остаются одинаковыми на протяжении всего видео, и история смотрится так, будто снята на одной площадке.',
+        it: 'Ho creato da zero il personaggio, con un foglio di riferimento (volto, costume, viste frontale, laterale e di spalle) per mantenerlo identico in ogni scena. Ho scritto la sceneggiatura e disegnato lo storyboard, poi ho generato e coordinato i clip: ambienti, luce, camino e oggetti di scena restano gli stessi in tutto il video, così la storia scorre come girata in un unico set.',
+        en: 'I created the character from scratch, with a reference sheet (face, costume, front, side and back views) to keep her identical in every scene. I wrote the script and drew the storyboard, then generated and coordinated the clips: settings, light, fireplace and props stay the same throughout, so the story flows as if shot on a single set.',
+      },
+      tools: ['Flux', 'Seedance 2.5'],
     },
     {
       id: 'verokek',
