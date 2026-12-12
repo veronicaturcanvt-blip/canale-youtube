@@ -49,7 +49,7 @@ window.SITE_CONTENT = {
           text: 'Постоянно осваиваю новые инструменты генерации видео и изображений, тренды соцсетей и практические проекты для реальных брендов.',
         },
         cta: 'Обсудить проект',
-        facts: ['Милан', 'IT · EN · RU', 'Reels · Shorts · TikTok'],
+        facts: ['Reels · Shorts · TikTok'],
       },
       works: { title: 'Работы', soon: 'Скоро', soonText: 'Ролик уже в монтаже. Загляните чуть позже.', prev: 'Назад', next: 'Вперёд', open: 'Открыть работу', concept: 'Рекламный концепт' },
       modal: { task: 'Задача', done: 'Что сделано', tools: 'Инструменты', close: 'Закрыть', showreel: 'Шоурил' },
@@ -89,7 +89,7 @@ window.SITE_CONTENT = {
           text: 'Aggiornamento costante su nuovi strumenti di generazione video e immagini, trend dei social e progetti pratici per brand reali.',
         },
         cta: 'Parliamo del tuo progetto',
-        facts: ['Milano', 'IT · EN · RU', 'Reels · Shorts · TikTok'],
+        facts: ['Reels · Shorts · TikTok'],
       },
       works: { title: 'Lavori', soon: 'Presto', soonText: 'Il video è in montaggio. Torna tra poco.', prev: 'Indietro', next: 'Avanti', open: 'Apri il lavoro', concept: 'Concept pubblicitario' },
       modal: { task: 'Obiettivo', done: 'Cosa ho fatto', tools: 'Strumenti', close: 'Chiudi', showreel: 'Showreel' },
@@ -129,7 +129,7 @@ window.SITE_CONTENT = {
           text: 'Constantly learning new video and image generation tools, social media trends and hands-on projects for real brands.',
         },
         cta: 'Let’s talk about your project',
-        facts: ['Milan', 'IT · EN · RU', 'Reels · Shorts · TikTok'],
+        facts: ['Reels · Shorts · TikTok'],
       },
       works: { title: 'Work', soon: 'Soon', soonText: 'This one is still in the edit. Check back soon.', prev: 'Previous', next: 'Next', open: 'Open work', concept: 'Ad concept' },
       modal: { task: 'The brief', done: 'What I did', tools: 'Tools', close: 'Close', showreel: 'Showreel' },
@@ -423,14 +423,11 @@ window.SITE_CONTENT = {
       name: 'ChatGPT',
       role: { ru: 'идеи, тексты и промпты', it: 'idee, testi e prompt', en: 'ideas, copy and prompts' },
     },
-  ],
-
-  // Other tools, grouped. A tool with `versions` shows them stacked in one box (top = newest).
-  toolGroups: [
     {
-      id: 'audio',
-      title: { ru: 'Голос и музыка', it: 'Voce e musica', en: 'Voice and music' },
-      tools: [
+      name: { ru: 'Голос и музыка', it: 'Voce e musica', en: 'Voice and music' },
+      icon: '♪',
+      role: { ru: 'озвучка и саундтрек', it: 'voci e colonne sonore', en: 'voiceover and soundtrack' },
+      branches: [
         { name: 'ElevenLabs', role: { ru: 'голос', it: 'voce', en: 'voice' } },
         { name: 'Fish Audio', role: { ru: 'голос', it: 'voce', en: 'voice' } },
         { name: 'MiniMax', role: { ru: 'голос', it: 'voce', en: 'voice' } },
@@ -438,13 +435,17 @@ window.SITE_CONTENT = {
       ],
     },
     {
-      id: 'edit',
-      title: { ru: 'Монтаж', it: 'Montaggio', en: 'Editing' },
-      tools: [
-        { name: 'CapCut' },
+      name: { ru: 'Монтаж', it: 'Montaggio', en: 'Editing' },
+      icon: '✂',
+      role: { ru: 'финальная сборка ролика', it: 'il montaggio finale', en: 'final edit' },
+      branches: [
+        { name: 'CapCut', role: { ru: 'монтаж', it: 'montaggio', en: 'editing' } },
       ],
     },
   ],
+
+  // Other tools, grouped. A tool with `versions` shows them stacked in one box (top = newest).
+  toolGroups: [],
 
   audience: [
     {

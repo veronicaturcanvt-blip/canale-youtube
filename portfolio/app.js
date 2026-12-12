@@ -238,9 +238,9 @@
     const N = (n) => (typeof n === 'string' ? n : L(n));
     $('#toolsMain').replaceChildren(...(C.mainTools || []).map((tool) => el('li', { class: 'tool-main reveal' }, [
       el('div', { class: 'tool-main__head' }, [
-        el('span', { class: 'tool__icon tool-main__icon', 'aria-hidden': 'true', text: tool.name.slice(0, 2) }),
+        el('span', { class: 'tool__icon tool-main__icon', 'aria-hidden': 'true', text: tool.icon || N(tool.name).slice(0, 2) }),
         el('span', {}, [
-          el('span', { class: 'tool-main__name', text: tool.name }),
+          el('span', { class: 'tool-main__name', text: N(tool.name) }),
           el('span', { class: 'tool__role', text: L(tool.role) }),
         ]),
       ]),
