@@ -255,6 +255,24 @@ window.SITE_CONTENT = {
       tools: ['GPT Image', 'Seedance', 'CapCut'],
     },
     {
+      id: 'risveglio',
+      category: 'brands',
+      concept: true, // invented brand: shown with the 'ad concept' label
+      brand: 'RISVEGLIO',
+      title: { ru: 'Духи RISVEGLIO', it: 'Profumo RISVEGLIO', en: 'RISVEGLIO Perfume' },
+      task: {
+        ru: 'Рекламный ролик для духов: за 30 секунд передать эмоцию аромата, а не просто показать флакон.',
+        it: 'Uno spot per un profumo: raccontare in 30 secondi l’emozione della fragranza, non solo mostrare la bottiglia.',
+        en: 'A perfume spot: convey the feeling of the fragrance in 30 seconds, not just show the bottle.',
+      },
+      done: {
+        ru: 'Серый заснеженный Нью-Йорк, прохожие идут поникшие. Флакон RISVEGLIO появляется на огромном экране, падает на улицу и разбивается — аромат вырывается наружу и возвращает людям радость. Идея и слоган: «Awaken your joy».',
+        it: 'Una New York grigia e innevata, i passanti camminano spenti. La bottiglia di RISVEGLIO appare su un maxischermo, cade in strada e si rompe: la fragranza si libera e riporta la gioia nelle persone. Idea e slogan: «Awaken your joy».',
+        en: 'A grey, snowy New York where passers-by walk with their heads down. The RISVEGLIO bottle appears on a giant billboard, falls to the street and shatters: the fragrance breaks free and brings joy back to people. Concept and tagline: “Awaken your joy”.',
+      },
+      tools: ['GPT Image', 'Seedance', 'CapCut'],
+    },
+    {
       id: 'la-befana',
       category: 'animation',
       brand: 'La Befana',
