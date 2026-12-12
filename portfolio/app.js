@@ -9,7 +9,7 @@
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-  const videoSrc = (id) => `videos/${id}.mp4`;
+  const videoSrc = (id) => `videos/${id}.mp4` + (id === 'showreel' ? '?v=2' : '');
   const posterSrc = (id) => `posters/${id}.jpg`;
 
   // Remembers which media files are missing, so re-renders don't retry them.
