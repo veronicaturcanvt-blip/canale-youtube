@@ -419,36 +419,11 @@ window.SITE_CONTENT = {
   // Other tools, grouped. A tool with `versions` shows them stacked in one box (top = newest).
   toolGroups: [
     {
-      id: 'images',
-      title: { ru: 'Изображения', it: 'Immagini', en: 'Images' },
-      tools: [
-        { name: 'ChatGPT Image' },
-        { name: 'Flux' },
-        { name: 'Nano Banana' },
-        { name: 'Seedream' },
-        { name: 'Grok Image' },
-        { name: 'Topaz Photo Upscale' },
-      ],
-    },
-    {
-      id: 'video',
-      title: { ru: 'Видео', it: 'Video', en: 'Video' },
-      tools: [
-        { name: 'Seedance' },
-        { name: 'Gemini Omni Flash' },
-        { name: 'Grok Imagine' },
-        { name: 'Hailuo' },
-        { name: 'Kling' },
-        { name: 'Veo' },
-        { name: 'WAN' },
-        { name: 'Topaz Video Upscale' },
-      ],
-    },
-    {
       id: 'audio',
       title: { ru: 'Голос и музыка', it: 'Voce e musica', en: 'Voice and music' },
       tools: [
-        { name: 'Hedra', role: { ru: 'говорящие персонажи', it: 'personaggi parlanti', en: 'talking characters' } },
+        { name: 'ElevenLabs', role: { ru: 'голос', it: 'voce', en: 'voice' } },
+        { name: 'Fish Audio', role: { ru: 'голос', it: 'voce', en: 'voice' } },
         { name: 'MiniMax', role: { ru: 'голос', it: 'voce', en: 'voice' } },
         { name: 'Suno', role: { ru: 'музыка', it: 'musica', en: 'music' } },
       ],
