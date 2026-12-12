@@ -42,6 +42,9 @@ jobs:
           mkdir -p site/memovita
           rsync -a --delete --exclude 'README.md' src/memovita/ site/memovita/
           touch site/.nojekyll
+          # Cache-busting: every publish gets a new ?v= so browsers load the fresh files
+          V="${GITHUB_SHA::7}"
+          sed -i -E "s#(href|src)=\"(style\.css|content\.js|app\.js)(\?v=[^\"]*)?\"#\1=\"\2?v=${V}\"#g" site/index.html
 
       - name: Commit and push if changed
         working-directory: site
