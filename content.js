@@ -38,8 +38,11 @@ window.SITE_CONTENT = {
       about: {
         title: 'Обо мне',
         text: [
-          'Я Вероника. Живу в Милане и создаю рекламные ролики и визуальные истории, которые помогают брендам выделиться, привлечь внимание и превратить зрителей в потенциальных клиентов.',
-          'Моя цель? Создавать видео, которые не просто смотрят: они оставляют след, делают ваш бренд запоминающимся и вызывают желание купить.',
+          'Я Вероника. Живу в Милане и создаю рекламные ролики и визуальные истории, которые помогают брендам выделиться, привлечь внимание и донести ценность своих продуктов.',
+          'От креативной идеи до сценария, от продакшна до постпродакшна: я веду каждый этап, чтобы превратить продукт или айдентику бренда в оригинальный видеоконтент для Reels, Shorts и TikTok.',
+          'Я встраиваю искусственный интеллект в творческий процесс, чтобы выйти за рамки традиционного продакшна: без съёмочной группы, дорогих локаций и долгого ожидания. Но одной технологии недостаточно. Креатив задаёт ей направление, историю и характер.',
+          'Каждый проект рождается из идеи и складывается вокруг продукта, аудитории и цели бренда.',
+          'Моя цель? Создавать видео, которые не просто смотрят: они оставляют след, делают бренд узнаваемым и вызывают желание узнать его ближе.',
         ],
         study: {
           title: 'Непрерывное обучение AI Content Creation · 2026 – сейчас',
@@ -75,8 +78,11 @@ window.SITE_CONTENT = {
       about: {
         title: 'Chi sono',
         text: [
-          'Sono Veronica. Vivo a Milano e creo video pubblicitari e storie visive che aiutano i brand a distinguersi, catturare l’attenzione e trasformare gli spettatori in potenziali clienti.',
-          'Il mio obiettivo? Creare video che non si limitino a essere guardati, ma che lascino il segno, facciano ricordare il tuo brand e stimolino il desiderio di acquistare.',
+          'Sono Veronica. Vivo a Milano e creo video pubblicitari e storie visive che aiutano i brand a distinguersi, catturare l’attenzione e comunicare il valore dei propri prodotti.',
+          'Dall’idea creativa alla sceneggiatura, dalla produzione alla post-produzione: seguo ogni fase del processo per trasformare un prodotto o un’identità di brand in un contenuto video originale, pensato per Reels, Shorts e TikTok.',
+          'Integro l’intelligenza artificiale nel processo creativo per superare i limiti della produzione tradizionale: niente troupe, costose location o lunghe attese. Ma la tecnologia, da sola, non basta. È la creatività a darle una direzione, una storia e un’identità.',
+          'Ogni progetto nasce da un’idea e prende forma intorno al prodotto, al pubblico e all’obiettivo del brand.',
+          'Il mio obiettivo? Creare video che non si limitino a essere guardati, ma che lascino il segno, rendano un brand riconoscibile e facciano nascere il desiderio di scoprirlo.',
         ],
         study: {
           title: 'Formazione continua in AI Content Creation · 2026 – in corso',
@@ -112,8 +118,11 @@ window.SITE_CONTENT = {
       about: {
         title: 'About me',
         text: [
-          'I’m Veronica. I live in Milan and create advertising videos and visual stories that help brands stand out, capture attention and turn viewers into potential customers.',
-          'My goal? To create videos that don’t just get watched, but leave a mark, make your brand memorable and spark the desire to buy.',
+          'I’m Veronica. I live in Milan and create advertising videos and visual stories that help brands stand out, capture attention and communicate the value of their products.',
+          'From the creative idea to the script, from production to post-production: I take care of every stage of the process to turn a product or a brand identity into original video content, made for Reels, Shorts and TikTok.',
+          'I bring artificial intelligence into the creative process to go beyond the limits of traditional production: no film crew, expensive locations or long waits. But technology alone isn’t enough. Creativity is what gives it direction, a story and an identity.',
+          'Every project starts from an idea and takes shape around the product, the audience and the brand’s goal.',
+          'My goal? To create videos that don’t just get watched, but leave a mark, make a brand recognisable and spark the desire to discover it.',
         ],
         study: {
           title: 'Ongoing training in AI Content Creation · 2026 – present',
