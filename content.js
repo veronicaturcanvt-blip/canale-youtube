@@ -254,7 +254,7 @@ window.SITE_CONTENT = {
         it: '• Concept: la notte dopo la festa in hotel, con le frasi stampate sui capi a fare da dialogo muto della storia.\n• Storyboard e reference sheet dei personaggi per mantenere volti, corpi e capi coerenti in ogni scena.\n• Personaggi ripresi solo di schiena e di profilo, per tenere l’attenzione su capi, stampe e texture.\n• Oltre all’abbigliamento, ho inserito due prodotti del brand per la casa, le ciabatte e il cuscino ricamati, e li ho messi in risalto con inquadrature dedicate.\n• Continuità di stanza, luce e ora del giorno tra le scene, e montaggio verticale 9:16 per Reels e TikTok.',
         en: '• Concept: the night after a hotel party, with the phrases printed on the clothes acting as the story’s silent dialogue.\n• A storyboard and character reference sheets to keep faces, bodies and garments consistent in every scene.\n• Characters shown only from behind and in profile, keeping the focus on the garments, prints and textures.\n• Beyond the clothing, I added two of the brand’s home products, the embroidered slippers and cushion, and gave them their own dedicated shots.\n• Continuity of room, light and time of day across scenes, and a vertical 9:16 edit for Reels and TikTok.',
       },
-      tools: ['GPT Image', 'Seedream', 'Seedance 2.5', 'CapCut'],
+      tools: ['Flux', 'GPT Image', 'Seedream', 'Seedance 2.5', 'CapCut'],
     },
     {
       id: 'dolci',
@@ -272,7 +272,7 @@ window.SITE_CONTENT = {
         it: 'L’hook sono le mani dello chef che decorano a spirale il muffin con la crema bordeaux. Poi una ragazza in pelliccia bianca cammina per una via innevata, entra da Dolci, assaggia la crema con un dito e chiude con «I’m obsessed with Dolci!». Il colore del prodotto ritorna nel look della protagonista, così il video resta in mente.',
         en: 'The hook is the chef’s hands piping burgundy cream in a spiral. Then a girl in a white fur coat walks down a snowy street, steps into Dolci, tastes the cream with a fingertip and ends on “I’m obsessed with Dolci!”. The product’s colour returns in her outfit, which makes the video stick.',
       },
-      tools: ['GPT Image', 'Seedance', 'CapCut'],
+      tools: ['Flux', 'GPT Image', 'Seedance', 'CapCut'],
     },
     {
       id: 'risveglio',
@@ -290,7 +290,7 @@ window.SITE_CONTENT = {
         it: 'Una New York grigia e innevata, i passanti camminano spenti. La bottiglia di RISVEGLIO appare su un maxischermo, cade in strada e si rompe: la fragranza si libera e riporta la gioia nelle persone. Idea e slogan: «Awaken your joy».',
         en: 'A grey, snowy New York where passers-by walk with their heads down. The RISVEGLIO bottle appears on a giant billboard, falls to the street and shatters: the fragrance breaks free and brings joy back to people. Concept and tagline: “Awaken your joy”.',
       },
-      tools: ['GPT Image', 'Seedance', 'CapCut'],
+      tools: ['Flux', 'GPT Image', 'Seedance', 'CapCut'],
     },
     {
       id: 'la-befana',
