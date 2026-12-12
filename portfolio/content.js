@@ -39,7 +39,6 @@ window.SITE_CONTENT = {
         title: 'Обо мне',
         text: [
           'Я Вероника. Живу в Милане и создаю рекламные ролики и визуальные истории, которые помогают брендам выделиться, привлечь внимание и превратить зрителей в потенциальных клиентов.',
-          'Искусственный интеллект позволяет мне выйти за рамки традиционного продакшна: без съёмочной группы, дорогих локаций и долгого ожидания. Но одной технологии недостаточно. Направление ей задаёт креатив.',
           'Моя цель? Создавать видео, которые не просто смотрят: они оставляют след, делают ваш бренд запоминающимся и вызывают желание купить.',
         ],
         study: {
@@ -77,7 +76,6 @@ window.SITE_CONTENT = {
         title: 'Chi sono',
         text: [
           'Sono Veronica. Vivo a Milano e creo video pubblicitari e storie visive che aiutano i brand a distinguersi, catturare l’attenzione e trasformare gli spettatori in potenziali clienti.',
-          'L’intelligenza artificiale mi permette di superare i limiti della produzione tradizionale: niente troupe, costose location o lunghe attese. Ma la tecnologia, da sola, non basta. È la creatività a darle una direzione.',
           'Il mio obiettivo? Creare video che non si limitino a essere guardati, ma che lascino il segno, facciano ricordare il tuo brand e stimolino il desiderio di acquistare.',
         ],
         study: {
@@ -115,7 +113,6 @@ window.SITE_CONTENT = {
         title: 'About me',
         text: [
           'I’m Veronica. I live in Milan and create advertising videos and visual stories that help brands stand out, capture attention and turn viewers into potential customers.',
-          'Artificial intelligence lets me go beyond the limits of traditional production: no film crew, expensive locations or long waits. But technology alone isn’t enough. Creativity is what gives it direction.',
           'My goal? To create videos that don’t just get watched, but leave a mark, make your brand memorable and spark the desire to buy.',
         ],
         study: {
