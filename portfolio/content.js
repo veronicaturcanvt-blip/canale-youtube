@@ -257,6 +257,23 @@ window.SITE_CONTENT = {
       tools: ['Flux', 'GPT Image', 'Seedream', 'Seedance 2.5', 'CapCut'],
     },
     {
+      id: 'nu-coat',
+      category: 'brands',
+      brand: 'NU',
+      title: { ru: 'Пальто NU', it: 'Cappotto NU', en: 'NU coat' },
+      task: {
+        ru: 'Бренд NU хотел рекламный ролик, который показал бы пальто не как предмет гардероба, а как образ жизни: элегантность и атмосфера большого города.',
+        it: 'Il brand NU voleva un video promozionale che raccontasse il cappotto non come un capo d’abbigliamento, ma come uno stile di vita: eleganza e atmosfera urbana.',
+        en: 'NU wanted a promo video that presents the coat not as a piece of clothing but as a lifestyle: elegance and an urban atmosphere.',
+      },
+      done: {
+        ru: 'Создала образы героини в Seedream Pro: её внешность, наряд и городскую атмосферу.\nДоработала ключевые сцены в ChatGPT Image: композицию, свет и детали пальто.\nОживила статичные кадры в Seedance 2.1 и превратила их в кинематографичные клипы с естественными движениями и плавными переходами между сценами.\nСмонтировала финальный рилс в CapCut: нарезка, ритм, музыка и формат 9:16 для Instagram Reels и TikTok.',
+        it: 'Ho generato le immagini della protagonista con Seedream Pro, definendo identità visiva, outfit e ambientazione urbana.\nHo affinato le scene chiave con ChatGPT Image, ottimizzando composizione, luce e dettagli del cappotto.\nHo animato le immagini statiche in clip cinematografiche con Seedance 2.1, applicando movimenti naturali e transizioni fluide tra le scene.\nHo montato il reel finale in CapCut: taglio, ritmo, musica e formato 9:16 ottimizzato per Instagram Reels e TikTok.',
+        en: 'I generated the heroine’s images in Seedream Pro, defining her look, outfit and urban setting.\nI refined the key scenes in ChatGPT Image, polishing composition, light and the details of the coat.\nI turned the stills into cinematic clips in Seedance 2.1, with natural movement and smooth transitions between scenes.\nI edited the final reel in CapCut: cuts, pacing, music and a 9:16 format optimised for Instagram Reels and TikTok.',
+      },
+      tools: ['Seedream Pro', 'ChatGPT Image', 'Seedance 2.1', 'CapCut'],
+    },
+    {
       id: 'dolci',
       category: 'brands',
       concept: true, // invented brand: shown with the 'ad concept' label
@@ -293,21 +310,22 @@ window.SITE_CONTENT = {
       tools: ['Flux', 'GPT Image', 'Seedance', 'CapCut'],
     },
     {
-      id: 'nu-coat',
-      category: 'brands',
-      brand: 'NU',
-      title: { ru: 'Пальто NU', it: 'Cappotto NU', en: 'NU coat' },
+      id: 'natale-patata',
+      category: 'animation',
+      concept: true, // invented snack brand
+      brand: 'PATATA',
+      title: { ru: 'Рождество с особенным другом', it: 'Natale con un amico speciale', en: 'Christmas with a special friend' },
       task: {
-        ru: 'Бренд NU хотел рекламный ролик, который показал бы пальто не как предмет гардероба, а как образ жизни: элегантность и атмосфера большого города.',
-        it: 'Il brand NU voleva un video promozionale che raccontasse il cappotto non come un capo d’abbigliamento, ma come uno stile di vita: eleganza e atmosfera urbana.',
-        en: 'NU wanted a promo video that presents the coat not as a piece of clothing but as a lifestyle: elegance and an urban atmosphere.',
+        ru: 'Рождественский ролик для бренда снеков: показать продукт в уютной праздничной сцене, где хочется оказаться самому.',
+        it: 'Uno spot natalizio per un marchio di snack: mostrare il prodotto in una scena di festa accogliente, in cui viene voglia di entrare.',
+        en: 'A Christmas spot for a snack brand: show the product in a cosy holiday scene the viewer wants to step into.',
       },
       done: {
-        ru: 'Создала образы героини в Seedream Pro: её внешность, наряд и городскую атмосферу.\nДоработала ключевые сцены в ChatGPT Image: композицию, свет и детали пальто.\nОживила статичные кадры в Seedance 2.1 и превратила их в кинематографичные клипы с естественными движениями и плавными переходами между сценами.\nСмонтировала финальный рилс в CapCut: нарезка, ритм, музыка и формат 9:16 для Instagram Reels и TikTok.',
-        it: 'Ho generato le immagini della protagonista con Seedream Pro, definendo identità visiva, outfit e ambientazione urbana.\nHo affinato le scene chiave con ChatGPT Image, ottimizzando composizione, luce e dettagli del cappotto.\nHo animato le immagini statiche in clip cinematografiche con Seedance 2.1, applicando movimenti naturali e transizioni fluide tra le scene.\nHo montato il reel finale in CapCut: taglio, ritmo, musica e formato 9:16 ottimizzato per Instagram Reels e TikTok.',
-        en: 'I generated the heroine’s images in Seedream Pro, defining her look, outfit and urban setting.\nI refined the key scenes in ChatGPT Image, polishing composition, light and the details of the coat.\nI turned the stills into cinematic clips in Seedance 2.1, with natural movement and smooth transitions between scenes.\nI edited the final reel in CapCut: cuts, pacing, music and a 9:16 format optimised for Instagram Reels and TikTok.',
+        ru: 'Соединила в одном кадре реалистичную героиню и анимированного персонажа: они делят пачку чипсов на диване у панорамного окна со снегом. Продукт всё время в руках и в центре внимания, но без ощущения прямой рекламы.',
+        it: 'Ho unito nella stessa inquadratura una protagonista realistica e un personaggio animato: si dividono un sacchetto di patatine sul divano, davanti a una vetrata con la neve. Il prodotto è sempre in mano e al centro della scena, senza sembrare una pubblicità forzata.',
+        en: 'I brought a realistic heroine and an animated character together in the same shot: they share a bag of chips on the sofa in front of a snowy picture window. The product stays in their hands and at the centre of the scene, without feeling like a hard sell.',
       },
-      tools: ['Seedream Pro', 'ChatGPT Image', 'Seedance 2.1', 'CapCut'],
+      tools: ['Flux', 'Seedance 2.5', 'CapCut'],
     },
     {
       id: 'la-befana',
@@ -343,24 +361,6 @@ window.SITE_CONTENT = {
         en: 'I designed the characters in 3D style and kept them identical in every episode: same faces, proportions and style, so the audience always recognises them. They star on my Instagram page @verokek.ai, where they are very popular.',
       },
       tools: ['GPT Image', 'Seedance', 'CapCut'],
-    },
-    {
-      id: 'natale-patata',
-      category: 'animation',
-      concept: true, // invented snack brand
-      brand: 'PATATA',
-      title: { ru: 'Рождество с чипсами PATATA', it: 'Natale con le patatine PATATA', en: 'Christmas with PATATA chips' },
-      task: {
-        ru: 'Рождественский ролик для бренда снеков: показать продукт в уютной праздничной сцене, где хочется оказаться самому.',
-        it: 'Uno spot natalizio per un marchio di snack: mostrare il prodotto in una scena di festa accogliente, in cui viene voglia di entrare.',
-        en: 'A Christmas spot for a snack brand: show the product in a cosy holiday scene the viewer wants to step into.',
-      },
-      done: {
-        ru: 'Соединила в одном кадре реалистичную героиню и анимированного персонажа: они делят пачку чипсов на диване у панорамного окна со снегом. Продукт всё время в руках и в центре внимания, но без ощущения прямой рекламы.',
-        it: 'Ho unito nella stessa inquadratura una protagonista realistica e un personaggio animato: si dividono un sacchetto di patatine sul divano, davanti a una vetrata con la neve. Il prodotto è sempre in mano e al centro della scena, senza sembrare una pubblicità forzata.',
-        en: 'I brought a realistic heroine and an animated character together in the same shot: they share a bag of chips on the sofa in front of a snowy picture window. The product stays in their hands and at the centre of the scene, without feeling like a hard sell.',
-      },
-      tools: ['Flux', 'Seedance 2.5', 'CapCut'],
     },
     {
       id: 'sister-birthday',
