@@ -156,7 +156,7 @@ h1, h2, h3, p { margin: 0; }
   padding: calc(var(--header-h) + 40px) 0 max(72px, env(safe-area-inset-bottom));
 }
 .hero__video, .hero__fallback { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -3; }
-.hero__video { object-fit: cover; }
+.hero__video { object-fit: cover; object-position: 50% 15%; }
 .hero__fallback {
   z-index: -4;
   background:
