@@ -276,6 +276,7 @@ window.SITE_CONTENT = {
     },
     {
       id: 'risveglio',
+      draft: true, // hidden: removed from the portfolio
       category: 'brands',
       concept: true, // invented brand: shown with the 'ad concept' label
       brand: 'RISVEGLIO',
