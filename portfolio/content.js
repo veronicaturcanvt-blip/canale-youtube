@@ -152,21 +152,21 @@ window.SITE_CONTENT = {
   // Works. Descriptions (task / done) are placeholders — replace them.
   works: [
     {
-      id: 'nu-coat',
+      id: 'barka',
       category: 'brands',
-      brand: 'NU',
-      title: { ru: 'Пальто NU', it: 'Cappotto NU', en: 'NU coat' },
+      brand: 'BARKA',
+      title: { ru: 'BARKA', it: 'BARKA', en: 'BARKA' },
       task: {
-        ru: 'Бренд NU хотел рекламный ролик, который показал бы пальто не как предмет гардероба, а как образ жизни: элегантность и атмосфера большого города.',
-        it: 'Il brand NU voleva un video promozionale che raccontasse il cappotto non come un capo d’abbigliamento, ma come uno stile di vita: eleganza e atmosfera urbana.',
-        en: 'NU wanted a promo video that presents the coat not as a piece of clothing but as a lifestyle: elegance and an urban atmosphere.',
+        ru: 'AI-ролик для бренда одежды BARKA.\n• Показать вещи бренда в движении, на живой героине.\n• Точно воспроизвести одежду и обувь бренда: принты, цвета, крой и детали — без выдуманных вещей.\n• Показать, что BARKA — это не только спорт.',
+        it: 'Video AI per il brand di abbigliamento BARKA.\n• Mostrare i capi del brand in movimento, indossati da una protagonista credibile.\n• Riprodurre fedelmente abbigliamento e scarpe del brand: stampe, colori, tagli e dettagli, senza capi inventati.\n• Far capire che BARKA non è solo abbigliamento sportivo.',
+        en: 'An AI video for the clothing brand BARKA.\n• Show the brand’s pieces in motion, worn by a believable lead.\n• Reproduce the brand’s clothing and shoes faithfully: prints, colours, cuts and details, with no invented garments.\n• Show that BARKA is not just sportswear.',
       },
       done: {
-        ru: 'Создала образы героини в Seedream Pro: её внешность, наряд и городскую атмосферу.\nДоработала ключевые сцены в ChatGPT Image: композицию, свет и детали пальто.\nОживила статичные кадры в Seedance 2.1 и превратила их в кинематографичные клипы с естественными движениями и плавными переходами между сценами.\nСмонтировала финальный рилс в CapCut: нарезка, ритм, музыка и формат 9:16 для Instagram Reels и TikTok.',
-        it: 'Ho generato le immagini della protagonista con Seedream Pro, definendo identità visiva, outfit e ambientazione urbana.\nHo affinato le scene chiave con ChatGPT Image, ottimizzando composizione, luce e dettagli del cappotto.\nHo animato le immagini statiche in clip cinematografiche con Seedance 2.1, applicando movimenti naturali e transizioni fluide tra le scene.\nHo montato il reel finale in CapCut: taglio, ritmo, musica e formato 9:16 ottimizzato per Instagram Reels e TikTok.',
-        en: 'I generated the heroine’s images in Seedream Pro, defining her look, outfit and urban setting.\nI refined the key scenes in ChatGPT Image, polishing composition, light and the details of the coat.\nI turned the stills into cinematic clips in Seedance 2.1, with natural movement and smooth transitions between scenes.\nI edited the final reel in CapCut: cuts, pacing, music and a 9:16 format optimised for Instagram Reels and TikTok.',
+        ru: '• Точно воспроизвела вещи BARKA — от кроссовок до леггинсов, топов и футболки-сетки — с их принтами и деталями.\n• Показала универсальность бренда: один день героини, от дома и прогулки по городу до тренировки на улице.\n• Одни и те же вещи работают и в повседневном кэжуале, и в спорте.\n• Единый образ героини во всех сценах и вертикальный монтаж 9:16 для Reels и TikTok.',
+        it: '• Ho riprodotto esattamente i capi BARKA, dalle scarpe ai leggings, ai top e alla t-shirt in rete, con stampe e dettagli fedeli.\n• Ho mostrato la versatilità del brand: una giornata della protagonista, dalla casa alla passeggiata in città fino all’allenamento all’aperto.\n• Gli stessi capi funzionano sia nel casual di tutti i giorni sia nello sport.\n• Protagonista coerente in ogni scena e montaggio verticale 9:16 per Reels e TikTok.',
+        en: '• I reproduced BARKA’s pieces exactly, from the shoes to the leggings, tops and mesh tee, with faithful prints and details.\n• I showed the brand’s versatility: a day in the lead’s life, from home and a walk through the city to an outdoor workout.\n• The same pieces work both as everyday casual wear and for sport.\n• A consistent lead in every scene and a vertical 9:16 edit for Reels and TikTok.',
       },
-      tools: ['Seedream Pro', 'ChatGPT Image', 'Seedance 2.1', 'CapCut'],
+      tools: ['GPT Image', 'Seedance 2.5', 'CapCut'],
     },
     {
       id: 'candles',
@@ -257,23 +257,6 @@ window.SITE_CONTENT = {
       tools: ['Flux', 'GPT Image', 'Seedream', 'Seedance 2.5', 'CapCut'],
     },
     {
-      id: 'barka',
-      category: 'brands',
-      brand: 'BARKA',
-      title: { ru: 'BARKA', it: 'BARKA', en: 'BARKA' },
-      task: {
-        ru: 'AI-ролик для бренда одежды BARKA.\n• Показать вещи бренда в движении, на живой героине.\n• Точно воспроизвести одежду и обувь бренда: принты, цвета, крой и детали — без выдуманных вещей.\n• Показать, что BARKA — это не только спорт.',
-        it: 'Video AI per il brand di abbigliamento BARKA.\n• Mostrare i capi del brand in movimento, indossati da una protagonista credibile.\n• Riprodurre fedelmente abbigliamento e scarpe del brand: stampe, colori, tagli e dettagli, senza capi inventati.\n• Far capire che BARKA non è solo abbigliamento sportivo.',
-        en: 'An AI video for the clothing brand BARKA.\n• Show the brand’s pieces in motion, worn by a believable lead.\n• Reproduce the brand’s clothing and shoes faithfully: prints, colours, cuts and details, with no invented garments.\n• Show that BARKA is not just sportswear.',
-      },
-      done: {
-        ru: '• Точно воспроизвела вещи BARKA — от кроссовок до леггинсов, топов и футболки-сетки — с их принтами и деталями.\n• Показала универсальность бренда: один день героини, от дома и прогулки по городу до тренировки на улице.\n• Одни и те же вещи работают и в повседневном кэжуале, и в спорте.\n• Единый образ героини во всех сценах и вертикальный монтаж 9:16 для Reels и TikTok.',
-        it: '• Ho riprodotto esattamente i capi BARKA, dalle scarpe ai leggings, ai top e alla t-shirt in rete, con stampe e dettagli fedeli.\n• Ho mostrato la versatilità del brand: una giornata della protagonista, dalla casa alla passeggiata in città fino all’allenamento all’aperto.\n• Gli stessi capi funzionano sia nel casual di tutti i giorni sia nello sport.\n• Protagonista coerente in ogni scena e montaggio verticale 9:16 per Reels e TikTok.',
-        en: '• I reproduced BARKA’s pieces exactly, from the shoes to the leggings, tops and mesh tee, with faithful prints and details.\n• I showed the brand’s versatility: a day in the lead’s life, from home and a walk through the city to an outdoor workout.\n• The same pieces work both as everyday casual wear and for sport.\n• A consistent lead in every scene and a vertical 9:16 edit for Reels and TikTok.',
-      },
-      tools: ['GPT Image', 'Seedance 2.5', 'CapCut'],
-    },
-    {
       id: 'dolci',
       category: 'brands',
       concept: true, // invented brand: shown with the 'ad concept' label
@@ -308,6 +291,23 @@ window.SITE_CONTENT = {
         en: '• A grey, snowy New York where passers-by walk with their heads down.\n• The RISVEGLIO bottle appears on a giant billboard, falls to the street and shatters.\n• The fragrance bursts out in flowers and fruit and brings colour and joy back to the city.\n• Concept and tagline: “Awaken your joy”.',
       },
       tools: ['Flux', 'GPT Image', 'Seedance', 'CapCut'],
+    },
+    {
+      id: 'nu-coat',
+      category: 'brands',
+      brand: 'NU',
+      title: { ru: 'Пальто NU', it: 'Cappotto NU', en: 'NU coat' },
+      task: {
+        ru: 'Бренд NU хотел рекламный ролик, который показал бы пальто не как предмет гардероба, а как образ жизни: элегантность и атмосфера большого города.',
+        it: 'Il brand NU voleva un video promozionale che raccontasse il cappotto non come un capo d’abbigliamento, ma come uno stile di vita: eleganza e atmosfera urbana.',
+        en: 'NU wanted a promo video that presents the coat not as a piece of clothing but as a lifestyle: elegance and an urban atmosphere.',
+      },
+      done: {
+        ru: 'Создала образы героини в Seedream Pro: её внешность, наряд и городскую атмосферу.\nДоработала ключевые сцены в ChatGPT Image: композицию, свет и детали пальто.\nОживила статичные кадры в Seedance 2.1 и превратила их в кинематографичные клипы с естественными движениями и плавными переходами между сценами.\nСмонтировала финальный рилс в CapCut: нарезка, ритм, музыка и формат 9:16 для Instagram Reels и TikTok.',
+        it: 'Ho generato le immagini della protagonista con Seedream Pro, definendo identità visiva, outfit e ambientazione urbana.\nHo affinato le scene chiave con ChatGPT Image, ottimizzando composizione, luce e dettagli del cappotto.\nHo animato le immagini statiche in clip cinematografiche con Seedance 2.1, applicando movimenti naturali e transizioni fluide tra le scene.\nHo montato il reel finale in CapCut: taglio, ritmo, musica e formato 9:16 ottimizzato per Instagram Reels e TikTok.',
+        en: 'I generated the heroine’s images in Seedream Pro, defining her look, outfit and urban setting.\nI refined the key scenes in ChatGPT Image, polishing composition, light and the details of the coat.\nI turned the stills into cinematic clips in Seedance 2.1, with natural movement and smooth transitions between scenes.\nI edited the final reel in CapCut: cuts, pacing, music and a 9:16 format optimised for Instagram Reels and TikTok.',
+      },
+      tools: ['Seedream Pro', 'ChatGPT Image', 'Seedance 2.1', 'CapCut'],
     },
     {
       id: 'la-befana',
