@@ -328,6 +328,24 @@ window.SITE_CONTENT = {
       tools: ['GPT Image', 'Seedance', 'CapCut'],
     },
     {
+      id: 'natale-patata',
+      category: 'animation',
+      concept: true, // invented snack brand
+      brand: 'PATATA',
+      title: { ru: 'Рождество с чипсами PATATA', it: 'Natale con le patatine PATATA', en: 'Christmas with PATATA chips' },
+      task: {
+        ru: 'Рождественский ролик для бренда снеков: показать продукт в уютной праздничной сцене, где хочется оказаться самому.',
+        it: 'Uno spot natalizio per un marchio di snack: mostrare il prodotto in una scena di festa accogliente, in cui viene voglia di entrare.',
+        en: 'A Christmas spot for a snack brand: show the product in a cosy holiday scene the viewer wants to step into.',
+      },
+      done: {
+        ru: 'Соединила в одном кадре реалистичную героиню и анимированного персонажа: они делят пачку чипсов на диване у панорамного окна со снегом. Продукт всё время в руках и в центре внимания, но без ощущения прямой рекламы.',
+        it: 'Ho unito nella stessa inquadratura una protagonista realistica e un personaggio animato: si dividono un sacchetto di patatine sul divano, davanti a una vetrata con la neve. Il prodotto è sempre in mano e al centro della scena, senza sembrare una pubblicità forzata.',
+        en: 'I brought a realistic heroine and an animated character together in the same shot: they share a bag of chips on the sofa in front of a snowy picture window. The product stays in their hands and at the centre of the scene, without feeling like a hard sell.',
+      },
+      tools: ['Flux', 'Seedance 2.5', 'CapCut'],
+    },
+    {
       id: 'sister-birthday',
       category: 'private',
       brand: { ru: 'Частный заказ', it: 'Cliente privato', en: 'Private client' },
