@@ -511,6 +511,32 @@ h1, h2, h3, p { margin: 0; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .tags li { padding: 5px 12px; border-radius: 999px; font: 500 12px/1.4 var(--font-mono); background: var(--accent-soft); color: var(--accent); }
 
+/* Photo carousel cards and gallery */
+.card__count {
+  position: absolute; right: 10px; bottom: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 10px; border-radius: 999px; font: 500 12px/1 var(--font-mono);
+  background: rgba(16,18,18,.72); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.card__count svg { width: 14px; height: 14px; display: block; }
+.card.is-soon .card__count { display: none; }
+.gallery { display: none; position: absolute; inset: 0; background: #000; }
+.gallery img { width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; -webkit-user-drag: none; }
+.gallery__nav {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; background: rgba(16,18,18,.6); border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); cursor: pointer;
+}
+.gallery__nav:hover { background: var(--accent); color: var(--accent-ink); }
+.gallery__nav svg { width: 20px; height: 20px; }
+.gallery__nav--prev { left: 12px; }
+.gallery__nav--next { right: 12px; }
+.gallery__count {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 5px 12px; border-radius: 999px;
+  font: 500 12px/1.4 var(--font-mono); color: #fff; background: rgba(16,18,18,.6);
+}
+.modal.is-gallery .gallery { display: block; }
+.modal.is-gallery video, .modal.is-gallery .soon { display: none; }
+
 /* Showreel mode: video only */
 .modal.is-reel .modal__info { display: none; }
 .modal.is-reel .modal__media { height: 100%; }
@@ -524,6 +550,7 @@ h1, h2, h3, p { margin: 0; }
   .modal__close { position: absolute; top: 14px; right: 14px; }
   .modal__media { height: min(86vh, 820px); aspect-ratio: 9 / 16; }
   .modal__info { width: 400px; padding: 40px 36px; overflow-y: auto; }
+  .modal.is-gallery .modal__media { aspect-ratio: 3 / 4; }
   .modal.is-reel .modal__box { max-width: 94vw; }
   .modal.is-reel .modal__media { height: auto; width: min(94vw, 150vh); aspect-ratio: 16 / 9; max-height: 90vh; }
 }

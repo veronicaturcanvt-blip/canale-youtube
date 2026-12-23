@@ -12,6 +12,7 @@
   const VER = { showreel: 3, risveglio: 2 };
   const videoSrc = (id) => `videos/${id}.mp4` + (VER[id] ? `?v=${VER[id]}` : '');
   const posterSrc = (id) => `posters/${id}.jpg` + (VER[id] ? `?v=${VER[id]}` : '');
+  const photoSrc = (name) => `photos/${name}.jpg`;
 
   // Remembers which media files are missing, so re-renders don't retry them.
   const missing = { poster: new Set(), video: new Set() };
@@ -55,6 +56,7 @@
 
   /* ---------------- Icons ---------------- */
   const ICONS = {
+    photos: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="7" y="3" width="14" height="14" rx="2.5"/><path d="M4 7v11.5A2.5 2.5 0 0 0 6.5 21H17"/></svg>',
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>',
     left: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     right: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -109,7 +111,10 @@
     const img = el('img', { class: 'card__poster', src: posterSrc(w.id), alt: '', loading: 'lazy', decoding: 'async' });
     img.addEventListener('error', () => { missing.poster.add(w.id); card.classList.add('is-soon'); });
     if (missing.poster.has(w.id)) card.classList.add('is-soon');
-    media.append(img, soonBlock(), el('span', { class: 'card__play', html: ICONS.play }));
+    if (w.photos) {
+      card.dataset.kind = 'photos';
+      media.append(img, soonBlock(), el('span', { class: 'card__count' }, [el('span', { html: ICONS.photos }), `${w.photos.length} ${t('works.photos')}`]));
+    } else media.append(img, soonBlock(), el('span', { class: 'card__play', html: ICONS.play }));
     card.append(media, el('span', {}, [
       el('span', { class: 'card__brand', text: L(w.brand) }),
       el('span', { class: 'card__title', text: L(w.title) }),
@@ -172,7 +177,7 @@
 
   function startPreview(card) {
     const id = card.dataset.id;
-    if (!id || card.classList.contains('is-soon') || missing.video.has(id) || modal.open) return;
+    if (!id || card.dataset.kind === 'photos' || card.classList.contains('is-soon') || missing.video.has(id) || modal.open) return;
     let v = $('.card__video', card);
     if (!v) {
       v = el('video', { class: 'card__video', src: videoSrc(id), muted: true, loop: true, playsinline: true, preload: 'none', 'aria-hidden': 'true' });
@@ -336,10 +341,10 @@
       ...(w.concept ? [el('span', { class: 'concept-tag concept-tag--modal', text: t('works.concept') })] : []),
       el('div', { class: 'modal__block' }, [el('p', { class: 'modal__label', text: t('modal.task') }), ...paras(L(w.task))]),
       el('div', { class: 'modal__block' }, [el('p', { class: 'modal__label', text: t('modal.done') }), ...paras(L(w.done))]),
-      el('div', { class: 'modal__block' }, [
+      ...((w.tools || []).length ? [el('div', { class: 'modal__block' }, [
         el('p', { class: 'modal__label', text: t('modal.tools') }),
-        el('ul', { class: 'tags' }, (w.tools || []).map((x) => el('li', { text: x }))),
-      ]),
+        el('ul', { class: 'tags' }, w.tools.map((x) => el('li', { text: x }))),
+      ])] : []),
     );
     modal.setAttribute('aria-labelledby', 'modalTitle');
   }
@@ -366,15 +371,64 @@
     }
   }
 
-  function openWork(w) {
+  /* ---------------- Photo gallery ---------------- */
+  const gallery = $('#modalGallery');
+  const galleryImg = $('#galleryImg');
+  const galleryCount = $('#galleryCount');
+  let galleryPhotos = [];
+  let galleryIndex = 0;
+  function showPhoto(i) {
+    if (!galleryPhotos.length) return;
+    galleryIndex = (i + galleryPhotos.length) % galleryPhotos.length;
+    galleryImg.src = photoSrc(galleryPhotos[galleryIndex]);
+    galleryCount.textContent = `${galleryIndex + 1} / ${galleryPhotos.length}`;
+    // warm the next photo so swiping feels instant
+    const next = new Image(); next.src = photoSrc(galleryPhotos[(galleryIndex + 1) % galleryPhotos.length]);
+  }
+  $('#galleryPrev').addEventListener('click', () => showPhoto(galleryIndex - 1));
+  $('#galleryNext').addEventListener('click', () => showPhoto(galleryIndex + 1));
+  document.addEventListener('keydown', (e) => {
+    if (!modal.open || !modal.classList.contains('is-gallery')) return;
+    if (e.key === 'ArrowLeft') showPhoto(galleryIndex - 1);
+    if (e.key === 'ArrowRight') showPhoto(galleryIndex + 1);
+  });
+  let touchX = null;
+  gallery.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  gallery.addEventListener('touchend', (e) => {
+    if (touchX == null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 40) showPhoto(galleryIndex + (dx < 0 ? 1 : -1));
+  });
+
+  function openGallery(w) {
     current = w;
     modal.classList.remove('is-reel');
+    modal.classList.add('is-gallery');
+    fillInfo(w);
+    stopAllPreviews();
+    if (!heroVideo.paused) heroVideo.pause();
+    modalMedia.classList.remove('is-soon');
+    galleryPhotos = w.photos;
+    showPhoto(0);
+    if (!modal.open) {
+      if (typeof modal.showModal === 'function') modal.showModal();
+      else modal.setAttribute('open', '');
+    }
+    document.body.style.overflow = 'hidden';
+  }
+
+  function openWork(w) {
+    if (w.photos) return openGallery(w);
+    current = w;
+    modal.classList.remove('is-reel', 'is-gallery');
     fillInfo(w);
     openPlayer(videoSrc(w.id), missing.poster.has(w.id) ? null : posterSrc(w.id), missing.video.has(w.id));
   }
 
   function openShowreel() {
     current = 'showreel';
+    modal.classList.remove('is-gallery');
     modal.classList.add('is-reel');
     modalInfo.replaceChildren();
     modal.removeAttribute('aria-labelledby');
@@ -394,6 +448,8 @@
     modalVideo.removeAttribute('src');
     modalVideo.load();
     modal.removeAttribute('aria-label');
+    modal.classList.remove('is-gallery');
+    galleryImg.removeAttribute('src');
     document.body.style.overflow = '';
     current = null;
     syncHero();

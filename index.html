@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,800;0,900;1,400;1,800;1,900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=87e2260">
+  <link rel="stylesheet" href="style.css?v=ffa2359">
 </head>
 <body>
   <a class="skip" href="#works">Skip to content</a>
@@ -147,6 +147,12 @@
       </button>
       <div class="modal__media" id="modalMedia">
         <video id="modalVideo" controls playsinline preload="none"></video>
+        <div class="gallery" id="modalGallery">
+          <img id="galleryImg" alt="" decoding="async">
+          <button class="gallery__nav gallery__nav--prev" id="galleryPrev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="gallery__nav gallery__nav--next" id="galleryNext" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="gallery__count" id="galleryCount"></span>
+        </div>
         <div class="soon soon--modal">
           <span class="soon__mark">VERO<span>+</span></span>
           <span class="soon__label" data-i18n="works.soon">Soon</span>
@@ -157,7 +163,7 @@
     </div>
   </dialog>
 
-  <script src="content.js?v=87e2260"></script>
-  <script src="app.js?v=87e2260"></script>
+  <script src="content.js?v=ffa2359"></script>
+  <script src="app.js?v=ffa2359"></script>
 </body>
 </html>
