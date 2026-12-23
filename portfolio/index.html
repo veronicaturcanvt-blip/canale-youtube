@@ -147,6 +147,12 @@
       </button>
       <div class="modal__media" id="modalMedia">
         <video id="modalVideo" controls playsinline preload="none"></video>
+        <div class="gallery" id="modalGallery">
+          <img id="galleryImg" alt="" decoding="async">
+          <button class="gallery__nav gallery__nav--prev" id="galleryPrev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="gallery__nav gallery__nav--next" id="galleryNext" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="gallery__count" id="galleryCount"></span>
+        </div>
         <div class="soon soon--modal">
           <span class="soon__mark">VERO<span>+</span></span>
           <span class="soon__label" data-i18n="works.soon">Soon</span>
