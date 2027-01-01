@@ -1,5 +1,5 @@
 /*
- * VeroAIArt — all site texts and data.
+ * VeroAiart — all site texts and data.
  * Edit this file to change copy, links or add a new work.
  * Video:  videos/<id>.mp4   Poster: posters/<id>.jpg
  */
@@ -21,7 +21,7 @@ window.SITE_CONTENT = {
   ui: {
     ru: {
       meta: {
-        title: 'VeroAIArt — Вероника, AI-видеокреатор из Милана',
+        title: 'VeroAiart — Вероника, AI-видеокреатор из Милана',
         description: 'Короткие рекламные ролики и мультяшные истории, созданные с ИИ. Милан.',
       },
       nav: { works: 'Работы', process: 'Процесс', contacts: 'Контакты', menu: 'Меню', lang: 'Язык' },
@@ -61,7 +61,7 @@ window.SITE_CONTENT = {
     },
     it: {
       meta: {
-        title: 'VeroAIArt — Veronica, AI video creator a Milano',
+        title: 'VeroAiart — Veronica, AI video creator a Milano',
         description: 'Spot brevi e storie animate creati con l’IA. Milano.',
       },
       nav: { works: 'Lavori', process: 'Processo', contacts: 'Contatti', menu: 'Menu', lang: 'Lingua' },
@@ -101,7 +101,7 @@ window.SITE_CONTENT = {
     },
     en: {
       meta: {
-        title: 'VeroAIArt — Veronica, AI video creator in Milan',
+        title: 'VeroAiart — Veronica, AI video creator in Milan',
         description: 'Short ads and animated stories made with AI. Milan.',
       },
       nav: { works: 'Work', process: 'Process', contacts: 'Contact', menu: 'Menu', lang: 'Language' },

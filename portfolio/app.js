@@ -97,7 +97,7 @@
   /* ---------------- Works ---------------- */
   function soonBlock() {
     return el('span', { class: 'soon', 'aria-hidden': 'true' }, [
-      el('span', { class: 'soon__mark', html: 'Vero<span>AI</span>Art' }),
+      el('span', { class: 'soon__mark', html: 'Vero<span>Ai</span>art' }),
       el('span', { class: 'soon__label', text: t('works.soon') }),
     ]);
   }
@@ -127,7 +127,7 @@
   function ghostCard() {
     const card = el('div', { class: 'card card--ghost', 'aria-hidden': 'true' });
     card.append(el('span', { class: 'card__media' }, soonBlock()), el('span', {}, [
-      el('span', { class: 'card__brand', text: 'VeroAIArt' }),
+      el('span', { class: 'card__brand', text: 'VeroAiart' }),
       el('span', { class: 'card__title', text: t('works.soon') }),
     ]));
     return card;
