@@ -84,7 +84,7 @@ h1, h2, h3, p { margin: 0; }
 .logo {
   font: 900 22px/1 var(--font-display); letter-spacing: .01em;
 }
-.logo span, .soon__mark span { color: var(--pink); font-family: var(--font-body); font-weight: 800; margin-left: .04em; }
+.logo span, .soon__mark span { color: var(--pink); font-family: var(--font-body); font-weight: 800; margin: 0 .04em; }
 .logo--sm { font-size: 15px; }
 
 .nav { display: flex; gap: 28px; margin-left: auto; }
